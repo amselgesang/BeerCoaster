@@ -13,18 +13,18 @@ A **session** is one night out (or continuous drinking period): a timeline of lo
 ## Responsibilities
 
 - Group drink log events with timestamps
-- Drive the Watch “tonight” UI
-- Feed [statistics](statistics.md) after the night
+- Drive the Watch “Tonight” home UI
+- Feed [statistics](statistics.md) after the night (grams aggregated per [ADR 006](../decisions/006-stats-alcohol-grams.md))
 
-## Lifecycle (draft)
+## Lifecycle
 
-1. Session becomes active when the user logs the first drink (or explicitly starts)
-2. Each log references a [drink type](drink-type.md) (or a one-off custom amount — if supported later)
-3. Estimate updates as drinks are added and as time passes (elimination)
-4. Session ends when the user ends it or by a rule still to be decided
+Decision: [004 — Session auto-start, manual end](../decisions/004-session-autostart-manual-end.md).
 
-> Open question: Auto-start vs explicit start?
-> Open question: Auto-end after N hours with no drinks, or only manual end?
-> Open question: Can multiple sessions exist the same calendar day?
+1. **Start:** The first drink log creates an active session if none exists (`endedAt == nil`). At most one active session at a time.
+2. **Log:** Each entry references a [drink type](drink-type.md); `alcoholGrams` is computed and stored at log time.
+3. **Estimate:** Updates when drinks are added and as time passes (elimination); clamped to ≥ 0.
+4. **Undo:** Removes the most recent log in the active session (no-op if empty).
+5. **End:** User chooses **End night** in the session menu; sets `endedAt = now` (no-op if no active session).
+6. **Next night:** The next log after end starts a new session. Multiple sessions on the same calendar day are allowed.
 
 Related: [Watch app](../platforms/watch-app.md), [Persistence](../systems/persistence.md).

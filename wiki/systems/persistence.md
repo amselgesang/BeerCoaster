@@ -8,22 +8,32 @@ sources:
 
 # Persistence
 
-Local storage assumptions for v1.
+Local storage for Watch MVP and models shared with future iPhone slices.
 
-## Draft model
+## Technology
 
-| Data | Stored where (intent) | Sync? |
+**SwiftData** on Watch for MVP. Models are designed to share with iPhone later; App Group container defers until iPhone feature sources exist.
+
+## Watch MVP models
+
+| Model | Key fields |
+|---|---|
+| `UserProfile` | `bodyWeightKg`, `sex` (male/female → *r*), `disclaimerAcceptedAt` |
+| `DrinkType` | `id`, `name`, `abvPercent`, `volumeMl`, `isPreset`, `sortOrder` — no photo fields |
+| `Session` | `id`, `startedAt`, `endedAt?` (`nil` = active) |
+| `DrinkLog` | `id`, `sessionId`, `drinkTypeId`, `loggedAt`, `alcoholGrams` |
+
+## Seeding
+
+On first launch, if the drink catalog is empty, seed four [presets](../decisions/005-default-drink-presets.md): beer, wine, shot, soft drink.
+
+## Sync (deferred)
+
+| Data | Watch MVP | Later |
 |---|---|---|
-| Drink types | Both devices (shared model) | Yes — catalog |
-| Drink photos | iPhone primary; Watch optional thumbnail | Metadata / thumbs TBD |
-| Session + log events | Both devices for active/recent nights | Yes — events |
-| User estimate profile | Both (weight, etc. when collected) | Yes |
-
-## Technology (provisional)
-
-> Open question: SwiftData vs Core Data vs simple JSON files for v1?
-> Open question: App Group shared container once iPhone feature sources exist?
-
-Until iPhone feature code exists, Watch can use a local store that is designed to sync later ([sync](sync.md)).
+| Drink types | Local presets | Sync via [WatchConnectivity](sync.md) |
+| Session + logs | Local only | Sync to iPhone |
+| Drink photos | Not stored | iPhone catalog slice ([007](../decisions/007-photos-iphone-only.md)) |
+| User profile | Local | Sync when paired editor exists |
 
 Related: [Statistics](../concepts/statistics.md) reads historical sessions from this store.

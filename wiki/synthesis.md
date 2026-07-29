@@ -12,27 +12,32 @@ sources:
 
 BeerMate optimizes for **ergonomic logging on the wrist** and **catalog + stats on the phone**. The alcohol number on screen is a **personal estimate for the night**, not a clinical or legal BAC.
 
-## Priorities (v1 framing)
+## Priorities (Watch MVP slice)
 
-1. Watch: few-tap drink logging + visible running estimate
-2. Shared drink catalog (types with ABV, volume, optional photo)
-3. iPhone: manage catalog; week and month consumption stats
-4. Sync drink types and session logs between Watch and iPhone
+1. Watch: onboarding, preset drink logging, live labeled estimate, undo / end night — local SwiftData only
+2. Shared SwiftData models designed for later iPhone catalog + sync
+3. iPhone catalog CRUD, optional photos, week/month stats — **deferred** after Watch MVP
+4. WatchConnectivity sync — deferred ([002](decisions/002-sync-watchconnectivity.md) provisional)
 5. Clear disclaimer near every estimate
 
 ## Decisions so far
 
 - [BAC as estimate](decisions/001-bac-as-estimate.md) — Widmark-style, labeled, non-medical
 - [WatchConnectivity sync](decisions/002-sync-watchconnectivity.md) — provisional until iPhone feature sources exist
+- [Personalization — weight and sex](decisions/003-personalization-weight-sex.md) — r = 0.68 / 0.55; fixed β = 0.015 g/dL/h
+- [Session auto-start, manual end](decisions/004-session-autostart-manual-end.md) — first log starts; End night only
+- [Default drink presets](decisions/005-default-drink-presets.md) — beer, wine, shot, soft drink
+- [Statistics in pure alcohol grams](decisions/006-stats-alcohol-grams.md) — forward-looking iPhone metric
+- [Photos iPhone-only](decisions/007-photos-iphone-only.md) — Watch text-only MVP; no photos
 
 ## Open questions
 
-> Open question: Which user parameters do we collect for the estimate (body weight, sex/r-factor, custom elimination rate)?
-> Open question: When does a session start/end — manual, time-based, or "until sober estimate ≈ 0"?
-> Open question: Default drink presets (beer, wine, shot) and default volumes?
-> Open question: Where is drink photo stored (app container vs shared group) and does Watch need thumbnails?
-> Open question: Stats metric — pure alcohol grams, standard drinks, or estimated peak BAC per session?
+> Open question: Model absorption delay or assume instant absorption for v1?
+> Open question: Stats time windows — calendar week/month vs rolling 7/30 days?
+> Open question: Stats UI — charts vs simple totals on first iPhone stats slice?
+> Open question: App Group shared container once iPhone feature sources exist?
+> Open question: Sync conflict rules when both devices edit catalog ([sync](systems/sync.md))
 
 ## Contradictions / gaps
 
-- Product brief requires iPhone features; the Xcode project has an iOS **container** target (`BeerMate`, watchapp2-container) that embeds the Watch app but has **no phone feature sources** yet — see [iPhone app](platforms/iphone-app.md). Earlier wiki wording said “no iPhone target”; that was imprecise (target exists; implementation does not).
+- Product brief requires iPhone features; the Xcode project has an iOS **container** target (`BeerMate`, watchapp2-container) that embeds the Watch app but has **no phone feature sources** yet — see [iPhone app](platforms/iphone-app.md). Watch MVP ships first without iPhone feature UI.

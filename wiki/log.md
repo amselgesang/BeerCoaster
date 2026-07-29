@@ -19,3 +19,9 @@ Append-only record of wiki operations.
 - Systems: alcohol-math, sync, persistence
 - Decisions: 001-bac-as-estimate, 002-sync-watchconnectivity
 - Source: design spec `docs/superpowers/specs/2026-07-29-llm-wiki-design.md`
+
+## [2026-07-29] seed | Watch MVP decisions + app slice planning
+
+- Decisions: 003-personalization-weight-sex, 004-session-autostart-manual-end, 005-default-drink-presets, 006-stats-alcohol-grams, 007-photos-iphone-only
+- Updated: synthesis, session, drink-type, statistics, bac-estimate, alcohol-math, persistence, watch-app, index
+- Source: design spec `docs/superpowers/specs/2026-07-29-watch-mvp-design.md`

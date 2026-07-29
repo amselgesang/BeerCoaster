@@ -24,5 +24,5 @@ Ship a **Widmark-style estimate**, always labeled as an estimate, with a promine
 
 - UI copy must say "Estimate"
 - [Alcohol math](../systems/alcohol-math.md) documents formula and open parameters
-- Personalization inputs remain open questions until chosen
+- Personalization settled in [003](../decisions/003-personalization-weight-sex.md) (weight + sex; fixed β)
 - Avoid HealthKit "medical" positioning for v1
