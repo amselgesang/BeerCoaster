@@ -8,7 +8,7 @@ sources:
 
 # Session
 
-A **session** is one night out (or continuous drinking period): a timeline of logged drinks plus a running [BAC estimate](bac-estimate.md).
+A **session** is one night out (or continuous drinking period): a timeline of logged drinks plus a running [BAC estimate](bac-estimate.md) (see [Disclaimer](disclaimer.md)).
 
 ## Responsibilities
 

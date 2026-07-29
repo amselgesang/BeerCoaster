@@ -19,7 +19,7 @@ App source under `BeerMate Watch App/` is separate from the wiki. Do not change 
   - `type`: `concept` | `platform` | `system` | `decision` | `query` | `hub`
   - `updated`: `YYYY-MM-DD`
   - `sources`: list of `raw/` paths or empty
-- Cross-links: **relative markdown links only** (e.g. `[BAC estimate](concepts/bac-estimate.md)` from a hub, or `[disclaimer](disclaimer.md)` from another concept). No `[[wikilinks]]`.
+- Cross-links: **relative markdown links only** (e.g. `[BAC estimate](concepts/bac-estimate.md)` from a hub, or `[disclaimer](disclaimer.md)` from another concept). Do not use Obsidian-style double-bracket wikilinks.
 - Unknowns: use `> Open question:` callouts. Do not invent settled product requirements.
 - Contradictions: note on affected pages and update `wiki/synthesis.md`.
 - Language: English.

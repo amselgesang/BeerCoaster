@@ -21,7 +21,7 @@ Time-based views of alcohol consumed, shown on the [iPhone app](../platforms/iph
 
 Aggregates [session](session.md) logs and [drink type](drink-type.md) alcohol amounts via [alcohol math](../systems/alcohol-math.md).
 
-> Open question: Metric = grams of pure alcohol, standard drinks, drink counts, or estimated peak BAC?
+> Open question: Metric = grams of pure alcohol, standard drinks, drink counts, or [estimated peak BAC](bac-estimate.md) (see [Disclaimer](disclaimer.md))?
 > Open question: Calendar week/month vs rolling windows?
 > Open question: Charts vs simple totals for v1?
 

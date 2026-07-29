@@ -24,21 +24,16 @@ BeerMate uses a simplified **Widmark-style** model: pure alcohol from logged dri
 
 ### Inputs
 
-| Input | Source |
+| Input | Source / role |
 |---|---|
 | Alcohol grams | Derived from each logged [drink type](drink-type.md): volume × ABV × ethanol density (≈ 0.789 g/ml) (see [alcohol math](../systems/alcohol-math.md)) |
 | Elapsed hours | Time since each drink in the active [session](session.md) |
+| Body weight | User parameter for the Widmark denominator |
+| Distribution ratio (*r*) | Body-water fraction in the Widmark denominator |
+| Elimination rate (β) | Per-hour alcohol clearance subtracted over elapsed time (g/dL/hour in the [alcohol math](../systems/alcohol-math.md) convention) |
 
 > Open question: Absorption timing — does v1 assume instant absorption, or model a delay/ramp?
-| Body weight | User parameter for the Widmark denominator |
-
 > Open question: Required body-weight input — collect at onboarding, default placeholder, or hide estimate until set?
-
-| Input | Role |
-|---|---|
-| Distribution ratio (*r*) | Body-water fraction in the Widmark denominator |
-| Elimination rate (β) | Per-hour alcohol clearance subtracted over elapsed time |
-
 > Open question: How is *r* chosen (sex-based default, user-selectable, other)?
 > Open question: Fixed β, user-adjustable, or profile-derived?
 

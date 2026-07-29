@@ -19,7 +19,9 @@ Management and analytics surface.
 
 ## Codebase status
 
-**Gap:** Product brief requires iPhone features, but the Xcode project currently has **Watch only**. Adding an iPhone target (and shared model/package) is a prerequisite for implementing this page’s jobs.
+**Gap:** Product brief requires iPhone features, but the repo has no iPhone **feature code** yet.
+
+The Xcode project already includes an iOS **container** target `BeerMate` (`com.apple.product-type.application.watchapp2-container`). That target embeds the Watch app and has **no Sources build phase** — only Resources and Embed Watch Content. Do **not** add a second iOS target; prefer adding Swift sources to this existing container when implementing phone UI.
 
 > Open question: Single shared Swift package/model vs thin Watch + thicker iPhone first?
 

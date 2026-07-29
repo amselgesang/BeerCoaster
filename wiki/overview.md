@@ -19,4 +19,4 @@ Read the current thesis in **[synthesis](synthesis.md)**. Always see the **[disc
 
 ## Current codebase gap
 
-The Xcode project currently has a Watch app scaffold only. The iPhone target is product intent, not yet in the repo.
+The Xcode project has a Watch app scaffold plus an iOS **container** target that embeds it, but no iPhone feature sources yet — phone UI is product intent, not implemented in the repo.
