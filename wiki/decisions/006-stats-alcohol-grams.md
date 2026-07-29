@@ -24,7 +24,7 @@ Watch MVP ships **without** week/month stats UI; this decision locks the metric 
 ## Consequences
 
 - Stats views aggregate stored `alcoholGrams`, not re-derived peak BAC
-- Calendar week/month vs rolling window and chart vs totals remain open for the iPhone slice
+- Calendar week/month vs rolling window, ended-session vs in-window log filtering, and chart vs totals remain open for the iPhone slice
 - Standard-drink and peak-BAC-per-session metrics are not v1 stats choices
 
 Related: [Statistics](../concepts/statistics.md), [Persistence](../systems/persistence.md), [iPhone app](../platforms/iphone-app.md).

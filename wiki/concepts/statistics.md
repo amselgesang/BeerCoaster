@@ -25,9 +25,10 @@ Aggregate **pure alcohol grams** from stored `alcoholGrams` on each drink log (c
 
 ## Inputs
 
-Aggregates ended [session](session.md) logs and [drink type](drink-type.md) alcohol amounts from [persistence](../systems/persistence.md).
+Sum stored `alcoholGrams` from drink logs across [sessions](session.md) in the chosen time window, using [drink type](drink-type.md) metadata from [persistence](../systems/persistence.md).
 
 > Open question: Calendar week/month vs rolling windows?
+> Open question: Include only drink logs from ended sessions, or any log whose timestamp falls in the window (including an active session)?
 > Open question: Charts vs simple totals for first iPhone stats UI?
 
 Related: [Persistence](../systems/persistence.md).
