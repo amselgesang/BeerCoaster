@@ -17,7 +17,7 @@ Add a **session drink list** on Watch that shows each logged drink with time, na
 | Row display | Time, name, original→remaining grams (1 decimal), progress bar; newest first |
 | Session Estimate % | Unchanged (current Widmark session formula) |
 | Main-screen metabolism time | Total time until FIFO remaining grams ≈ 0 |
-| Remaining refresh | Every **3 minutes**, or immediately when the log changes (also on appear) |
+| Remaining + Estimate refresh | Every **3 minutes**, or immediately when the log changes (also on appear) |
 
 ## Goals
 
@@ -85,9 +85,10 @@ Hidden when there are no logs in the active session.
 
 | Signal | Refresh |
 |---|---|
-| Remaining grams + metabolism time on Tonight | Every **3 minutes** while session active; **immediately** on log / undo / end; on appear |
+| Headline Estimate %, remaining grams, and metabolism time on Tonight | Every **3 minutes** while session active; **immediately** on log / undo / end; on appear |
 | Session drinks detail rows | Same `now` as Tonight when opened; update on appear; parent’s 3-minute clock when returning |
-| Headline Estimate % | Keep existing **30 second** refresh while session active (unchanged from Watch MVP) |
+
+Use a **single** `now` clock on Tonight (one 3-minute timer + poke on log mutations) so Estimate and remaining stay in sync.
 
 ### Session drinks screen
 
@@ -109,7 +110,7 @@ Hidden when there are no logs in the active session.
 | `SessionMetabolism` (pure) | FIFO remaining rows + `totalRemainingGrams` + `remainingMetabolismTime` |
 | `NightStore` (thin wrappers optional) | Resolve drink names / call metabolism |
 | `SessionDrinksView` | Detail list UI |
-| `TonightView` | Metabolism time + summary `NavigationLink`; 3-minute remaining refresh + immediate on log change |
+| `TonightView` | Metabolism time + summary `NavigationLink`; shared 3-minute `now` for Estimate + remaining; immediate refresh on log change |
 
 No SwiftData schema changes.
 
@@ -133,7 +134,7 @@ No SwiftData schema changes.
 
 - Tonight shows estimated **time to clear** from FIFO remaining grams
 - User can open session drink list and see time, drink, original g, remaining g, and progress
-- Remaining grams/time refresh every **3 minutes** or immediately when the log changes
+- Remaining grams/time and Estimate % refresh every **3 minutes** or immediately when the log changes
 - FIFO unit tests pass
-- Headline Estimate behavior unchanged (still 30s refresh)
+- Headline Estimate formula unchanged (refresh interval becomes 3 minutes)
 - Wiki documents FIFO remaining and metabolism time
