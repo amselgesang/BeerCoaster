@@ -31,4 +31,10 @@ struct AlcoholMathTests {
         )
         #expect(bac == 0)
     }
+
+    @Test func eliminationGramsPerHourMale70kg() {
+        // 0.015 * (70000 * 0.68) / 100 = 7.14
+        let rate = AlcoholMath.eliminationGramsPerHour(bodyWeightKg: 70, r: 0.68)
+        #expect(abs(rate - 7.14) < 0.0001)
+    }
 }
