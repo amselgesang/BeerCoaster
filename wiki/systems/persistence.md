@@ -22,8 +22,8 @@ Local storage assumptions for v1.
 ## Technology (provisional)
 
 > Open question: SwiftData vs Core Data vs simple JSON files for v1?
-> Open question: App Group shared container once iPhone target exists?
+> Open question: App Group shared container once iPhone feature sources exist?
 
-Until the iPhone target exists, Watch can use a local store that is designed to sync later ([sync](sync.md)).
+Until iPhone feature code exists, Watch can use a local store that is designed to sync later ([sync](sync.md)).
 
 Related: [Statistics](../concepts/statistics.md) reads historical sessions from this store.

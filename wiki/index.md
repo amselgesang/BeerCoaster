@@ -26,7 +26,7 @@ Catalog of BeerMate wiki pages. Agents: read this first on query.
 ## Platforms
 
 - [Watch app](platforms/watch-app.md) — logging + live estimate
-- [iPhone app](platforms/iphone-app.md) — catalog + stats (target not in Xcode yet)
+- [iPhone app](platforms/iphone-app.md) — catalog + stats (iOS container exists; no phone feature sources yet)
 
 ## Systems
 

@@ -23,7 +23,7 @@ BeerMate optimizes for **ergonomic logging on the wrist** and **catalog + stats 
 ## Decisions so far
 
 - [BAC as estimate](decisions/001-bac-as-estimate.md) — Widmark-style, labeled, non-medical
-- [WatchConnectivity sync](decisions/002-sync-watchconnectivity.md) — provisional until iPhone target exists
+- [WatchConnectivity sync](decisions/002-sync-watchconnectivity.md) — provisional until iPhone feature sources exist
 
 ## Open questions
 
@@ -35,5 +35,4 @@ BeerMate optimizes for **ergonomic logging on the wrist** and **catalog + stats 
 
 ## Contradictions / gaps
 
-- Product brief requires iPhone features; repo has Watch-only scaffold — tracked on [iPhone app](platforms/iphone-app.md).
-- **Clarification (2026-07-29):** Earlier wiki framing said “no iPhone target.” The project **does** have an iOS container target (`BeerMate`, watchapp2-container) that embeds the Watch app, but it has no Sources phase and no phone feature code. The gap is missing iPhone **implementation**, not a missing target — see [iPhone app](platforms/iphone-app.md).
+- Product brief requires iPhone features; the Xcode project has an iOS **container** target (`BeerMate`, watchapp2-container) that embeds the Watch app but has **no phone feature sources** yet — see [iPhone app](platforms/iphone-app.md). Earlier wiki wording said “no iPhone target”; that was imprecise (target exists; implementation does not).
