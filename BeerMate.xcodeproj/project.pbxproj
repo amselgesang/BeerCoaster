@@ -53,9 +53,15 @@
 		2277B032301A00930014EADC /* BeerMate Watch App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "BeerMate Watch App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		2277B041301A00950014EADC /* BeerMate Watch AppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "BeerMate Watch AppTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		2277B04B301A00950014EADC /* BeerMate Watch AppUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "BeerMate Watch AppUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		22CEB0A1301A3F4F008F2FFA /* BeerMate Watch App.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = file; path = "BeerMate Watch App.xctestplan"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		2277B027301A00930014EADC /* BeerMate */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = BeerMate;
+			sourceTree = "<group>";
+		};
 		2277B036301A00930014EADC /* BeerMate Watch App */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = "BeerMate Watch App";
@@ -101,6 +107,8 @@
 		2277B025301A00930014EADC = {
 			isa = PBXGroup;
 			children = (
+				22CEB0A1301A3F4F008F2FFA /* BeerMate Watch App.xctestplan */,
+				2277B027301A00930014EADC /* BeerMate */,
 				2277B036301A00930014EADC /* BeerMate Watch App */,
 				2277B044301A00950014EADC /* BeerMate Watch AppTests */,
 				2277B04E301A00950014EADC /* BeerMate Watch AppUITests */,
@@ -133,6 +141,9 @@
 			);
 			dependencies = (
 				2277B035301A00930014EADC /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				2277B027301A00930014EADC /* BeerMate */,
 			);
 			name = BeerMate;
 			packageProductDependencies = (
@@ -517,6 +528,7 @@
 		2277B05A301A00950014EADC /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = Z4JDQGR29E;
@@ -534,6 +546,7 @@
 		2277B05B301A00950014EADC /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = Z4JDQGR29E;

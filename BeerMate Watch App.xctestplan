@@ -1,0 +1,38 @@
+{
+  "configurations" : [
+    {
+      "id" : "34BCAD0E-1FF5-4D32-AFAE-D778B4F017A1",
+      "name" : "Test Scheme Action",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "performanceAntipatternCheckerEnabled" : true,
+    "targetForVariableExpansion" : {
+      "containerPath" : "container:BeerMate.xcodeproj",
+      "identifier" : "2277B031301A00930014EADC",
+      "name" : "BeerMate Watch App"
+    }
+  },
+  "testTargets" : [
+    {
+      "parallelizable" : true,
+      "target" : {
+        "containerPath" : "container:BeerMate.xcodeproj",
+        "identifier" : "2277B040301A00950014EADC",
+        "name" : "BeerMate Watch AppTests"
+      }
+    },
+    {
+      "parallelizable" : true,
+      "target" : {
+        "containerPath" : "container:BeerMate.xcodeproj",
+        "identifier" : "2277B04A301A00950014EADC",
+        "name" : "BeerMate Watch AppUITests"
+      }
+    }
+  ],
+  "version" : 1
+}
