@@ -1,0 +1,17 @@
+import SwiftData
+
+enum PresetSeeder {
+    static func seedIfNeeded(context: ModelContext) {
+        let existing = (try? context.fetch(FetchDescriptor<DrinkType>())) ?? []
+        guard existing.isEmpty else { return }
+        let presets: [(String, Double, Double, Int)] = [
+            ("Beer", 5, 500, 0),
+            ("Wine", 12, 150, 1),
+            ("Shot", 40, 40, 2),
+            ("Soft drink", 0, 330, 3),
+        ]
+        for (name, abv, ml, order) in presets {
+            context.insert(DrinkType(name: name, abvPercent: abv, volumeMl: ml, isPreset: true, sortOrder: order))
+        }
+    }
+}
