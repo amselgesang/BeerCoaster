@@ -34,6 +34,17 @@ struct TonightView: View {
                             Text("\(store.tonightDrinkCount) drinks · \(Int(store.tonightAlcoholGrams.rounded())) g tonight")
                                 .font(.caption2)
                                 .foregroundStyle(.secondary)
+                            if let meta = metabolism(at: now) {
+                                Text(DurationFormat.metabolismClearLabel(hours: meta.remainingMetabolismHours))
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                                NavigationLink {
+                                    SessionDrinksView(now: $now)
+                                } label: {
+                                    Text("\(store.tonightDrinkCount) drinks · \(String(format: "%.1f", meta.totalRemainingGrams)) g left")
+                                        .font(.caption2)
+                                }
+                            }
                         }
                     }
                     .listRowBackground(Color.clear)
@@ -89,11 +100,30 @@ struct TonightView: View {
                 guard !Task.isCancelled else { return }
                 flashMessage = nil
             }
-            .onReceive(Timer.publish(every: 30, on: .main, in: .common).autoconnect()) { date in
+            .onReceive(Timer.publish(every: 180, on: .main, in: .common).autoconnect()) { date in
                 if !activeSessions.isEmpty {
                     now = date
                 }
             }
         }
+    }
+
+    private func metabolism(at date: Date) -> SessionMetabolismResult? {
+        guard let session = store.activeSession(), let profile = store.profile(), !session.logs.isEmpty else { return nil }
+        let typesById = Dictionary(uniqueKeysWithValues: drinks.map { ($0.id, $0) })
+        let snapshots = session.logs.map { log in
+            DrinkAlcoholSnapshot(
+                id: log.id,
+                loggedAt: log.loggedAt,
+                alcoholGrams: log.alcoholGrams,
+                name: typesById[log.drinkTypeId]?.name ?? "Drink"
+            )
+        }
+        return SessionMetabolism.compute(
+            drinks: snapshots,
+            bodyWeightKg: profile.bodyWeightKg,
+            r: profile.sex.distributionRatio,
+            at: date
+        )
     }
 }
