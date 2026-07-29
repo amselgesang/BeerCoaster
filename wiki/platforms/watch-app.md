@@ -13,8 +13,8 @@ Primary logging surface during a night. Must feel fast with minimal glances and 
 ## Watch MVP screens
 
 1. **Onboarding** — body weight, sex, short disclaimer + Accept (required before home; [003](../decisions/003-personalization-weight-sex.md))
-2. **Tonight (home)** — large labeled Estimate; when logs exist: **metabolism time to clear** (e.g. `~2h 10m to clear`), tappable summary (`N drinks · X g left` → Session drinks), preset list; empty state: “Tap a drink to start the night” ([008](../decisions/008-fifo-remaining-alcohol.md))
-3. **Session drinks** — per-drink list (newest first): time, name, original → remaining grams (1 decimal), progress bar; caption “Remaining is an estimate”
+2. **Tonight (home)** — large labeled Estimate; when logs exist: **metabolism remaining time** (e.g. `Est. ~2h 10m left`), tappable summary (`N drinks · X g left` → Session drinks), preset list; empty state: “Tap a drink to start the night” ([008](../decisions/008-fifo-remaining-alcohol.md))
+3. **Session drinks** — per-drink list (newest first): time, name, original → remaining grams (1 decimal), progress bar; caption “Remaining is an estimate”; Disclaimer link
 4. **Disclaimer** — full disclaimer text
 5. **Session menu** — Undo last log, End night, Edit profile ([004](../decisions/004-session-autostart-manual-end.md))
 
