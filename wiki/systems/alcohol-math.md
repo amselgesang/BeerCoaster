@@ -33,7 +33,7 @@ Where:
 - $r$ is a distribution ratio (often ~0.68 male / ~0.55 female in textbook examples — **not settled for BeerMate**)
 - $\beta$ is an elimination rate in **g/dL per hour** (textbook crude value ≈ 0.015 g/dL/hour — **not settled**)
 
-The conventional **× 100** factor (also shown as `\times 100` in the formula above) converts the mass fraction (grams alcohol per gram body weight) into g/dL so $\beta$ and BAC share the same unit.
+The conventional **× 100** factor converts that mass fraction into g/dL (assuming body-water density ≈ 1 g/mL) so $\beta$ and BAC share the same unit. The denominator is body-water mass (`body_weight_grams × r`), not raw body weight.
 
 Policy: [001 — BAC as estimate](../decisions/001-bac-as-estimate.md). Product concept: [BAC estimate](../concepts/bac-estimate.md).
 
