@@ -6,19 +6,28 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct ContentView: View {
+    @Environment(\.modelContext) private var modelContext
+    @Query private var profiles: [UserProfile]
+
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        Group {
+            if let profile = profiles.first, profile.disclaimerAcceptedAt != nil {
+                TonightView()
+            } else {
+                OnboardingView()
+            }
         }
-        .padding()
+        .onAppear {
+            PresetSeeder.seedIfNeeded(context: modelContext)
+            try? modelContext.save()
+        }
     }
 }
 
 #Preview {
     ContentView()
+        .modelContainer(for: [UserProfile.self, DrinkType.self, DrinkingSession.self, DrinkLog.self], inMemory: true)
 }

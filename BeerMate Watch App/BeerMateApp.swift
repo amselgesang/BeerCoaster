@@ -6,12 +6,26 @@
 //
 
 import SwiftUI
+import SwiftData
 
 @main
 struct BeerMate_Watch_AppApp: App {
+    private let container: ModelContainer
+
+    init() {
+        let schema = Schema([UserProfile.self, DrinkType.self, DrinkingSession.self, DrinkLog.self])
+        do {
+            container = try ModelContainer(for: schema)
+        } catch {
+            fatalError("Failed to create ModelContainer: \(error)")
+        }
+    }
+
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .tint(Color(red: 0.91, green: 0.66, blue: 0.22))
         }
+        .modelContainer(container)
     }
 }
