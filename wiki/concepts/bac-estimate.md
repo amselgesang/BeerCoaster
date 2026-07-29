@@ -16,8 +16,31 @@ The on-device **estimated** blood alcohol concentration (or equivalent display) 
 
 - Primary glanceable metric on the [Watch](../platforms/watch-app.md)
 - Updates when a drink is logged and as elimination progresses over time
-- Formula and units documented in [alcohol math](../systems/alcohol-math.md)
 - Policy decision: [001 — BAC as estimate](../decisions/001-bac-as-estimate.md)
+
+## Widmark-style estimate
+
+BeerMate uses a simplified **Widmark-style** model: pure alcohol from logged drinks, distributed across body water, minus linear elimination over elapsed time. The result is an **estimate** for personal awareness — not a measured BAC.
+
+### Inputs
+
+| Input | Source |
+|---|---|
+| Alcohol grams | Derived from each logged [drink type](drink-type.md): volume × ABV (see [alcohol math](../systems/alcohol-math.md)) |
+| Elapsed hours | Time since each drink in the active [session](session.md) |
+| Body weight | User parameter for the Widmark denominator |
+
+> Open question: Required body-weight input — collect at onboarding, default placeholder, or hide estimate until set?
+
+| Input | Role |
+|---|---|
+| Distribution ratio (*r*) | Body-water fraction in the Widmark denominator |
+| Elimination rate (β) | Per-hour alcohol clearance subtracted over elapsed time |
+
+> Open question: How is *r* chosen (sex-based default, user-selectable, other)?
+> Open question: Fixed β, user-adjustable, or profile-derived?
+
+Full formula, unit conventions, and implementation detail: [alcohol math](../systems/alcohol-math.md).
 
 ## Display guidance (draft)
 
