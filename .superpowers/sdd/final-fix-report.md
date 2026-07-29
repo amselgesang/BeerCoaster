@@ -1,78 +1,54 @@
-# LLM Wiki Final Fix Report
+# BeerMate Watch MVP — Final review fixes
 
-**Branch:** `feature/llm-wiki`  
+**Branch:** `feature/watch-mvp`  
 **Date:** 2026-07-29
 
-## Changes applied
+## Summary
 
-### Important
+| Finding | Severity | Status |
+|---------|----------|--------|
+| `NightStore.currentEstimate` summed per-drink BAC (multi β elimination) | Critical | Fixed |
+| Missing regression test for session-level estimate | Critical/Important | Fixed |
+| Haptic on drink log | Important | Fixed |
+| Auto-clear log confirmation + clear on undo/end | Important | Fixed |
+| Observe sessions/logs for structural UI updates | Important | Fixed |
+| Empty `BeerMate_Watch_AppTests.swift` | Minor | Removed |
+| Wiki session aggregation wording | Minor | Updated |
 
-1. **`wiki/systems/alcohol-math.md`** — Pinned working unit to **g/dL**; Widmark formula now includes conventional **× 100** factor; β documented as ≈ 0.015 g/dL/hour (not settled). Switched formulas from `\[...\]` to `$$...$$`. Kept disclaimer link and open questions.
+## Critical: Session-level BAC (`NightStore.swift`)
 
-2. **`wiki/concepts/bac-estimate.md`** — Merged inputs into one table (`Input | Source / role`); moved all Open question callouts below the table.
+**Before:** Looped logs and called `estimatedBACgPerDl` per drink with hours since each `loggedAt`, summing results — β applied N times (5 beers @ T+3h → ~0.00).
 
-3. **iPhone/Xcode framing**
-   - **`wiki/platforms/iphone-app.md`** — Documents existing `BeerMate` watchapp2-container target (no Sources phase); advises adding sources to container, not a second iOS target.
-   - **`wiki/synthesis.md`** — Added contradiction note vs earlier "no iPhone target" framing.
-   - **`wiki/overview.md`** — Softened gap sentence: container exists, no iPhone feature sources.
+**After:** Sum `alcoholGrams`, `start = min(loggedAt)`, single `estimatedBACgPerDl(totalGrams, …, hours since start)` with one clamp.
 
-### Minor
-
-4. **`wiki/concepts/session.md`** — Disclaimer link alongside BAC estimate mention.
-5. **`wiki/concepts/statistics.md`** — Disclaimer link on estimated peak BAC open question.
-6. **`AGENTS.md`** — Replaced literal `[[wikilinks]]` with "Obsidian-style double-bracket wikilinks".
-
-### Not modified (per instructions)
-
-- `raw/product-brief.md`
-- Watch/iOS Swift sources and `project.pbxproj`
-
-## Verification
+## Test evidence
 
 ```bash
-grep -q "× 100\|* 100" wiki/systems/alcohol-math.md
-grep -q '\$\$' wiki/systems/alcohol-math.md
-grep -q "disclaimer.md" wiki/concepts/session.md
-grep -q "disclaimer.md" wiki/concepts/statistics.md
-grep -qi "container" wiki/platforms/iphone-app.md
-! grep -R '\[\[' wiki/
-! grep '\[\[' AGENTS.md
+export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
+xcodebuild test -project BeerMate.xcodeproj -scheme "BeerMate Watch App" \
+  -destination 'platform=watchOS Simulator,name=Apple Watch Series 11 (46mm)' \
+  -only-testing:"BeerMate Watch AppTests"
 ```
 
-### Output
+**Result:** `** TEST SUCCEEDED **` (2026-07-29 ~13:29 +0200)
 
-```
-=== verify 1 ===
-PASS
-=== verify 2 ===
-PASS
-=== verify 3: table integrity ===
-### Inputs
+| Test | Result |
+|------|--------|
+| `NightStoreTests/currentEstimateAggregatesSessionEliminationOnce()` | passed (0.081s) |
+| `NightStoreTests/seedsFourPresets()` | passed |
+| `NightStoreTests/firstLogStartsSession()` | passed |
+| `NightStoreTests/softDrinkAddsZeroGrams()` | passed |
+| `NightStoreTests/undoRemovesLastLog()` | passed |
+| `NightStoreTests/endNightClearsActiveSession()` | passed |
+| `AlcoholMathTests/*` (4 cases) | passed |
 
-| Input | Source / role |
-|---|---|
-| Alcohol grams | Derived from each logged [drink type](drink-type.md): volume × ABV × ethanol density (≈ 0.789 g/ml) (see [alcohol math](../systems/alcohol-math.md)) |
-| Elapsed hours | Time since each drink in the active [session](session.md) |
-| Body weight | User parameter for the Widmark denominator |
-| Distribution ratio (*r*) | Body-water fraction in the Widmark denominator |
-| Elimination rate (β) | Per-hour alcohol clearance subtracted over elapsed time (g/dL/hour in the [alcohol math](../systems/alcohol-math.md) convention) |
+**Regression scenario:** 70 kg male, 5× beer (19.725 g) at time T, estimate at T+3h → ~0.162 (`abs(estimate - 0.162) < 0.01`, `estimate > 0.01`).
 
-> Open question: Absorption timing — does v1 assume instant absorption, or model a delay/ramp?
-> Open question: Required body-weight input — collect at onboarding, default placeholder, or hide estimate until set?
-> Open question: How is *r* chosen (sex-based default, user-selectable, other)?
-> Open question: Fixed β, user-adjustable, or profile-derived?
+## UI / UX
 
-Full formula, unit conventions, and implementation detail: [alcohol math](../systems/alcohol-math.md).
-=== verify 4 ===
-PASS
-=== verify 5 ===
-PASS
-=== verify 6 ===
-PASS
-=== verify 7 ===
-PASS
-=== verify 8 ===
-PASS
-```
+- **TonightView:** `WKInterfaceDevice.current().play(.click)` on log (watchOS); `@Query` active sessions; `.task(id: flashMessage)` clears after 2s.
+- **SessionMenuView:** `$flashMessage` binding cleared on undo / end night.
 
-All eight checks passed.
+## Docs
+
+- `wiki/systems/alcohol-math.md` — session aggregation documents single Widmark pass; warns against per-drink sum.

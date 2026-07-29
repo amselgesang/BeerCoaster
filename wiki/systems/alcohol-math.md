@@ -49,4 +49,13 @@ Policy: [001 — BAC as estimate](../decisions/001-bac-as-estimate.md). Product 
 
 ## Session aggregation
 
-Sum `alcoholGrams` from logs in the active [session](../concepts/session.md) with timestamps; subtract β × elapsed hours; clamp display to **≥ 0**. Watch refreshes estimate on appear and every **30 seconds** while a session is active.
+For the active [session](../concepts/session.md):
+
+1. Sum `alcoholGrams` across all logs.
+2. Let `start` = earliest `loggedAt` among those logs (fallback: `startedAt`).
+3. Apply the Widmark formula **once** with `hours` = elapsed time from `start` to “now”.
+4. Clamp the result to **≥ 0** (single clamp at the end).
+
+Do **not** sum per-drink BAC estimates with separate β × hours per log — that applies elimination multiple times and understates the session estimate.
+
+Watch refreshes on appear and every **30 seconds** while a session is active; SwiftData `@Query` also refreshes when logs change.

@@ -56,20 +56,17 @@ final class NightStore {
         try? context.save()
     }
 
-    /// Widmark-style session estimate: sum contribution of each drink as if consumed at loggedAt, eliminating until `at`.
+    /// Session-level Widmark estimate: sum `alcoholGrams`, eliminate once from earliest log time to `at`, clamp once.
     func currentEstimate(at date: Date = .now) -> Double {
-        guard let profile = profile(), let session = activeSession() else { return 0 }
-        let r = profile.sex.distributionRatio
-        var total = 0.0
-        for log in session.logs {
-            let hours = max(0, date.timeIntervalSince(log.loggedAt) / 3600.0)
-            total += AlcoholMath.estimatedBACgPerDl(
-                alcoholGrams: log.alcoholGrams,
-                bodyWeightKg: profile.bodyWeightKg,
-                r: r,
-                hoursElapsed: hours
-            )
-        }
-        return total
+        guard let profile = profile(), let session = activeSession(), !session.logs.isEmpty else { return 0 }
+        let totalGrams = session.logs.reduce(0) { $0 + $1.alcoholGrams }
+        let start = session.logs.map(\.loggedAt).min() ?? session.startedAt
+        let hours = max(0, date.timeIntervalSince(start) / 3600.0)
+        return AlcoholMath.estimatedBACgPerDl(
+            alcoholGrams: totalGrams,
+            bodyWeightKg: profile.bodyWeightKg,
+            r: profile.sex.distributionRatio,
+            hoursElapsed: hours
+        )
     }
 }

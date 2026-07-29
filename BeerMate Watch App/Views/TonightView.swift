@@ -1,10 +1,15 @@
 import Combine
 import SwiftUI
 import SwiftData
+#if os(watchOS)
+import WatchKit
+#endif
 
 struct TonightView: View {
     @Environment(\.modelContext) private var modelContext
     @Query(sort: \DrinkType.sortOrder) private var drinks: [DrinkType]
+    @Query(filter: #Predicate<DrinkingSession> { $0.endedAt == nil }, sort: \DrinkingSession.startedAt, order: .reverse)
+    private var activeSessions: [DrinkingSession]
     @State private var now = Date()
     @State private var flashMessage: String?
 
@@ -39,6 +44,9 @@ struct TonightView: View {
                             store.log(drink: drink)
                             flashMessage = drink.name
                             now = Date()
+                            #if os(watchOS)
+                            WKInterfaceDevice.current().play(.click)
+                            #endif
                         } label: {
                             HStack {
                                 Text(drink.name)
@@ -62,15 +70,20 @@ struct TonightView: View {
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     NavigationLink {
-                        SessionMenuView(now: $now)
+                        SessionMenuView(now: $now, flashMessage: $flashMessage)
                     } label: {
                         Image(systemName: "ellipsis.circle")
                     }
                 }
             }
             .onAppear { now = Date() }
+            .task(id: flashMessage) {
+                guard flashMessage != nil else { return }
+                try? await Task.sleep(for: .seconds(2))
+                flashMessage = nil
+            }
             .onReceive(Timer.publish(every: 30, on: .main, in: .common).autoconnect()) { date in
-                if store.activeSession() != nil {
+                if !activeSessions.isEmpty {
                     now = date
                 }
             }

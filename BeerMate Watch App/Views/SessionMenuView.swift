@@ -5,6 +5,7 @@ struct SessionMenuView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
     @Binding var now: Date
+    @Binding var flashMessage: String?
     @Query private var profiles: [UserProfile]
     @State private var editWeight: Double = 75
     @State private var editSex: Sex = .male
@@ -15,10 +16,12 @@ struct SessionMenuView: View {
         List {
             Button("Undo last drink") {
                 store.undoLastLog()
+                flashMessage = nil
                 now = Date()
             }
             Button("End night", role: .destructive) {
                 store.endNight()
+                flashMessage = nil
                 now = Date()
                 dismiss()
             }

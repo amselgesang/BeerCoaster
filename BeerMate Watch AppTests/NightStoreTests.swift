@@ -5,12 +5,15 @@ import Foundation
 
 @MainActor
 struct NightStoreTests {
-    private func makeStore() throws -> (NightStore, ModelContext) {
+    private func makeStore(profile: UserProfile? = nil) throws -> (NightStore, ModelContext) {
         let schema = Schema([UserProfile.self, DrinkType.self, DrinkingSession.self, DrinkLog.self])
         let config = ModelConfiguration(isStoredInMemoryOnly: true)
         let container = try ModelContainer(for: schema, configurations: config)
         let context = ModelContext(container)
         PresetSeeder.seedIfNeeded(context: context)
+        if let profile {
+            context.insert(profile)
+        }
         try context.save()
         let store = NightStore(context: context)
         return (store, context)
@@ -53,5 +56,18 @@ struct NightStoreTests {
         store.log(drink: beer)
         store.endNight()
         #expect(store.activeSession() == nil)
+    }
+
+    @Test func currentEstimateAggregatesSessionEliminationOnce() throws {
+        let profile = UserProfile(bodyWeightKg: 70, sex: .male)
+        let (store, context) = try makeStore(profile: profile)
+        let beer = try context.fetch(FetchDescriptor<DrinkType>()).first { $0.name == "Beer" }!
+        let t = Date(timeIntervalSince1970: 1_000_000)
+        for _ in 0..<5 {
+            store.log(drink: beer, at: t)
+        }
+        let estimate = store.currentEstimate(at: t.addingTimeInterval(3 * 3600))
+        #expect(estimate > 0.01)
+        #expect(abs(estimate - 0.162) < 0.01)
     }
 }
