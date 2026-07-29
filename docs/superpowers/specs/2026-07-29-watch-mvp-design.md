@@ -124,7 +124,7 @@ Aggregate alcohol grams over the active session’s logs (with timestamps). Disp
 3. **Disclaimer** — full disclaimer text
 4. **Session menu** — Undo last log, End night, Edit profile
 
-Interactions: tap drink → haptic + brief confirmation → refresh estimate. Soft drink does not raise estimate (0 g). Refresh estimate on appear and on a short timer while a session is active. Calm styling; no alarm-red default; no photos on Watch.
+Interactions: tap drink → haptic + brief confirmation → refresh estimate. Soft drink does not raise estimate (0 g). Refresh estimate on appear and every **30 seconds** while a session is active. Calm styling; no alarm-red default; no photos on Watch.
 
 ## Edge cases
 
