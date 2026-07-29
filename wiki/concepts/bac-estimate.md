@@ -26,8 +26,10 @@ BeerMate uses a simplified **Widmark-style** model: pure alcohol from logged dri
 
 | Input | Source |
 |---|---|
-| Alcohol grams | Derived from each logged [drink type](drink-type.md): volume × ABV (see [alcohol math](../systems/alcohol-math.md)) |
+| Alcohol grams | Derived from each logged [drink type](drink-type.md): volume × ABV × ethanol density (≈ 0.789 g/ml) (see [alcohol math](../systems/alcohol-math.md)) |
 | Elapsed hours | Time since each drink in the active [session](session.md) |
+
+> Open question: Absorption timing — does v1 assume instant absorption, or model a delay/ramp?
 | Body weight | User parameter for the Widmark denominator |
 
 > Open question: Required body-weight input — collect at onboarding, default placeholder, or hide estimate until set?
