@@ -25,3 +25,9 @@ Append-only record of wiki operations.
 - Decisions: 003-personalization-weight-sex, 004-session-autostart-manual-end, 005-default-drink-presets, 006-stats-alcohol-grams, 007-photos-iphone-only
 - Updated: synthesis, session, drink-type, statistics, bac-estimate, alcohol-math, persistence, watch-app, index
 - Source: design spec `docs/superpowers/specs/2026-07-29-watch-mvp-design.md`
+
+## [2026-07-29] seed | FIFO remaining alcohol + session drink list
+
+- Decision: 008-fifo-remaining-alcohol
+- Updated: alcohol-math, session, watch-app, index, synthesis
+- Source: design spec `docs/superpowers/specs/2026-07-29-session-drink-list-design.md`

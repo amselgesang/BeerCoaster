@@ -58,4 +58,37 @@ For the active [session](../concepts/session.md):
 
 Do **not** sum per-drink BAC estimates with separate β × hours per log — that applies elimination multiple times and understates the session estimate.
 
-Watch refreshes on appear and every **30 seconds** while a session is active; SwiftData `@Query` also refreshes when logs change.
+Decision: [008 — FIFO remaining alcohol](../decisions/008-fifo-remaining-alcohol.md). The headline session **Estimate %** uses this aggregation only; remaining grams and metabolism time are a separate breakdown below.
+
+Watch refreshes Estimate on appear and every **3 minutes** while a session is active, plus immediately when logs change; SwiftData `@Query` also refreshes on log mutations.
+
+## Elimination rate in grams per hour
+
+Convert β to a constant burn rate in pure alcohol grams:
+
+$$
+\text{gramsPerHour} = \beta \times \frac{\text{body\_weight\_grams} \times r}{100}
+$$
+
+With β = 0.015 g/dL/h. Example: 70 kg male (*r* = 0.68) → ≈ **7.14 g/h**.
+
+## FIFO remaining alcohol
+
+Per-drink **remaining grams** simulate metabolism at `gramsPerHour`, burning only the **oldest drink that still has remaining > 0** (FIFO queue):
+
+1. Sort session logs **oldest → newest** by `loggedAt`.
+2. From the earliest log time to “now”, apply burn at constant `gramsPerHour` against the front of the queue.
+3. When the front drink reaches 0, burn continues against the next drink.
+4. Soft drinks (`alcoholGrams == 0`): remaining always 0; they do not consume burn budget.
+5. Clamp each remaining to **≥ 0**.
+
+Output per drink: `originalGrams`, `remainingGrams`, `fractionRemaining` (0 if original is 0).
+
+Also compute:
+
+- `totalRemainingGrams` = sum of per-drink `remainingGrams`
+- **`remainingMetabolismTime`** = `totalRemainingGrams / gramsPerHour` (hours), or `0` if `gramsPerHour == 0` or total remaining is 0
+
+Display metabolism time compactly on Watch (e.g. `~2h 10m`; omit hours if under 1h; `Clear` / `0m` when remaining is 0). UI lists drinks **newest first**; FIFO compute order is oldest first.
+
+Remaining grams and metabolism time are **estimates** — same β/*r*/weight as the session Estimate, but a different model (FIFO grams vs single-pass Widmark BAC). See [Disclaimer](../concepts/disclaimer.md).

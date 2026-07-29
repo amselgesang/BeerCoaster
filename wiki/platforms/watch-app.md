@@ -13,9 +13,10 @@ Primary logging surface during a night. Must feel fast with minimal glances and 
 ## Watch MVP screens
 
 1. **Onboarding** — body weight, sex, short disclaimer + Accept (required before home; [003](../decisions/003-personalization-weight-sex.md))
-2. **Tonight (home)** — large labeled Estimate, tonight drink count / total grams, tappable preset list; empty state: “Tap a drink to start the night”
-3. **Disclaimer** — full disclaimer text
-4. **Session menu** — Undo last log, End night, Edit profile ([004](../decisions/004-session-autostart-manual-end.md))
+2. **Tonight (home)** — large labeled Estimate; when logs exist: **metabolism time to clear** (e.g. `~2h 10m to clear`), tappable summary (`N drinks · X g left` → Session drinks), preset list; empty state: “Tap a drink to start the night” ([008](../decisions/008-fifo-remaining-alcohol.md))
+3. **Session drinks** — per-drink list (newest first): time, name, original → remaining grams (1 decimal), progress bar; caption “Remaining is an estimate”
+4. **Disclaimer** — full disclaimer text
+5. **Session menu** — Undo last log, End night, Edit profile ([004](../decisions/004-session-autostart-manual-end.md))
 
 ## Jobs to be done
 
@@ -29,7 +30,7 @@ Primary logging surface during a night. Must feel fast with minimal glances and 
 - Estimate always labeled “Estimate”; calm styling — no alarm-red default
 - **Text-only presets** — no photos or thumbnails ([007](../decisions/007-photos-iphone-only.md))
 - Tap drink → haptic + brief confirmation → refresh estimate
-- Refresh estimate on appear and every **30 seconds** while a session is active
+- Refresh Estimate, remaining grams, and metabolism time on appear and every **3 minutes** while a session is active; **immediately** on log / undo / end (single shared `now` on Tonight)
 - Soft drink does not raise the estimate (0 g)
 
 ## Out of scope (Watch MVP)

@@ -43,6 +43,7 @@ Catalog of BeerMate wiki pages. Agents: read this first on query.
 - [005 Default drink presets](decisions/005-default-drink-presets.md) — beer, wine, shot, soft drink
 - [006 Statistics in pure alcohol grams](decisions/006-stats-alcohol-grams.md) — forward-looking iPhone metric
 - [007 Photos iPhone-only](decisions/007-photos-iphone-only.md) — Watch text-only MVP
+- [008 FIFO remaining alcohol](decisions/008-fifo-remaining-alcohol.md) — per-drink remaining + time to clear
 
 ## Queries
 

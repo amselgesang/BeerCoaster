@@ -29,6 +29,7 @@ BeerMate optimizes for **ergonomic logging on the wrist** and **catalog + stats 
 - [Default drink presets](decisions/005-default-drink-presets.md) — beer, wine, shot, soft drink
 - [Statistics in pure alcohol grams](decisions/006-stats-alcohol-grams.md) — forward-looking iPhone metric
 - [Photos iPhone-only](decisions/007-photos-iphone-only.md) — Watch text-only MVP; no photos
+- [FIFO remaining alcohol](decisions/008-fifo-remaining-alcohol.md) — per-drink remaining grams + Tonight clear time; session Estimate formula unchanged; 3-minute shared refresh
 
 ## Open questions
 
