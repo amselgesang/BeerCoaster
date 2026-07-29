@@ -8,10 +8,10 @@ struct DurationFormatTests {
     }
 
     @Test func minutesOnlyUnderOneHour() {
-        #expect(DurationFormat.metabolismClearLabel(hours: 0.5) == "~30m to clear")
+        #expect(DurationFormat.metabolismClearLabel(hours: 0.5) == "Est. ~30m left")
     }
 
     @Test func hoursAndMinutes() {
-        #expect(DurationFormat.metabolismClearLabel(hours: 2 + 10.0/60.0) == "~2h 10m to clear")
+        #expect(DurationFormat.metabolismClearLabel(hours: 2 + 10.0/60.0) == "Est. ~2h 10m left")
     }
 }

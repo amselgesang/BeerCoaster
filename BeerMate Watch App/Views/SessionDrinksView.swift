@@ -19,6 +19,9 @@ struct SessionDrinksView: View {
                     Text(DurationFormat.metabolismClearLabel(hours: meta.remainingMetabolismHours))
                         .font(.caption)
                 }
+                NavigationLink("Disclaimer") {
+                    DisclaimerView()
+                }
             }
             Section("Drinks") {
                 if let meta {

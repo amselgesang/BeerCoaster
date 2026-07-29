@@ -6,8 +6,8 @@ enum DurationFormat {
         let totalMinutes = Int((hours * 60.0).rounded())
         let h = totalMinutes / 60
         let m = totalMinutes % 60
-        if h == 0 { return "~\(m)m to clear" }
-        if m == 0 { return "~\(h)h to clear" }
-        return "~\(h)h \(m)m to clear"
+        if h == 0 { return "Est. ~\(m)m left" }
+        if m == 0 { return "Est. ~\(h)h left" }
+        return "Est. ~\(h)h \(m)m left"
     }
 }
