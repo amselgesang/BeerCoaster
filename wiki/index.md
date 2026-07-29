@@ -17,19 +17,27 @@ Catalog of BeerMate wiki pages. Agents: read this first on query.
 
 ## Concepts
 
-_(filled in Task 5)_
+- [Session](concepts/session.md) — a night out / drinking period
+- [Drink type](concepts/drink-type.md) — catalog entry (ABV, size, photo)
+- [BAC estimate](concepts/bac-estimate.md) — on-device alcohol-level estimate
+- [Statistics](concepts/statistics.md) — week and month consumption views
+- [Disclaimer](concepts/disclaimer.md) — not medical / not for legal use
 
 ## Platforms
 
-_(filled in Task 5)_
+- [Watch app](platforms/watch-app.md) — logging + live estimate
+- [iPhone app](platforms/iphone-app.md) — catalog + stats (target not in Xcode yet)
 
 ## Systems
 
-_(filled in Task 5)_
+- [Alcohol math](systems/alcohol-math.md) — grams alcohol + Widmark-style estimate
+- [Sync](systems/sync.md) — Watch ↔ iPhone alignment
+- [Persistence](systems/persistence.md) — local storage assumptions
 
 ## Decisions
 
-_(filled in Task 5)_
+- [001 BAC as estimate](decisions/001-bac-as-estimate.md) — labeled estimate + disclaimer
+- [002 WatchConnectivity sync](decisions/002-sync-watchconnectivity.md) — provisional sync approach
 
 ## Queries
 
