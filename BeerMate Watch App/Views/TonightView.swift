@@ -12,6 +12,7 @@ struct TonightView: View {
     private var activeSessions: [DrinkingSession]
     @State private var now = Date()
     @State private var flashMessage: String?
+    @State private var flashToken = 0
 
     private var store: NightStore { NightStore(context: modelContext) }
 
@@ -42,6 +43,7 @@ struct TonightView: View {
                     ForEach(drinks, id: \.id) { drink in
                         Button {
                             store.log(drink: drink)
+                            flashToken += 1
                             flashMessage = drink.name
                             now = Date()
                             #if os(watchOS)
@@ -77,9 +79,14 @@ struct TonightView: View {
                 }
             }
             .onAppear { now = Date() }
-            .task(id: flashMessage) {
+            .task(id: flashToken) {
                 guard flashMessage != nil else { return }
-                try? await Task.sleep(for: .seconds(2))
+                do {
+                    try await Task.sleep(for: .seconds(2))
+                } catch {
+                    return
+                }
+                guard !Task.isCancelled else { return }
                 flashMessage = nil
             }
             .onReceive(Timer.publish(every: 30, on: .main, in: .common).autoconnect()) { date in
