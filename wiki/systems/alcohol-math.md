@@ -74,13 +74,14 @@ With β = 0.015 g/dL/h. Example: 70 kg male (*r* = 0.68) → ≈ **7.14 g/h**.
 
 ## FIFO remaining alcohol
 
-Per-drink **remaining grams** simulate metabolism at `gramsPerHour`, burning only the **oldest drink that still has remaining > 0** (FIFO queue):
+Per-drink **remaining grams** simulate metabolism at `gramsPerHour`, burning only the **oldest drink that still has remaining > 0** (FIFO queue). Simulation runs from the earliest `loggedAt` up to query time **`at`** — never past `at`.
 
 1. Sort session logs **oldest → newest** by `loggedAt`.
-2. From the earliest log time to “now”, apply burn at constant `gramsPerHour` against the front of the queue.
-3. When the front drink reaches 0, burn continues against the next drink.
-4. Soft drinks (`alcoholGrams == 0`): remaining always 0; they do not consume burn budget.
-5. Clamp each remaining to **≥ 0**.
+2. A drink **enters the queue only at its `loggedAt`** — it is not eligible for burn before that time.
+3. Walk the timeline from the earliest log to `at`: at each drink’s `loggedAt`, add that drink to the queue; **between events**, apply burn at constant `gramsPerHour` against the front of the queue for **already-logged drinks only** (burn does not affect drinks whose `loggedAt` is still in the future).
+4. When the front drink reaches 0, burn continues against the next drink in the queue.
+5. Soft drinks (`alcoholGrams == 0`): remaining always 0; they do not consume burn budget.
+6. Clamp each remaining to **≥ 0**.
 
 Output per drink: `originalGrams`, `remainingGrams`, `fractionRemaining` (0 if original is 0).
 

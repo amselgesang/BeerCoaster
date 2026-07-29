@@ -42,4 +42,4 @@ Full formula and constants: [alcohol math](../systems/alcohol-math.md).
 - Keep disclaimer accessible from estimate screens
 - Prefer calm, readable typography over alarmist styling
 - Clamp displayed value to ≥ 0
-- Refresh on appear and every 30 seconds while a session is active
+- Refresh on appear and every **3 minutes** while a session is active, plus **immediately** on log / undo / end (shared with remaining grams and metabolism time per [ADR 008](../decisions/008-fifo-remaining-alcohol.md))
