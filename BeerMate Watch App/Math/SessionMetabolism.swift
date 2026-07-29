@@ -55,18 +55,23 @@ enum SessionMetabolism {
 
         var remaining = sorted.map { max(0, $0.alcoholGrams) }
         var t = first.loggedAt
-
-        for index in 1..<sorted.count {
-            let next = sorted[index].loggedAt
-            let dtHours = max(0, next.timeIntervalSince(t) / 3600)
-            let burn = gramsPerHour * dtHours
-            applyBurn(burn, to: &remaining, onlyFirst: index)
-            t = next
+        var i = 1
+        while i < sorted.count {
+            let next = sorted[i].loggedAt
+            let end = min(next, at)
+            if end > t {
+                let dtHours = end.timeIntervalSince(t) / 3600
+                applyBurn(gramsPerHour * max(0, dtHours), to: &remaining, onlyFirst: i)
+                t = end
+            }
+            if next > at { break }
+            i += 1
+            t = max(t, next)
         }
-
-        let finalDtHours = max(0, at.timeIntervalSince(t) / 3600)
-        let finalBurn = gramsPerHour * finalDtHours
-        applyBurn(finalBurn, to: &remaining, onlyFirst: sorted.count)
+        if at > t {
+            let dtHours = at.timeIntervalSince(t) / 3600
+            applyBurn(gramsPerHour * max(0, dtHours), to: &remaining, onlyFirst: i)
+        }
 
         let rows = zip(sorted, remaining).map { drink, rem in
             let original = max(0, drink.alcoholGrams)

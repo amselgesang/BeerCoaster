@@ -44,6 +44,20 @@ struct SessionMetabolismTests {
         #expect(abs(byId[beer]!.remainingGrams - (19.725 - 7.14)) < 0.01)
     }
 
+
+    @Test func evaluationStopsAtQueryTimeBeforeLaterDrink() {
+        let a = UUID(); let b = UUID()
+        let drinks = [
+            DrinkAlcoholSnapshot(id: a, loggedAt: t0, alcoholGrams: 19.725, name: "A"),
+            DrinkAlcoholSnapshot(id: b, loggedAt: t0.addingTimeInterval(7200), alcoholGrams: 10, name: "B"),
+        ]
+        let at = t0.addingTimeInterval(3600) // 1h, before B
+        let result = SessionMetabolism.compute(drinks: drinks, bodyWeightKg: 70, r: 0.68, at: at)
+        let byId = Dictionary(uniqueKeysWithValues: result.rowsOldestFirst.map { ($0.id, $0) })
+        #expect(abs(byId[a]!.remainingGrams - (19.725 - 7.14)) < 0.01)
+        #expect(abs(byId[b]!.remainingGrams - 10) < 0.01)
+    }
+
     @Test func burnDoesNotTouchFutureDrinks() {
         let a = UUID(); let b = UUID()
         let drinks = [
