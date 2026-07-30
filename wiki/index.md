@@ -38,7 +38,8 @@ Catalog of BeerMate wiki pages. Agents: read this first on query.
 ## Decisions
 
 - [001 BAC as estimate](decisions/001-bac-as-estimate.md) — labeled estimate + disclaimer
-- [002 WatchConnectivity sync](decisions/002-sync-watchconnectivity.md) — required for Watch ↔ iPhone; App Group is per-device
+- [002 WatchConnectivity sync](decisions/002-sync-watchconnectivity.md) — bidirectional snapshot sync via `transferFile`; App Group is per-device
+- [013 Sync role ownership](decisions/013-sync-role-ownership.md) — Watch owns sessions/logs; iPhone owns drink types/profile
 - [003 Personalization — weight and sex](decisions/003-personalization-weight-sex.md) — r and fixed β
 - [004 Session auto-start, manual end](decisions/004-session-autostart-manual-end.md) — first log starts; End night only
 - [005 Default drink presets](decisions/005-default-drink-presets.md) — beer, wine, shot, soft drink

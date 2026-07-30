@@ -4,29 +4,36 @@ type: decision
 updated: 2026-07-30
 sources:
   - raw/product-brief.md
+  - docs/superpowers/specs/2026-07-30-watchconnectivity-sync-design.md
 ---
 
 # ADR 002: WatchConnectivity sync
 
 ## Status
 
-Accepted (2026-07-30) — **amended:** WatchConnectivity (or CloudKit) is required for Watch ↔ iPhone data alignment; App Group alone cannot sync across devices ([009](009-app-group-shared-store.md))
+Accepted (2026-07-30) — **amended:** bidirectional snapshot sync via `WCSession.transferFile`; role-based ownership in [013](013-sync-role-ownership.md); CloudKit deferred
 
 ## Context
 
-Watch and iPhone must share drink types and session logs for true companion stats/catalog. App Groups only share storage among processes on the **same** physical device. An earlier wording deferred WatchConnectivity in favor of App Group “shared store”; that does not move rows from Watch storage to iPhone storage.
+Watch and iPhone must share drink types and session logs for true companion stats/catalog. App Groups only share storage among processes on the **same** physical device ([009](009-app-group-shared-store.md)). An earlier wording deferred WatchConnectivity in favor of App Group “shared store”; that does not move rows from Watch storage to iPhone storage.
+
+The next sync slice ships **bidirectional** alignment: Watch nights appear in iPhone Stats; iPhone catalog and profile edits propagate to Watch.
 
 ## Decision
 
-- Use **WatchConnectivity** (message / file / application context transfer) as the **primary near-term** Watch ↔ iPhone sync mechanism when shipping cross-device alignment.
+- Use **WatchConnectivity** as the **primary near-term** Watch ↔ iPhone sync mechanism.
+- **Direction:** bidirectional — each device sends snapshots of entities it owns (see [013](013-sync-role-ownership.md)).
+- **Transport:** **snapshot sync** — encode a `SyncSnapshot` JSON payload and deliver via **`WCSession.transferFile`** for all outbound snapshots (single code path; avoids dual routing by payload size).
 - Keep **App Group + BeerMateCore** for per-device store layout and same-device extensions ([009](009-app-group-shared-store.md)).
 - **Defer CloudKit/iCloud** until multi-device-beyond-pair or offline multi-phone needs appear.
-- Until WC (or CloudKit) ships, iPhone stats remain **iPhone-local**.
+- **Defer** live `sendMessage`-only paths, conflict UI, and photos ([007](007-photos-iphone-only.md)).
+- Triggers: after authoritative local write, on `WCSession` activation/reachability; iPhone may expose **Sync now**. Apply is idempotent.
 
 ## Consequences
 
-- First iPhone stats shell can ship without WC (may show empty until phone-side logs or sync)
-- Conflict rules and source-of-truth for active session become required when WC lands ([sync](../systems/sync.md))
+- iPhone stats can show Watch nights once sync delivers; until then, stats remain iPhone-local
+- Role ownership and delete semantics are documented in [013](013-sync-role-ownership.md) and [sync](../systems/sync.md)
+- `BeerMateCore` gains `SyncSnapshot`, `SyncMerge`, and codec helpers testable without WC hardware
 - Do not document App Group as Watch↔iPhone sync
 
-Related: [Sync](../systems/sync.md), [Persistence](../systems/persistence.md), [009 — App Group](009-app-group-shared-store.md), [iPhone app](../platforms/iphone-app.md).
+Related: [013 — Role ownership](013-sync-role-ownership.md), [Sync](../systems/sync.md), [Persistence](../systems/persistence.md), [009 — App Group](009-app-group-shared-store.md), [iPhone app](../platforms/iphone-app.md).

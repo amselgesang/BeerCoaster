@@ -17,13 +17,14 @@ BeerMate optimizes for **ergonomic logging on the wrist** and **catalog + stats 
 1. Watch: onboarding, preset drink logging, live labeled estimate, undo / end night — SwiftData via **`SharedStore`** (Watch App Group store)
 2. Shared models/math in **`BeerMateCore`** ([009](decisions/009-app-group-shared-store.md))
 3. iPhone stats UI (totals + daily chart) — **shipped** in `StatsView` (**iPhone-local** data until sync); catalog CRUD and photos deferred
-4. **WatchConnectivity** (or CloudKit) for Watch ↔ iPhone alignment — **next sync slice** ([002](decisions/002-sync-watchconnectivity.md)); App Group is per-device only
+4. **WatchConnectivity** snapshot sync for Watch ↔ iPhone alignment — **in progress** ([002](decisions/002-sync-watchconnectivity.md), [013](decisions/013-sync-role-ownership.md)); always `transferFile`; App Group is per-device only
 5. Clear disclaimer near every estimate
 
 ## Decisions so far
 
 - [BAC as estimate](decisions/001-bac-as-estimate.md) — Widmark-style, labeled, non-medical
-- [WatchConnectivity sync](decisions/002-sync-watchconnectivity.md) — required for Watch ↔ iPhone alignment; App Group is per-device only
+- [WatchConnectivity sync](decisions/002-sync-watchconnectivity.md) — bidirectional snapshot sync via `transferFile`; CloudKit deferred
+- [Sync role ownership](decisions/013-sync-role-ownership.md) — Watch: sessions/logs; iPhone: drink types/profile; soft-delete + deletedIds
 - [Personalization — weight and sex](decisions/003-personalization-weight-sex.md) — r = 0.68 / 0.55; fixed β = 0.015 g/dL/h
 - [Session auto-start, manual end](decisions/004-session-autostart-manual-end.md) — first log starts; End night only
 - [Default drink presets](decisions/005-default-drink-presets.md) — beer, wine, shot, soft drink
@@ -41,8 +42,7 @@ Collected on [Later releases](concepts/later-releases.md) (not scheduled): sessi
 
 ## Open questions
 
-> Open question: Sync conflict rules when both devices edit catalog offline (required when WatchConnectivity lands)
-> Open question: Phone vs Watch as source of truth for active session events over WC
+_(Sync conflict and source-of-truth questions closed by [013](decisions/013-sync-role-ownership.md).)_
 
 ## Contradictions / gaps
 

@@ -57,3 +57,10 @@ Append-only record of wiki operations.
 - Updated: persistence, sync, overview, iphone-app, synthesis
 - iPhone StatsView documented as iPhone-local until WatchConnectivity/CloudKit
 - Spec note: `docs/superpowers/specs/2026-07-30-iphone-blocking-decisions-design.md` amendment
+
+## [2026-07-30] ingest | WatchConnectivity sync design
+
+- Amended: 002-sync-watchconnectivity — bidirectional snapshot sync; always `transferFile`; CloudKit deferred
+- Decision: 013-sync-role-ownership — Watch owns sessions/logs; iPhone owns drink types/profile; soft-delete + deletedIds
+- Updated: sync, index, synthesis
+- Source: design spec `docs/superpowers/specs/2026-07-30-watchconnectivity-sync-design.md`

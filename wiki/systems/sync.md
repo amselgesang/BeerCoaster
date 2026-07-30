@@ -4,6 +4,7 @@ type: system
 updated: 2026-07-30
 sources:
   - raw/product-brief.md
+  - docs/superpowers/specs/2026-07-30-watchconnectivity-sync-design.md
 ---
 
 # Sync
@@ -12,18 +13,23 @@ Keep Watch and iPhone aligned on drink types and session logs.
 
 ## Current reality
 
-**App Group does not sync Watch ↔ iPhone.** Each device has its own store ([009](../decisions/009-app-group-shared-store.md)). iPhone [stats](../concepts/statistics.md) show **iPhone-local** logs until a transport ships.
+**App Group does not sync Watch ↔ iPhone.** Each device has its own store ([009](../decisions/009-app-group-shared-store.md)). iPhone [stats](../concepts/statistics.md) show **iPhone-local** logs until the WatchConnectivity snapshot pipeline ships.
 
-## Planned (not shipped)
+## Snapshot design (approved; implementation in progress)
 
-Use **WatchConnectivity** as the near-term Watch ↔ iPhone sync mechanism ([002](../decisions/002-sync-watchconnectivity.md)):
+**Bidirectional** snapshot sync over WatchConnectivity ([002](../decisions/002-sync-watchconnectivity.md)) with **role-based ownership** ([013](../decisions/013-sync-role-ownership.md)):
 
-- Drink type catalog
-- Session events (drink logged, session start/end)
+| Entity | Authoritative device |
+|---|---|
+| `DrinkingSession`, `DrinkLog` | Watch |
+| `DrinkType`, `UserProfile` | iPhone |
 
-**CloudKit / iCloud** deferred until multi-device-beyond-pair need appears.
+**Transport:** encode a `SyncSnapshot` as JSON and send via **`WCSession.transferFile`** for all outbound snapshots.
 
-> Open question: Conflict rules if both devices edit catalog offline?
-> Open question: Is the phone or watch the source of truth for active session events?
+**Deletes:** soft-delete tombstones (`deletedAt`) on drink types; Watch snapshots include `deletedSessionIds` / `deletedDrinkLogIds` for removed sessions/logs.
 
-Related: [Persistence](persistence.md), [Watch](../platforms/watch-app.md), [iPhone](../platforms/iphone-app.md).
+**Triggers:** after authoritative local write, on session activation/reachability; optional iPhone **Sync now**. Apply is idempotent via `SyncMerge` in `BeerMateCore`.
+
+**Deferred:** CloudKit/iCloud, live `sendMessage`-only path, conflict UI, photos ([007](../decisions/007-photos-iphone-only.md)).
+
+Related: [Persistence](persistence.md), [Watch](../platforms/watch-app.md), [iPhone](../platforms/iphone-app.md), [013 — Role ownership](../decisions/013-sync-role-ownership.md).
