@@ -12,6 +12,7 @@ import BeerMateCore
 @main
 struct BeerMate_Watch_AppApp: App {
     private let container: ModelContainer
+    private let syncService = SyncService()
 
     init() {
         do {
@@ -21,6 +22,7 @@ struct BeerMate_Watch_AppApp: App {
         } catch {
             fatalError("Failed to create ModelContainer: \(error)")
         }
+        syncService.start(context: container.mainContext)
     }
 
     var body: some Scene {
