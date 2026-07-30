@@ -15,10 +15,10 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "2277B02B301A00930014EADC"
-               BuildableName = "BeerMate.app"
-               BlueprintName = "BeerMate"
-               ReferencedContainer = "container:BeerMate.xcodeproj">
+               BlueprintIdentifier = "2277B031301A00930014EADC"
+               BuildableName = "BeerCoaster Watch App.app"
+               BlueprintName = "BeerCoaster Watch App"
+               ReferencedContainer = "container:BeerCoaster.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
          <BuildActionEntry
@@ -29,10 +29,10 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "2277B031301A00930014EADC"
-               BuildableName = "BeerMate Watch App.app"
-               BlueprintName = "BeerMate Watch App"
-               ReferencedContainer = "container:BeerMate.xcodeproj">
+               BlueprintIdentifier = "2277B02B301A00930014EADC"
+               BuildableName = "BeerCoaster.app"
+               BlueprintName = "BeerCoaster"
+               ReferencedContainer = "container:BeerCoaster.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -44,7 +44,7 @@
       shouldUseLaunchSchemeArgsEnv = "YES">
       <TestPlans>
          <TestPlanReference
-            reference = "container:BeerMate Watch App.xctestplan"
+            reference = "container:BeerCoaster Watch App.xctestplan"
             default = "YES">
          </TestPlanReference>
       </TestPlans>
@@ -55,9 +55,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "2277B040301A00950014EADC"
-               BuildableName = "BeerMate Watch AppTests.xctest"
-               BlueprintName = "BeerMate Watch AppTests"
-               ReferencedContainer = "container:BeerMate.xcodeproj">
+               BuildableName = "BeerCoaster Watch AppTests.xctest"
+               BlueprintName = "BeerCoaster Watch AppTests"
+               ReferencedContainer = "container:BeerCoaster.xcodeproj">
             </BuildableReference>
          </TestableReference>
          <TestableReference
@@ -66,9 +66,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "2277B04A301A00950014EADC"
-               BuildableName = "BeerMate Watch AppUITests.xctest"
-               BlueprintName = "BeerMate Watch AppUITests"
-               ReferencedContainer = "container:BeerMate.xcodeproj">
+               BuildableName = "BeerCoaster Watch AppUITests.xctest"
+               BlueprintName = "BeerCoaster Watch AppUITests"
+               ReferencedContainer = "container:BeerCoaster.xcodeproj">
             </BuildableReference>
          </TestableReference>
       </Testables>
@@ -88,10 +88,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "2277B02B301A00930014EADC"
-            BuildableName = "BeerMate.app"
-            BlueprintName = "BeerMate"
-            ReferencedContainer = "container:BeerMate.xcodeproj">
+            BlueprintIdentifier = "2277B031301A00930014EADC"
+            BuildableName = "BeerCoaster Watch App.app"
+            BlueprintName = "BeerCoaster Watch App"
+            ReferencedContainer = "container:BeerCoaster.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -105,10 +105,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "2277B02B301A00930014EADC"
-            BuildableName = "BeerMate.app"
-            BlueprintName = "BeerMate"
-            ReferencedContainer = "container:BeerMate.xcodeproj">
+            BlueprintIdentifier = "2277B031301A00930014EADC"
+            BuildableName = "BeerCoaster Watch App.app"
+            BlueprintName = "BeerCoaster Watch App"
+            ReferencedContainer = "container:BeerCoaster.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

@@ -11,7 +11,7 @@
   "defaultOptions" : {
     "performanceAntipatternCheckerEnabled" : true,
     "targetForVariableExpansion" : {
-      "containerPath" : "container:BeerMate.xcodeproj",
+      "containerPath" : "container:BeerCoaster.xcodeproj",
       "identifier" : "2277B031301A00930014EADC",
       "name" : "BeerCoaster Watch App"
     }
@@ -20,7 +20,7 @@
     {
       "parallelizable" : true,
       "target" : {
-        "containerPath" : "container:BeerMate.xcodeproj",
+        "containerPath" : "container:BeerCoaster.xcodeproj",
         "identifier" : "2277B040301A00950014EADC",
         "name" : "BeerCoaster Watch AppTests"
       }
@@ -28,7 +28,7 @@
     {
       "parallelizable" : true,
       "target" : {
-        "containerPath" : "container:BeerMate.xcodeproj",
+        "containerPath" : "container:BeerCoaster.xcodeproj",
         "identifier" : "2277B04A301A00950014EADC",
         "name" : "BeerCoaster Watch AppUITests"
       }

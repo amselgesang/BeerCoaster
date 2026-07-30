@@ -7,10 +7,10 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		2277B033301A00930014EADC /* BeerMate Watch App.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 2277B032301A00930014EADC /* BeerMate Watch App.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		2286D750301B1C9900233F0F /* BeerMateCore in Frameworks */ = {isa = PBXBuildFile; productRef = 716B122749E994902BACC438 /* BeerMateCore */; };
-		2286D751301B1C9900233F0F /* BeerMateCore in Frameworks */ = {isa = PBXBuildFile; productRef = FF8F7B53C17756E5422DE5DE /* BeerMateCore */; };
-		D9D94BDD45A2E0AB3E393BE0 /* BeerMateCore in Frameworks */ = {isa = PBXBuildFile; productRef = E6B5EC02A736B5A55279BAC9 /* BeerMateCore */; };
+		2277B033301A00930014EADC /* BeerCoaster Watch App.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 2277B032301A00930014EADC /* BeerCoaster Watch App.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		2286D750301B1C9900233F0F /* BeerCoasterCore in Frameworks */ = {isa = PBXBuildFile; productRef = 716B122749E994902BACC438 /* BeerCoasterCore */; };
+		2286D751301B1C9900233F0F /* BeerCoasterCore in Frameworks */ = {isa = PBXBuildFile; productRef = FF8F7B53C17756E5422DE5DE /* BeerCoasterCore */; };
+		D9D94BDD45A2E0AB3E393BE0 /* BeerCoasterCore in Frameworks */ = {isa = PBXBuildFile; productRef = E6B5EC02A736B5A55279BAC9 /* BeerCoasterCore */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -19,21 +19,21 @@
 			containerPortal = 2277B026301A00930014EADC /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 2277B031301A00930014EADC;
-			remoteInfo = "BeerMate Watch App";
+			remoteInfo = "BeerCoaster Watch App";
 		};
 		2277B042301A00950014EADC /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 2277B026301A00930014EADC /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 2277B031301A00930014EADC;
-			remoteInfo = "BeerMate Watch App";
+			remoteInfo = "BeerCoaster Watch App";
 		};
 		2277B04C301A00950014EADC /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 2277B026301A00930014EADC /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 2277B031301A00930014EADC;
-			remoteInfo = "BeerMate Watch App";
+			remoteInfo = "BeerCoaster Watch App";
 		};
 /* End PBXContainerItemProxy section */
 
@@ -44,7 +44,7 @@
 			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
 			dstSubfolderSpec = 16;
 			files = (
-				2277B033301A00930014EADC /* BeerMate Watch App.app in Embed Watch Content */,
+				2277B033301A00930014EADC /* BeerCoaster Watch App.app in Embed Watch Content */,
 			);
 			name = "Embed Watch Content";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -52,32 +52,32 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		2277B02C301A00930014EADC /* BeerMate.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BeerMate.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		2277B032301A00930014EADC /* BeerMate Watch App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "BeerMate Watch App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
-		2277B041301A00950014EADC /* BeerMate Watch AppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "BeerMate Watch AppTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
-		2277B04B301A00950014EADC /* BeerMate Watch AppUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "BeerMate Watch AppUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
-		22CEB0A1301A3F4F008F2FFA /* BeerMate Watch App.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; path = "BeerMate Watch App.xctestplan"; sourceTree = "<group>"; };
+		2277B02C301A00930014EADC /* BeerCoaster.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BeerCoaster.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		2277B032301A00930014EADC /* BeerCoaster Watch App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "BeerCoaster Watch App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		2277B041301A00950014EADC /* BeerCoaster Watch AppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "BeerCoaster Watch AppTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		2277B04B301A00950014EADC /* BeerCoaster Watch AppUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "BeerCoaster Watch AppUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		22CEB0A1301A3F4F008F2FFA /* BeerCoaster Watch App.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; path = "BeerCoaster Watch App.xctestplan"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		2277B027301A00930014EADC /* BeerMate */ = {
+		2277B027301A00930014EADC /* BeerCoaster */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = BeerMate;
+			path = BeerCoaster;
 			sourceTree = "<group>";
 		};
-		2277B036301A00930014EADC /* BeerMate Watch App */ = {
+		2277B036301A00930014EADC /* BeerCoaster Watch App */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = "BeerMate Watch App";
+			path = "BeerCoaster Watch App";
 			sourceTree = "<group>";
 		};
-		2277B044301A00950014EADC /* BeerMate Watch AppTests */ = {
+		2277B044301A00950014EADC /* BeerCoaster Watch AppTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = "BeerMate Watch AppTests";
+			path = "BeerCoaster Watch AppTests";
 			sourceTree = "<group>";
 		};
-		2277B04E301A00950014EADC /* BeerMate Watch AppUITests */ = {
+		2277B04E301A00950014EADC /* BeerCoaster Watch AppUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = "BeerMate Watch AppUITests";
+			path = "BeerCoaster Watch AppUITests";
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -87,7 +87,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				2286D750301B1C9900233F0F /* BeerMateCore in Frameworks */,
+				2286D750301B1C9900233F0F /* BeerCoasterCore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -95,7 +95,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				D9D94BDD45A2E0AB3E393BE0 /* BeerMateCore in Frameworks */,
+				D9D94BDD45A2E0AB3E393BE0 /* BeerCoasterCore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -103,7 +103,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				2286D751301B1C9900233F0F /* BeerMateCore in Frameworks */,
+				2286D751301B1C9900233F0F /* BeerCoasterCore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -120,11 +120,11 @@
 		2277B025301A00930014EADC = {
 			isa = PBXGroup;
 			children = (
-				22CEB0A1301A3F4F008F2FFA /* BeerMate Watch App.xctestplan */,
-				2277B027301A00930014EADC /* BeerMate */,
-				2277B036301A00930014EADC /* BeerMate Watch App */,
-				2277B044301A00950014EADC /* BeerMate Watch AppTests */,
-				2277B04E301A00950014EADC /* BeerMate Watch AppUITests */,
+				22CEB0A1301A3F4F008F2FFA /* BeerCoaster Watch App.xctestplan */,
+				2277B027301A00930014EADC /* BeerCoaster */,
+				2277B036301A00930014EADC /* BeerCoaster Watch App */,
+				2277B044301A00950014EADC /* BeerCoaster Watch AppTests */,
+				2277B04E301A00950014EADC /* BeerCoaster Watch AppUITests */,
 				2277B02D301A00930014EADC /* Products */,
 			);
 			sourceTree = "<group>";
@@ -132,10 +132,10 @@
 		2277B02D301A00930014EADC /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				2277B02C301A00930014EADC /* BeerMate.app */,
-				2277B032301A00930014EADC /* BeerMate Watch App.app */,
-				2277B041301A00950014EADC /* BeerMate Watch AppTests.xctest */,
-				2277B04B301A00950014EADC /* BeerMate Watch AppUITests.xctest */,
+				2277B02C301A00930014EADC /* BeerCoaster.app */,
+				2277B032301A00930014EADC /* BeerCoaster Watch App.app */,
+				2277B041301A00950014EADC /* BeerCoaster Watch AppTests.xctest */,
+				2277B04B301A00950014EADC /* BeerCoaster Watch AppUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -143,9 +143,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		2277B02B301A00930014EADC /* BeerMate */ = {
+		2277B02B301A00930014EADC /* BeerCoaster */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 2277B059301A00950014EADC /* Build configuration list for PBXNativeTarget "BeerMate" */;
+			buildConfigurationList = 2277B059301A00950014EADC /* Build configuration list for PBXNativeTarget "BeerCoaster" */;
 			buildPhases = (
 				1E0498246B9B15971244B990 /* Sources */,
 				3A475C8A7704019320850B21 /* Frameworks */,
@@ -158,19 +158,19 @@
 				2277B035301A00930014EADC /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				2277B027301A00930014EADC /* BeerMate */,
+				2277B027301A00930014EADC /* BeerCoaster */,
 			);
-			name = BeerMate;
+			name = BeerCoaster;
 			packageProductDependencies = (
-				E6B5EC02A736B5A55279BAC9 /* BeerMateCore */,
+				E6B5EC02A736B5A55279BAC9 /* BeerCoasterCore */,
 			);
-			productName = BeerMate;
-			productReference = 2277B02C301A00930014EADC /* BeerMate.app */;
+			productName = BeerCoaster;
+			productReference = 2277B02C301A00930014EADC /* BeerCoaster.app */;
 			productType = "com.apple.product-type.application";
 		};
-		2277B031301A00930014EADC /* BeerMate Watch App */ = {
+		2277B031301A00930014EADC /* BeerCoaster Watch App */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 2277B055301A00950014EADC /* Build configuration list for PBXNativeTarget "BeerMate Watch App" */;
+			buildConfigurationList = 2277B055301A00950014EADC /* Build configuration list for PBXNativeTarget "BeerCoaster Watch App" */;
 			buildPhases = (
 				2277B02E301A00930014EADC /* Sources */,
 				2277B02F301A00930014EADC /* Frameworks */,
@@ -181,19 +181,19 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				2277B036301A00930014EADC /* BeerMate Watch App */,
+				2277B036301A00930014EADC /* BeerCoaster Watch App */,
 			);
-			name = "BeerMate Watch App";
+			name = "BeerCoaster Watch App";
 			packageProductDependencies = (
-				716B122749E994902BACC438 /* BeerMateCore */,
+				716B122749E994902BACC438 /* BeerCoasterCore */,
 			);
-			productName = "BeerMate Watch App";
-			productReference = 2277B032301A00930014EADC /* BeerMate Watch App.app */;
+			productName = "BeerCoaster Watch App";
+			productReference = 2277B032301A00930014EADC /* BeerCoaster Watch App.app */;
 			productType = "com.apple.product-type.application";
 		};
-		2277B040301A00950014EADC /* BeerMate Watch AppTests */ = {
+		2277B040301A00950014EADC /* BeerCoaster Watch AppTests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 2277B05C301A00950014EADC /* Build configuration list for PBXNativeTarget "BeerMate Watch AppTests" */;
+			buildConfigurationList = 2277B05C301A00950014EADC /* Build configuration list for PBXNativeTarget "BeerCoaster Watch AppTests" */;
 			buildPhases = (
 				2277B03D301A00950014EADC /* Sources */,
 				2277B03E301A00950014EADC /* Frameworks */,
@@ -205,19 +205,19 @@
 				2277B043301A00950014EADC /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				2277B044301A00950014EADC /* BeerMate Watch AppTests */,
+				2277B044301A00950014EADC /* BeerCoaster Watch AppTests */,
 			);
-			name = "BeerMate Watch AppTests";
+			name = "BeerCoaster Watch AppTests";
 			packageProductDependencies = (
-				FF8F7B53C17756E5422DE5DE /* BeerMateCore */,
+				FF8F7B53C17756E5422DE5DE /* BeerCoasterCore */,
 			);
-			productName = "BeerMate Watch AppTests";
-			productReference = 2277B041301A00950014EADC /* BeerMate Watch AppTests.xctest */;
+			productName = "BeerCoaster Watch AppTests";
+			productReference = 2277B041301A00950014EADC /* BeerCoaster Watch AppTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
-		2277B04A301A00950014EADC /* BeerMate Watch AppUITests */ = {
+		2277B04A301A00950014EADC /* BeerCoaster Watch AppUITests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 2277B05F301A00950014EADC /* Build configuration list for PBXNativeTarget "BeerMate Watch AppUITests" */;
+			buildConfigurationList = 2277B05F301A00950014EADC /* Build configuration list for PBXNativeTarget "BeerCoaster Watch AppUITests" */;
 			buildPhases = (
 				2277B047301A00950014EADC /* Sources */,
 				2277B048301A00950014EADC /* Frameworks */,
@@ -229,13 +229,13 @@
 				2277B04D301A00950014EADC /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				2277B04E301A00950014EADC /* BeerMate Watch AppUITests */,
+				2277B04E301A00950014EADC /* BeerCoaster Watch AppUITests */,
 			);
-			name = "BeerMate Watch AppUITests";
+			name = "BeerCoaster Watch AppUITests";
 			packageProductDependencies = (
 			);
-			productName = "BeerMate Watch AppUITests";
-			productReference = 2277B04B301A00950014EADC /* BeerMate Watch AppUITests.xctest */;
+			productName = "BeerCoaster Watch AppUITests";
+			productReference = 2277B04B301A00950014EADC /* BeerCoaster Watch AppUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 /* End PBXNativeTarget section */
@@ -264,7 +264,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 2277B029301A00930014EADC /* Build configuration list for PBXProject "BeerMate" */;
+			buildConfigurationList = 2277B029301A00930014EADC /* Build configuration list for PBXProject "BeerCoaster" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -274,17 +274,17 @@
 			mainGroup = 2277B025301A00930014EADC;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				01EB92D737FF804D18FA0EFF /* XCLocalSwiftPackageReference "Packages/BeerMateCore" */,
+				01EB92D737FF804D18FA0EFF /* XCLocalSwiftPackageReference "Packages/BeerCoasterCore" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 2277B02D301A00930014EADC /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				2277B02B301A00930014EADC /* BeerMate */,
-				2277B031301A00930014EADC /* BeerMate Watch App */,
-				2277B040301A00950014EADC /* BeerMate Watch AppTests */,
-				2277B04A301A00950014EADC /* BeerMate Watch AppUITests */,
+				2277B02B301A00930014EADC /* BeerCoaster */,
+				2277B031301A00930014EADC /* BeerCoaster Watch App */,
+				2277B040301A00950014EADC /* BeerCoaster Watch AppTests */,
+				2277B04A301A00950014EADC /* BeerCoaster Watch AppUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -354,17 +354,17 @@
 /* Begin PBXTargetDependency section */
 		2277B035301A00930014EADC /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 2277B031301A00930014EADC /* BeerMate Watch App */;
+			target = 2277B031301A00930014EADC /* BeerCoaster Watch App */;
 			targetProxy = 2277B034301A00930014EADC /* PBXContainerItemProxy */;
 		};
 		2277B043301A00950014EADC /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 2277B031301A00930014EADC /* BeerMate Watch App */;
+			target = 2277B031301A00930014EADC /* BeerCoaster Watch App */;
 			targetProxy = 2277B042301A00950014EADC /* PBXContainerItemProxy */;
 		};
 		2277B04D301A00950014EADC /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 2277B031301A00930014EADC /* BeerMate Watch App */;
+			target = 2277B031301A00930014EADC /* BeerCoaster Watch App */;
 			targetProxy = 2277B04C301A00950014EADC /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
@@ -491,22 +491,22 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = "BeerMate Watch App/BeerMate.entitlements";
+				CODE_SIGN_ENTITLEMENTS = "BeerCoaster Watch App/BeerCoaster.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = Z4JDQGR29E;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = BeerMate;
+				INFOPLIST_KEY_CFBundleDisplayName = BeerCoaster;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
-				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = eu.tamascom.concepts.BeerMate;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = eu.tamascom.concepts.BeerCoaster;
 				INFOPLIST_KEY_WKWatchOnly = NO;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = eu.tamascom.concepts.BeerMate.watchkitapp;
+				PRODUCT_BUNDLE_IDENTIFIER = eu.tamascom.concepts.BeerCoaster.watchkitapp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = watchos;
 				SKIP_INSTALL = YES;
@@ -526,22 +526,22 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = "BeerMate Watch App/BeerMate.entitlements";
+				CODE_SIGN_ENTITLEMENTS = "BeerCoaster Watch App/BeerCoaster.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = Z4JDQGR29E;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = BeerMate;
+				INFOPLIST_KEY_CFBundleDisplayName = BeerCoaster;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
-				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = eu.tamascom.concepts.BeerMate;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = eu.tamascom.concepts.BeerCoaster;
 				INFOPLIST_KEY_WKWatchOnly = NO;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = eu.tamascom.concepts.BeerMate.watchkitapp;
+				PRODUCT_BUNDLE_IDENTIFIER = eu.tamascom.concepts.BeerCoaster.watchkitapp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = watchos;
 				SKIP_INSTALL = YES;
@@ -561,15 +561,15 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_ENTITLEMENTS = BeerMate/BeerMate.entitlements;
+				CODE_SIGN_ENTITLEMENTS = BeerCoaster/BeerCoaster.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = Z4JDQGR29E;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = BeerMate;
+				INFOPLIST_KEY_CFBundleDisplayName = BeerCoaster;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = eu.tamascom.concepts.BeerMate;
+				PRODUCT_BUNDLE_IDENTIFIER = eu.tamascom.concepts.BeerCoaster;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -583,15 +583,15 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_ENTITLEMENTS = BeerMate/BeerMate.entitlements;
+				CODE_SIGN_ENTITLEMENTS = BeerCoaster/BeerCoaster.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = Z4JDQGR29E;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = BeerMate;
+				INFOPLIST_KEY_CFBundleDisplayName = BeerCoaster;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = eu.tamascom.concepts.BeerMate;
+				PRODUCT_BUNDLE_IDENTIFIER = eu.tamascom.concepts.BeerCoaster;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -611,7 +611,7 @@
 				DEVELOPMENT_TEAM = Z4JDQGR29E;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "eu.tamascom.concepts.BeerMate-Watch-AppTests";
+				PRODUCT_BUNDLE_IDENTIFIER = "eu.tamascom.concepts.BeerCoaster-Watch-AppTests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = watchos;
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
@@ -620,7 +620,7 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 4;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BeerMate Watch App.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/BeerMate Watch App";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BeerCoaster Watch App.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/BeerCoaster Watch App";
 				WATCHOS_DEPLOYMENT_TARGET = 26.5;
 			};
 			name = Debug;
@@ -634,7 +634,7 @@
 				DEVELOPMENT_TEAM = Z4JDQGR29E;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "eu.tamascom.concepts.BeerMate-Watch-AppTests";
+				PRODUCT_BUNDLE_IDENTIFIER = "eu.tamascom.concepts.BeerCoaster-Watch-AppTests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = watchos;
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
@@ -643,7 +643,7 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 4;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BeerMate Watch App.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/BeerMate Watch App";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BeerCoaster Watch App.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/BeerCoaster Watch App";
 				VALIDATE_PRODUCT = YES;
 				WATCHOS_DEPLOYMENT_TARGET = 26.5;
 			};
@@ -657,7 +657,7 @@
 				DEVELOPMENT_TEAM = Z4JDQGR29E;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "eu.tamascom.concepts.BeerMate-Watch-AppUITests";
+				PRODUCT_BUNDLE_IDENTIFIER = "eu.tamascom.concepts.BeerCoaster-Watch-AppUITests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = watchos;
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
@@ -666,7 +666,7 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 4;
-				TEST_TARGET_NAME = "BeerMate Watch App";
+				TEST_TARGET_NAME = "BeerCoaster Watch App";
 				WATCHOS_DEPLOYMENT_TARGET = 26.5;
 			};
 			name = Debug;
@@ -679,7 +679,7 @@
 				DEVELOPMENT_TEAM = Z4JDQGR29E;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "eu.tamascom.concepts.BeerMate-Watch-AppUITests";
+				PRODUCT_BUNDLE_IDENTIFIER = "eu.tamascom.concepts.BeerCoaster-Watch-AppUITests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = watchos;
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
@@ -688,7 +688,7 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 4;
-				TEST_TARGET_NAME = "BeerMate Watch App";
+				TEST_TARGET_NAME = "BeerCoaster Watch App";
 				VALIDATE_PRODUCT = YES;
 				WATCHOS_DEPLOYMENT_TARGET = 26.5;
 			};
@@ -697,7 +697,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		2277B029301A00930014EADC /* Build configuration list for PBXProject "BeerMate" */ = {
+		2277B029301A00930014EADC /* Build configuration list for PBXProject "BeerCoaster" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				2277B053301A00950014EADC /* Debug */,
@@ -706,7 +706,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		2277B055301A00950014EADC /* Build configuration list for PBXNativeTarget "BeerMate Watch App" */ = {
+		2277B055301A00950014EADC /* Build configuration list for PBXNativeTarget "BeerCoaster Watch App" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				2277B056301A00950014EADC /* Debug */,
@@ -715,7 +715,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		2277B059301A00950014EADC /* Build configuration list for PBXNativeTarget "BeerMate" */ = {
+		2277B059301A00950014EADC /* Build configuration list for PBXNativeTarget "BeerCoaster" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				2277B05A301A00950014EADC /* Debug */,
@@ -724,7 +724,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		2277B05C301A00950014EADC /* Build configuration list for PBXNativeTarget "BeerMate Watch AppTests" */ = {
+		2277B05C301A00950014EADC /* Build configuration list for PBXNativeTarget "BeerCoaster Watch AppTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				2277B05D301A00950014EADC /* Debug */,
@@ -733,7 +733,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		2277B05F301A00950014EADC /* Build configuration list for PBXNativeTarget "BeerMate Watch AppUITests" */ = {
+		2277B05F301A00950014EADC /* Build configuration list for PBXNativeTarget "BeerCoaster Watch AppUITests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				2277B060301A00950014EADC /* Debug */,
@@ -745,24 +745,24 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
-		01EB92D737FF804D18FA0EFF /* XCLocalSwiftPackageReference "Packages/BeerMateCore" */ = {
+		01EB92D737FF804D18FA0EFF /* XCLocalSwiftPackageReference "Packages/BeerCoasterCore" */ = {
 			isa = XCLocalSwiftPackageReference;
-			relativePath = Packages/BeerMateCore;
+			relativePath = Packages/BeerCoasterCore;
 		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		716B122749E994902BACC438 /* BeerMateCore */ = {
+		716B122749E994902BACC438 /* BeerCoasterCore */ = {
 			isa = XCSwiftPackageProductDependency;
-			productName = BeerMateCore;
+			productName = BeerCoasterCore;
 		};
-		FF8F7B53C17756E5422DE5DE /* BeerMateCore */ = {
+		FF8F7B53C17756E5422DE5DE /* BeerCoasterCore */ = {
 			isa = XCSwiftPackageProductDependency;
-			productName = BeerMateCore;
+			productName = BeerCoasterCore;
 		};
-		E6B5EC02A736B5A55279BAC9 /* BeerMateCore */ = {
+		E6B5EC02A736B5A55279BAC9 /* BeerCoasterCore */ = {
 			isa = XCSwiftPackageProductDependency;
-			productName = BeerMateCore;
+			productName = BeerCoasterCore;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
