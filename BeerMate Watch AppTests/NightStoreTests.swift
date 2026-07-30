@@ -26,6 +26,50 @@ struct NightStoreTests {
         #expect(types.count == 4)
     }
 
+    @Test func seedsWhenOnlyDeletedTypesExist() throws {
+        let schema = Schema([UserProfile.self, DrinkType.self, DrinkingSession.self, DrinkLog.self])
+        let config = ModelConfiguration(isStoredInMemoryOnly: true)
+        let container = try ModelContainer(for: schema, configurations: config)
+        let context = ModelContext(container)
+        context.insert(
+            DrinkType(
+                name: "Deleted",
+                abvPercent: 5,
+                volumeMl: 500,
+                isPreset: false,
+                sortOrder: 0,
+                deletedAt: .now
+            )
+        )
+
+        PresetSeeder.seedIfNeeded(context: context)
+
+        let types = try context.fetch(FetchDescriptor<DrinkType>())
+        #expect(types.filter { $0.deletedAt == nil }.count == 4)
+        #expect(types.count == 5)
+    }
+
+    @Test func doesNotSeedWhenLiveTypeExists() throws {
+        let schema = Schema([UserProfile.self, DrinkType.self, DrinkingSession.self, DrinkLog.self])
+        let config = ModelConfiguration(isStoredInMemoryOnly: true)
+        let container = try ModelContainer(for: schema, configurations: config)
+        let context = ModelContext(container)
+        context.insert(
+            DrinkType(
+                name: "Custom",
+                abvPercent: 4,
+                volumeMl: 330,
+                isPreset: false,
+                sortOrder: 0
+            )
+        )
+
+        PresetSeeder.seedIfNeeded(context: context)
+
+        let types = try context.fetch(FetchDescriptor<DrinkType>())
+        #expect(types.count == 1)
+    }
+
     @Test func firstLogStartsSession() throws {
         let (store, context) = try makeStore()
         let beer = try context.fetch(FetchDescriptor<DrinkType>()).first { $0.name == "Beer" }!
@@ -45,6 +89,17 @@ struct NightStoreTests {
         store.log(drink: beer)
 
         #expect(session.updatedAt > .distantPast)
+    }
+
+    @Test func logNotifiesChange() throws {
+        let (store, context) = try makeStore()
+        let beer = try context.fetch(FetchDescriptor<DrinkType>()).first { $0.name == "Beer" }!
+        var changeCount = 0
+        store.onChange = { changeCount += 1 }
+
+        store.log(drink: beer)
+
+        #expect(changeCount == 1)
     }
 
     @Test func softDrinkAddsZeroGrams() throws {
@@ -75,6 +130,22 @@ struct NightStoreTests {
         #expect(session.updatedAt > .distantPast)
     }
 
+    @Test func undoRecordsDeletedLogAndNotifiesChange() throws {
+        let (store, context) = try makeStore()
+        let beer = try context.fetch(FetchDescriptor<DrinkType>()).first { $0.name == "Beer" }!
+        store.log(drink: beer)
+        let deletedId = store.activeSession()!.logs.first!.id
+        var recordedId: UUID?
+        var changeCount = 0
+        store.onDeleteDrinkLog = { recordedId = $0 }
+        store.onChange = { changeCount += 1 }
+
+        store.undoLastLog()
+
+        #expect(recordedId == deletedId)
+        #expect(changeCount == 1)
+    }
+
     @Test func endNightClearsActiveSession() throws {
         let (store, context) = try makeStore()
         let beer = try context.fetch(FetchDescriptor<DrinkType>()).first { $0.name == "Beer" }!
@@ -84,6 +155,18 @@ struct NightStoreTests {
         store.endNight()
         #expect(store.activeSession() == nil)
         #expect(session.updatedAt > .distantPast)
+    }
+
+    @Test func endNightNotifiesChange() throws {
+        let (store, context) = try makeStore()
+        let beer = try context.fetch(FetchDescriptor<DrinkType>()).first { $0.name == "Beer" }!
+        store.log(drink: beer)
+        var changeCount = 0
+        store.onChange = { changeCount += 1 }
+
+        store.endNight()
+
+        #expect(changeCount == 1)
     }
 
     @Test func currentEstimateAggregatesSessionEliminationOnce() throws {

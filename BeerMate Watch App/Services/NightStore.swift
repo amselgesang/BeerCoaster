@@ -5,6 +5,8 @@ import BeerMateCore
 @MainActor
 final class NightStore {
     private let context: ModelContext
+    var onChange: (() -> Void)?
+    var onDeleteDrinkLog: ((UUID) -> Void)?
 
     init(context: ModelContext) {
         self.context = context
@@ -50,6 +52,7 @@ final class NightStore {
         )
         context.insert(entry)
         try? context.save()
+        onChange?()
     }
 
     func undoLastLog() {
@@ -58,6 +61,8 @@ final class NightStore {
         context.delete(last)
         session.updatedAt = .now
         try? context.save()
+        onDeleteDrinkLog?(last.id)
+        onChange?()
     }
 
     func endNight(at date: Date = .now) {
@@ -65,6 +70,7 @@ final class NightStore {
         session.endedAt = date
         session.updatedAt = .now
         try? context.save()
+        onChange?()
     }
 
     /// Session-level Widmark estimate: sum `alcoholGrams`, eliminate once from earliest log time to `at`, clamp once.

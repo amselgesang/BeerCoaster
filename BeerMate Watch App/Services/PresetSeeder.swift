@@ -5,7 +5,7 @@ import BeerMateCore
 enum PresetSeeder {
     static func seedIfNeeded(context: ModelContext) {
         let existing = (try? context.fetch(FetchDescriptor<DrinkType>())) ?? []
-        guard existing.isEmpty else { return }
+        guard !existing.contains(where: { $0.deletedAt == nil }) else { return }
         let updatedAt = Date.now
         let presets: [(String, Double, Double, Int)] = [
             ("Beer", 5, 500, 0),

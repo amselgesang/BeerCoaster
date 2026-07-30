@@ -12,11 +12,12 @@ import BeerMateCore
 struct ContentView: View {
     @Environment(\.modelContext) private var modelContext
     @Query private var profiles: [UserProfile]
+    let store: NightStore
 
     var body: some View {
         Group {
             if let profile = profiles.first, profile.disclaimerAcceptedAt != nil {
-                TonightView()
+                TonightView(store: store)
             } else {
                 OnboardingView()
             }
@@ -29,6 +30,13 @@ struct ContentView: View {
 }
 
 #Preview {
-    ContentView()
-        .modelContainer(for: [UserProfile.self, DrinkType.self, DrinkingSession.self, DrinkLog.self], inMemory: true)
+    let container = try! ModelContainer(
+        for: UserProfile.self,
+        DrinkType.self,
+        DrinkingSession.self,
+        DrinkLog.self,
+        configurations: ModelConfiguration(isStoredInMemoryOnly: true)
+    )
+    ContentView(store: NightStore(context: container.mainContext))
+        .modelContainer(container)
 }

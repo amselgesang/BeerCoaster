@@ -5,13 +5,12 @@ import BeerMateCore
 struct SessionMenuView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
+    let store: NightStore
     @Binding var now: Date
     @Binding var flashMessage: String?
     @Query private var profiles: [UserProfile]
     @State private var editWeight: Double = 75
     @State private var editSex: Sex = .male
-
-    private var store: NightStore { NightStore(context: modelContext) }
 
     var body: some View {
         List {

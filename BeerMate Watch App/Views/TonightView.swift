@@ -6,14 +6,16 @@ import WatchKit
 #endif
 
 struct TonightView: View {
-    @Environment(\.modelContext) private var modelContext
     @Environment(\.scenePhase) private var scenePhase
-    @Query(sort: \DrinkType.sortOrder) private var drinks: [DrinkType]
+    @Query(
+        filter: #Predicate<DrinkType> { $0.deletedAt == nil },
+        sort: \DrinkType.sortOrder
+    ) private var drinks: [DrinkType]
     @State private var now = Date()
     @State private var flashMessage: String?
     @State private var flashToken = 0
 
-    private var store: NightStore { NightStore(context: modelContext) }
+    let store: NightStore
 
     var body: some View {
         NavigationStack {
@@ -45,7 +47,7 @@ struct TonightView: View {
                                             .foregroundStyle(.secondary)
                                     }
                                     NavigationLink {
-                                        SessionDrinksView(now: $now)
+                                        SessionDrinksView(store: store, now: $now)
                                     } label: {
                                         Text("\(store.tonightDrinkCount) drinks · \(String(format: "%.1f", meta.totalRemainingGrams)) g left")
                                             .font(.caption2)
@@ -90,7 +92,7 @@ struct TonightView: View {
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     NavigationLink {
-                        SessionMenuView(now: $now, flashMessage: $flashMessage)
+                        SessionMenuView(store: store, now: $now, flashMessage: $flashMessage)
                     } label: {
                         Image(systemName: "ellipsis.circle")
                     }

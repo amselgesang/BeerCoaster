@@ -3,11 +3,12 @@ import SwiftData
 import BeerMateCore
 
 struct SessionDrinksView: View {
-    @Environment(\.modelContext) private var modelContext
-    @Query(sort: \DrinkType.sortOrder) private var drinkTypes: [DrinkType]
+    @Query(
+        filter: #Predicate<DrinkType> { $0.deletedAt == nil },
+        sort: \DrinkType.sortOrder
+    ) private var drinkTypes: [DrinkType]
+    let store: NightStore
     @Binding var now: Date
-
-    private var store: NightStore { NightStore(context: modelContext) }
 
     var body: some View {
         let meta = currentMetabolism()
