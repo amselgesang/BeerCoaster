@@ -1,13 +1,13 @@
 import Foundation
 import SwiftData
 import WatchConnectivity
-import BeerMateCore
+import BeerCoasterCore
 
 /// Bridges the Watch's SwiftData store to the paired iPhone app over WatchConnectivity.
 ///
 /// Outbound snapshots are always sent as JSON files via `transferFile`. Inbound files are
 /// decoded and merged into the local store via `SyncMerge`/`SyncApplicator` from
-/// `BeerMateCore`. Sessions/logs deleted on the Watch are tracked in `UserDefaults` until
+/// `BeerCoasterCore`. Sessions/logs deleted on the Watch are tracked in `UserDefaults` until
 /// a transfer that included them finishes successfully, so a failed or dropped transfer
 /// does not lose delete tombstones.
 @MainActor

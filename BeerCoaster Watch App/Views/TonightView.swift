@@ -1,6 +1,6 @@
 import SwiftUI
 import SwiftData
-import BeerMateCore
+import BeerCoasterCore
 #if os(watchOS)
 import WatchKit
 #endif

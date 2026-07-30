@@ -2,13 +2,13 @@ import Foundation
 import Combine
 import SwiftData
 import WatchConnectivity
-import BeerMateCore
+import BeerCoasterCore
 
 /// Bridges the iPhone's SwiftData store to the paired Watch app over WatchConnectivity.
 ///
 /// Outbound snapshots are always sent as JSON files via `transferFile` (queued and
 /// delivered by the system even across relaunches). Inbound files are decoded and merged
-/// into the local store via `SyncMerge`/`SyncApplicator` from `BeerMateCore`.
+/// into the local store via `SyncMerge`/`SyncApplicator` from `BeerCoasterCore`.
 @MainActor
 final class SyncService: NSObject, ObservableObject, WCSessionDelegate {
     private var context: ModelContext?

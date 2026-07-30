@@ -1,5 +1,5 @@
 import Testing
-@testable import BeerMate_Watch_App
+@testable import BeerCoaster_Watch_App
 
 struct DurationFormatTests {
     @Test func clearWhenZero() {

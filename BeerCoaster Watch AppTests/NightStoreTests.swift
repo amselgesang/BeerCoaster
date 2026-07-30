@@ -1,8 +1,8 @@
 import Testing
 import SwiftData
 import Foundation
-import BeerMateCore
-@testable import BeerMate_Watch_App
+import BeerCoasterCore
+@testable import BeerCoaster_Watch_App
 
 @MainActor
 struct NightStoreTests {

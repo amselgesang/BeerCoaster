@@ -1,13 +1,13 @@
 //
-//  BeerMate_Watch_AppUITestsLaunchTests.swift
-//  BeerMate Watch AppUITests
+//  BeerCoaster_Watch_AppUITestsLaunchTests.swift
+//  BeerCoaster Watch AppUITests
 //
 //  Created by Tamas Marton on 29.07.26.
 //
 
 import XCTest
 
-final class BeerMate_Watch_AppUITestsLaunchTests: XCTestCase {
+final class BeerCoaster_Watch_AppUITestsLaunchTests: XCTestCase {
 
     override class var runsForEachTargetApplicationUIConfiguration: Bool {
         true

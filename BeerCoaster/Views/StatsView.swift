@@ -6,7 +6,7 @@
 import SwiftUI
 import SwiftData
 import Charts
-import BeerMateCore
+import BeerCoasterCore
 
 struct StatsView: View {
     @EnvironmentObject private var syncService: SyncService

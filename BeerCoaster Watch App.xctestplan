@@ -13,7 +13,7 @@
     "targetForVariableExpansion" : {
       "containerPath" : "container:BeerMate.xcodeproj",
       "identifier" : "2277B031301A00930014EADC",
-      "name" : "BeerMate Watch App"
+      "name" : "BeerCoaster Watch App"
     }
   },
   "testTargets" : [
@@ -22,7 +22,7 @@
       "target" : {
         "containerPath" : "container:BeerMate.xcodeproj",
         "identifier" : "2277B040301A00950014EADC",
-        "name" : "BeerMate Watch AppTests"
+        "name" : "BeerCoaster Watch AppTests"
       }
     },
     {
@@ -30,7 +30,7 @@
       "target" : {
         "containerPath" : "container:BeerMate.xcodeproj",
         "identifier" : "2277B04A301A00950014EADC",
-        "name" : "BeerMate Watch AppUITests"
+        "name" : "BeerCoaster Watch AppUITests"
       }
     }
   ],

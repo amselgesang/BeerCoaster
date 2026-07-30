@@ -1,14 +1,14 @@
 //
-//  BeerMateApp.swift
+//  BeerCoasterApp.swift
 //  BeerMate
 //
 
 import SwiftUI
 import SwiftData
-import BeerMateCore
+import BeerCoasterCore
 
 @main
-struct BeerMateApp: App {
+struct BeerCoasterApp: App {
     private let container: ModelContainer
     private let syncService = SyncService()
 

@@ -5,7 +5,7 @@
 
 import SwiftUI
 import SwiftData
-import BeerMateCore
+import BeerCoasterCore
 
 struct DrinkTypeEditView: View {
     @Environment(\.modelContext) private var modelContext

@@ -1,6 +1,6 @@
 import SwiftUI
 import SwiftData
-import BeerMateCore
+import BeerCoasterCore
 
 struct SessionDrinksView: View {
     @Query(

@@ -5,7 +5,7 @@
 
 import SwiftUI
 import SwiftData
-import BeerMateCore
+import BeerCoasterCore
 
 struct ContentView: View {
     var body: some View {

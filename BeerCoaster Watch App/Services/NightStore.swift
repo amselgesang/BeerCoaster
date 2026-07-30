@@ -1,6 +1,6 @@
 import Foundation
 import SwiftData
-import BeerMateCore
+import BeerCoasterCore
 
 @MainActor
 final class NightStore {

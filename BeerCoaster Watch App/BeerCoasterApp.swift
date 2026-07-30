@@ -1,16 +1,16 @@
 //
-//  BeerMateApp.swift
-//  BeerMate Watch App
+//  BeerCoasterApp.swift
+//  BeerCoaster Watch App
 //
 //  Created by Tamas Marton on 29.07.26.
 //
 
 import SwiftUI
 import SwiftData
-import BeerMateCore
+import BeerCoasterCore
 
 @main
-struct BeerMate_Watch_AppApp: App {
+struct BeerCoasterApp: App {
     private let container: ModelContainer
     private let syncService: SyncService
     private let nightStore: NightStore

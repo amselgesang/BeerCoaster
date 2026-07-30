@@ -1,6 +1,6 @@
 import SwiftUI
 import SwiftData
-import BeerMateCore
+import BeerCoasterCore
 
 struct SessionMenuView: View {
     @Environment(\.dismiss) private var dismiss

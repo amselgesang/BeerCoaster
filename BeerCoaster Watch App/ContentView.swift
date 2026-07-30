@@ -1,13 +1,13 @@
 //
 //  ContentView.swift
-//  BeerMate Watch App
+//  BeerCoaster Watch App
 //
 //  Created by Tamas Marton on 29.07.26.
 //
 
 import SwiftUI
 import SwiftData
-import BeerMateCore
+import BeerCoasterCore
 
 struct ContentView: View {
     @Environment(\.modelContext) private var modelContext
