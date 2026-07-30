@@ -1,7 +1,7 @@
 ---
 title: BAC estimate
 type: concept
-updated: 2026-07-29
+updated: 2026-07-30
 sources:
   - raw/product-brief.md
 ---
@@ -32,7 +32,7 @@ BeerMate uses a simplified **Widmark-style** model: pure alcohol from logged dri
 | Distribution ratio (*r*) | From sex: 0.68 male / 0.55 female ([003](../decisions/003-personalization-weight-sex.md)) |
 | Elimination rate (β) | Fixed 0.015 g/dL/hour for all users ([003](../decisions/003-personalization-weight-sex.md)) |
 
-> Open question: Absorption timing — does v1 assume instant absorption, or model a delay/ramp?
+**Absorption:** Instant at `loggedAt` — alcohol grams enter the estimate and FIFO remaining model at log time ([012](../decisions/012-instant-absorption.md)). No delay or ramp in v1.
 
 Full formula and constants: [alcohol math](../systems/alcohol-math.md).
 

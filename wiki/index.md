@@ -1,7 +1,7 @@
 ---
 title: Index
 type: hub
-updated: 2026-07-29
+updated: 2026-07-30
 sources: []
 ---
 
@@ -26,24 +26,28 @@ Catalog of BeerMate wiki pages. Agents: read this first on query.
 ## Platforms
 
 - [Watch app](platforms/watch-app.md) — logging + live estimate
-- [iPhone app](platforms/iphone-app.md) — catalog + stats (iOS container exists; no phone feature sources yet)
+- [iPhone app](platforms/iphone-app.md) — stats shell (this plan); catalog deferred
 
 ## Systems
 
 - [Alcohol math](systems/alcohol-math.md) — grams alcohol + Widmark-style estimate
 - [Sync](systems/sync.md) — Watch ↔ iPhone alignment
-- [Persistence](systems/persistence.md) — local storage assumptions
+- [Persistence](systems/persistence.md) — App Group shared SwiftData store
 
 ## Decisions
 
 - [001 BAC as estimate](decisions/001-bac-as-estimate.md) — labeled estimate + disclaimer
-- [002 WatchConnectivity sync](decisions/002-sync-watchconnectivity.md) — provisional sync approach
+- [002 WatchConnectivity sync](decisions/002-sync-watchconnectivity.md) — App Group primary; WC deferred
 - [003 Personalization — weight and sex](decisions/003-personalization-weight-sex.md) — r and fixed β
 - [004 Session auto-start, manual end](decisions/004-session-autostart-manual-end.md) — first log starts; End night only
 - [005 Default drink presets](decisions/005-default-drink-presets.md) — beer, wine, shot, soft drink
 - [006 Statistics in pure alcohol grams](decisions/006-stats-alcohol-grams.md) — forward-looking iPhone metric
 - [007 Photos iPhone-only](decisions/007-photos-iphone-only.md) — Watch text-only MVP
 - [008 FIFO remaining alcohol](decisions/008-fifo-remaining-alcohol.md) — per-drink remaining + time to clear
+- [009 App Group shared store](decisions/009-app-group-shared-store.md) — shared container + BeerMateCore
+- [010 Stats windows and inclusion](decisions/010-stats-windows-and-inclusion.md) — calendar default, rolling toggle
+- [011 Stats first UI](decisions/011-stats-first-ui.md) — totals + daily bar chart
+- [012 Instant absorption](decisions/012-instant-absorption.md) — instant at log time for v1
 
 ## Queries
 

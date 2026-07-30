@@ -1,7 +1,7 @@
 ---
 title: Watch app
 type: platform
-updated: 2026-07-29
+updated: 2026-07-30
 sources:
   - raw/product-brief.md
 ---
@@ -36,12 +36,12 @@ Primary logging surface during a night. Must feel fast with minimal glances and 
 ## Out of scope (Watch MVP)
 
 - Custom drink-type editor
-- Week/month [statistics](../concepts/statistics.md) UI
+- Week/month [statistics](../concepts/statistics.md) UI ([011](../decisions/011-stats-first-ui.md) — iPhone-only for now)
 - Drink photos
-- [Sync](../systems/sync.md) / iPhone dependency
+- WatchConnectivity dependency — paired alignment via App Group shared store ([009](../decisions/009-app-group-shared-store.md))
 
 ## Codebase status
 
-Xcode Watch App target (`BeerMate Watch App/`) — implementation in progress on `feature/watch-mvp`.
+Xcode Watch App target (`BeerMate Watch App/`) — implementation in progress on `feature/watch-mvp`. BeerMateCore + App Group plan migrates Watch-local SwiftData to shared container `group.eu.tamascom.concepts.BeerMate` with one-time migration on first launch.
 
-Related: [Persistence](../systems/persistence.md), [Alcohol math](../systems/alcohol-math.md).
+Related: [Persistence](../systems/persistence.md), [Alcohol math](../systems/alcohol-math.md), [Sync](../systems/sync.md).

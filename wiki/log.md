@@ -1,7 +1,7 @@
 ---
 title: Log
 type: hub
-updated: 2026-07-29
+updated: 2026-07-30
 sources: []
 ---
 
@@ -31,3 +31,11 @@ Append-only record of wiki operations.
 - Decision: 008-fifo-remaining-alcohol
 - Updated: alcohol-math, session, watch-app, index, synthesis
 - Source: design spec `docs/superpowers/specs/2026-07-29-session-drink-list-design.md`
+
+## [2026-07-30] ingest | iPhone-blocking decisions
+
+- Updated: 002-sync-watchconnectivity (App Group primary; WC deferred)
+- Decisions: 009-app-group-shared-store, 010-stats-windows-and-inclusion, 011-stats-first-ui, 012-instant-absorption
+- Updated: persistence, sync, statistics, bac-estimate, synthesis, iphone-app, watch-app, overview, index
+- Closed open questions: App Group vs WC, stats windows, stats UI density, absorption timing, log inclusion by timestamp
+- Source: design spec `docs/superpowers/specs/2026-07-30-iphone-blocking-decisions-design.md`
