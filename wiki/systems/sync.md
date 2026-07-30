@@ -10,13 +10,20 @@ sources:
 
 Keep Watch and iPhone aligned on drink types and session logs.
 
-## Paired dual-app (v1)
+## Current reality
 
-For paired Watch + iPhone on the same device, **App Group shared SwiftData** is the primary alignment mechanism — not WatchConnectivity message/file transfer ([009](../decisions/009-app-group-shared-store.md), [002](../decisions/002-sync-watchconnectivity.md)). Both targets open the same store; catalog and session records are the same objects. Offline dual-editor conflict rules are moot for v1 paired use.
+**App Group does not sync Watch ↔ iPhone.** Each device has its own store ([009](../decisions/009-app-group-shared-store.md)). iPhone [stats](../concepts/statistics.md) show **iPhone-local** logs until a transport ships.
 
-## Deferred
+## Planned (not shipped)
 
-- **WatchConnectivity** — revisit only if App Group is insufficient when devices are unpaired; may serve as future wake/fallback
-- **CloudKit / iCloud** — until multi-device-beyond-pair need appears
+Use **WatchConnectivity** as the near-term Watch ↔ iPhone sync mechanism ([002](../decisions/002-sync-watchconnectivity.md)):
+
+- Drink type catalog
+- Session events (drink logged, session start/end)
+
+**CloudKit / iCloud** deferred until multi-device-beyond-pair need appears.
+
+> Open question: Conflict rules if both devices edit catalog offline?
+> Open question: Is the phone or watch the source of truth for active session events?
 
 Related: [Persistence](persistence.md), [Watch](../platforms/watch-app.md), [iPhone](../platforms/iphone-app.md).

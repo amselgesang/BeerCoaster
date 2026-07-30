@@ -12,8 +12,8 @@ Lock the open product/architecture questions that block the **iPhone feature sli
 
 | Topic | Choice |
 |---|---|
-| Shared data | **App Group + shared SwiftData** (one on-device store for Watch + iPhone) |
-| Sync protocol | **WatchConnectivity deferred** for v1 dual-app; revisit only if App Group is insufficient when unpaired |
+| Shared data | **App Group SwiftData** per device + **`BeerMateCore`** (same-device extensions); **not** Watch↔iPhone sync |
+| Sync protocol | **WatchConnectivity** required for Watch ↔ iPhone alignment (not shipped in this slice); CloudKit deferred |
 | Shared code | Local Swift package **`BeerMateCore`** (models, alcohol math, stats queries) |
 | Stats metric | Pure alcohol grams (unchanged — ADR 006) |
 | Stats windows | **Calendar week/month as default**; **toggle to rolling 7 / 30 days** |
@@ -24,8 +24,8 @@ Lock the open product/architecture questions that block the **iPhone feature sli
 ## Goals
 
 - Clear ADRs and wiki so the next iPhone implementation plan has no open blockers on these topics
-- Architecture that avoids dual-store conflict rules for paired Watch + iPhone
-- Stats behavior defined enough to implement queries and a first phone stats screen later
+- Architecture that shares **code** (`BeerMateCore`) and per-device App Group layout; cross-device sync is a follow-on
+- Stats behavior defined enough to implement queries and a first phone stats screen (iPhone-local until sync)
 
 ## Non-goals (this decision package)
 
@@ -44,22 +44,26 @@ BeerMateCore (local Swift package)
 ├── AlcoholMath + SessionMetabolism (existing pure functions)
 └── StatsQuery (window → total grams, daily buckets)
 
-BeerMate (iOS container)  ──┐
-                            ├──► App Group SwiftData store
-BeerMate Watch App          ──┘
+BeerMate (iOS)        → App Group SwiftData on the iPhone
+BeerMate Watch App    → App Group SwiftData on the Watch
+         │
+         └── WatchConnectivity / CloudKit (follow-on) for cross-device alignment
 ```
+
+### Amendment (2026-07-30)
+
+App Groups do **not** share one database between Watch and iPhone. Each device has its own store. The implemented `StatsView` is **iPhone-local** until sync ships. ADR 009 / 002 and wiki sync/persistence pages were amended to match.
 
 ### Persistence
 
-- Both targets enable the same **App Group** identifier and open SwiftData against the shared container URL.
-- **One-time migration:** on first launch after the change, copy/migrate existing Watch-local SwiftData into the App Group store if the shared store is empty and a legacy store exists.
-- Catalog and session records are the same objects on both devices; editors do not need offline conflict merge rules for v1.
+- Both targets enable App Group id `group.eu.tamascom.concepts.BeerMate` and open SwiftData with that group container **on their own device**.
+- **Watch one-time migration:** if the Watch App Group store is empty and a legacy Watch-local store exists, copy into the Watch App Group store.
+- Cross-device identity of records requires sync — not App Group.
 
 ### Sync
 
-- Supersedes the *provisional* preference in ADR 002 for the paired dual-app phase: App Group is the primary alignment mechanism.
-- WatchConnectivity remains available as a future wake/fallback tool; not required to ship first iPhone features that read/write the shared store.
-- CloudKit stays deferred until a multi-device-beyond-pair need appears.
+- **WatchConnectivity** (or later CloudKit) is required for Watch ↔ iPhone alignment ([002](../../wiki/decisions/002-sync-watchconnectivity.md)).
+- First iPhone stats UI can ship reading the **iPhone-local** store only.
 
 ## Statistics
 
@@ -113,12 +117,12 @@ Also refresh: `wiki/systems/persistence.md`, `wiki/systems/sync.md`, `wiki/conce
 ## Testing notes (for follow-on plan)
 
 - StatsQuery: calendar week edge (locale start), month boundary, rolling 7/30; empty window; active-session logs included
-- Migration: legacy Watch store → App Group; idempotent second launch
-- Both targets can open the shared store in simulator/device with App Group entitlements
+- Migration: legacy Watch store → Watch App Group store; idempotent second launch
+- Each target opens its **own-device** App Group store with entitlements
 
-## Open questions explicitly closed
+## Open questions explicitly closed (with amendment)
 
-- App Group vs WatchConnectivity-first for paired data → **App Group**
+- Shared **code** + per-device App Group layout → **BeerMateCore + App Group** ([009](../../wiki/decisions/009-app-group-shared-store.md)); cross-device sync → **WatchConnectivity** ([002](../../wiki/decisions/002-sync-watchconnectivity.md))
 - Calendar vs rolling → **both** (calendar default)
 - Stats UI density → **totals + one daily chart**
 - Absorption delay → **instant**

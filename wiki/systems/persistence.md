@@ -8,13 +8,15 @@ sources:
 
 # Persistence
 
-Local storage for Watch MVP and shared Watch + iPhone data via App Group.
+Local SwiftData storage configured via App Group on each device, with shared models in **`BeerMateCore`**.
 
 ## Technology
 
-**SwiftData** in a shared **App Group** container: `group.eu.tamascom.concepts.BeerMate` ([009](../decisions/009-app-group-shared-store.md)). Models and query helpers live in local Swift package **`BeerMateCore`**; both Watch and iPhone targets open the same store URL.
+**SwiftData** with App Group id `group.eu.tamascom.concepts.BeerMate` ([009](../decisions/009-app-group-shared-store.md)). Models and query helpers live in **`BeerMateCore`**.
 
-**One-time migration:** On first launch after App Group adoption, if the shared store is empty and a legacy Watch-local SwiftData store exists, copy/migrate into the App Group container. Second launch is idempotent.
+**Important:** Watch and iPhone each open an App Group store on **their own device**. That is **not** one shared database across the pair. Cross-device sync is [WatchConnectivity / CloudKit](sync.md) ([002](../decisions/002-sync-watchconnectivity.md)).
+
+**Watch migration:** On first Watch launch after App Group adoption, if the Watch App Group store is empty and a legacy Watch-local store exists, copy into the Watch App Group store. Idempotent afterward.
 
 ## Models
 
@@ -29,15 +31,13 @@ Local storage for Watch MVP and shared Watch + iPhone data via App Group.
 
 On first launch, if the drink catalog is empty, seed four [presets](../decisions/005-default-drink-presets.md): beer, wine, shot, soft drink.
 
-## Alignment (paired devices)
+## Alignment
 
-| Data | Watch MVP (pre-migration) | App Group + BeerMateCore |
+| Data | Watch | iPhone (pre-sync) |
 |---|---|---|
-| Drink types | Local presets | Shared store — both targets |
-| Session + logs | Watch-local | Shared store — both targets |
-| Drink photos | Not stored | iPhone catalog slice deferred ([007](../decisions/007-photos-iphone-only.md)) |
-| User profile | Local | Shared store |
+| Drink types | Watch App Group store | Separate iPhone store (seeded presets) |
+| Session + logs | Watch App Group store | iPhone-local only until WC/CloudKit |
+| Drink photos | Not stored | Deferred ([007](../decisions/007-photos-iphone-only.md)) |
+| User profile | Watch store | Separate until sync |
 
-Paired Watch + iPhone read/write one on-device store; no dual-store conflict merge for v1. [WatchConnectivity](../decisions/002-sync-watchconnectivity.md) deferred; CloudKit deferred.
-
-Related: [Statistics](../concepts/statistics.md) reads historical logs from this store, [Sync](sync.md).
+Related: [Statistics](../concepts/statistics.md), [Sync](sync.md).

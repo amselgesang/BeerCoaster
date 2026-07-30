@@ -9,24 +9,25 @@ sources: []
 
 ## Status
 
-Accepted (2026-07-30)
+Accepted (2026-07-30) — **amended same day:** App Group is per-device only; does **not** sync Watch ↔ iPhone
 
 ## Context
 
-Watch MVP stores data in a Watch-local SwiftData container. The iPhone slice needs the same catalog, sessions, and logs without dual-store conflict rules. [ADR 002](../decisions/002-sync-watchconnectivity.md) defers WatchConnectivity for v1 paired dual-app; a shared on-device store aligns both targets.
+Watch MVP stores data in a Watch-local SwiftData container. We wanted shared models and a single store configuration for both targets via **`BeerMateCore`**. An earlier assumption treated App Group as a Watch↔iPhone sync mechanism; Apple App Groups share storage among processes on the **same physical device** only (app + extensions/widgets). Watch and iPhone are separate devices with separate filesystems.
 
 ## Decision
 
-- **App Group:** `group.eu.tamascom.concepts.BeerMate` — both Watch and iPhone targets open SwiftData against the shared container URL.
+- **App Group:** `group.eu.tamascom.concepts.BeerMate` — each target opens SwiftData with the same App Group id for **same-device** sharing (e.g. future widgets/extensions) and consistent store configuration.
 - **Shared package:** Local Swift package **`BeerMateCore`** holds SwiftData models, [alcohol math](../systems/alcohol-math.md), and stats query helpers. Both app targets depend on it.
-- **One store:** A single SwiftData store in the App Group container. Catalog and session records are the same objects on both devices.
-- **One-time migration:** On first launch after this change, if the App Group store is empty and a legacy Watch-local store exists, copy/migrate existing data into the shared store. Second launch is idempotent.
+- **Per-device store:** Watch and iPhone each have their **own** SwiftData store (each using the App Group container on that device). They are **not** the same on-disk database across devices.
+- **Cross-device sync:** **Not** provided by App Group. Watch logs do not appear on iPhone until a real transport ships ([WatchConnectivity](002-sync-watchconnectivity.md) and/or CloudKit). Until then, iPhone [stats](../concepts/statistics.md) reflect **iPhone-local** logs only.
+- **One-time migration (Watch):** On first Watch launch after App Group adoption, if that device’s App Group store is empty and a legacy Watch-local store exists, copy into the App Group store on the Watch. Idempotent on later launches.
 
 ## Consequences
 
-- Supersedes Watch-local-only persistence for Watch after migration ([persistence](../systems/persistence.md))
-- Editors on paired Watch + iPhone do not need offline conflict merge rules for v1
-- Catalog CRUD and full iPhone UI remain separate follow-on slices; this ADR locks storage and package boundaries only
-- Both targets must enable the same App Group entitlement in simulator and device builds
+- `BeerMateCore` + App Group entitlements remain valuable for shared code and same-device extensions
+- iPhone `StatsView` can ship empty until drinks are logged on iPhone **or** sync lands
+- [ADR 002](002-sync-watchconnectivity.md) is the path for Watch↔iPhone alignment (no longer deferred as “optional” for that goal)
+- No dual-editor conflict rules until both devices can edit a shared logical catalog via sync
 
-Related: [Persistence](../systems/persistence.md), [Sync](../systems/sync.md), [002 — WatchConnectivity deferred](../decisions/002-sync-watchconnectivity.md), [iPhone app](../platforms/iphone-app.md), [Watch app](../platforms/watch-app.md).
+Related: [Persistence](../systems/persistence.md), [Sync](../systems/sync.md), [002 — WatchConnectivity](002-sync-watchconnectivity.md), [iPhone app](../platforms/iphone-app.md), [Watch app](../platforms/watch-app.md).

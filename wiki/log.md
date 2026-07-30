@@ -45,3 +45,15 @@ Append-only record of wiki operations.
 - Updated: iphone-app, overview, synthesis — stats-only iPhone shell shipped; catalog CRUD still deferred
 - Code: `BeerMateCore` package, `SharedStore`, `StatsQuery`, `StatsView`; Watch + iPhone on App Group store
 - Source: plan `docs/superpowers/plans/2026-07-30-beermatecore-app-group-stats.md`
+
+## [2026-07-30] seed | Activity faces + pub branding idea
+
+- Updated: [Later releases](concepts/later-releases.md) — Activity Analog / Digital progress faces; optional pub brewery logo backgrounds
+- Updated: index, synthesis, watch-app
+
+## [2026-07-30] lint | App Group is per-device (re-scope)
+
+- Amended: 009-app-group-shared-store, 002-sync-watchconnectivity — App Group does not sync Watch ↔ iPhone
+- Updated: persistence, sync, overview, iphone-app, synthesis
+- iPhone StatsView documented as iPhone-local until WatchConnectivity/CloudKit
+- Spec note: `docs/superpowers/specs/2026-07-30-iphone-blocking-decisions-design.md` amendment

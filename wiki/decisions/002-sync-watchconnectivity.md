@@ -10,23 +10,23 @@ sources:
 
 ## Status
 
-Accepted (2026-07-30) — WatchConnectivity deferred for v1 dual-app; App Group is primary for paired store alignment ([009](../decisions/009-app-group-shared-store.md))
+Accepted (2026-07-30) — **amended:** WatchConnectivity (or CloudKit) is required for Watch ↔ iPhone data alignment; App Group alone cannot sync across devices ([009](009-app-group-shared-store.md))
 
 ## Context
 
-Watch and iPhone must share drink types and session logs. For paired devices on the same phone, a shared on-device store avoids dual-editor conflict rules. WatchConnectivity remains useful when devices are unpaired or as a future wake/fallback channel.
+Watch and iPhone must share drink types and session logs for true companion stats/catalog. App Groups only share storage among processes on the **same** physical device. An earlier wording deferred WatchConnectivity in favor of App Group “shared store”; that does not move rows from Watch storage to iPhone storage.
 
 ## Decision
 
-For **paired Watch + iPhone**, use a shared **App Group SwiftData store** as the primary alignment mechanism ([009](../decisions/009-app-group-shared-store.md)). **Defer WatchConnectivity** as a sync protocol for v1 dual-app — revisit only if App Group is insufficient when devices are unpaired.
-
-**Defer CloudKit/iCloud** until a clear multi-device-beyond-pair need appears.
+- Use **WatchConnectivity** (message / file / application context transfer) as the **primary near-term** Watch ↔ iPhone sync mechanism when shipping cross-device alignment.
+- Keep **App Group + BeerMateCore** for per-device store layout and same-device extensions ([009](009-app-group-shared-store.md)).
+- **Defer CloudKit/iCloud** until multi-device-beyond-pair or offline multi-phone needs appear.
+- Until WC (or CloudKit) ships, iPhone stats remain **iPhone-local**.
 
 ## Consequences
 
-- App Group + [BeerMateCore](../decisions/009-app-group-shared-store.md) replace the provisional WatchConnectivity-first preference for paired store sharing
-- WatchConnectivity remains available as a future wake/fallback tool; not required to ship first iPhone features that read/write the shared store
-- Offline catalog conflict rules are moot for v1 paired use (single shared store on device)
-- Revisit WatchConnectivity if unpaired multi-device sync becomes a product requirement
+- First iPhone stats shell can ship without WC (may show empty until phone-side logs or sync)
+- Conflict rules and source-of-truth for active session become required when WC lands ([sync](../systems/sync.md))
+- Do not document App Group as Watch↔iPhone sync
 
-Related: [Sync](../systems/sync.md), [Persistence](../systems/persistence.md), [iPhone app](../platforms/iphone-app.md).
+Related: [Sync](../systems/sync.md), [Persistence](../systems/persistence.md), [009 — App Group](009-app-group-shared-store.md), [iPhone app](../platforms/iphone-app.md).
