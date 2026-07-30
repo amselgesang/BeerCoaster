@@ -31,15 +31,23 @@ final class NightStore {
     }
 
     func log(drink: DrinkType, at date: Date = .now) {
+        let updatedAt = Date.now
         let session: DrinkingSession
         if let active = activeSession() {
             session = active
         } else {
-            session = DrinkingSession(startedAt: date)
+            session = DrinkingSession(startedAt: date, updatedAt: updatedAt)
             context.insert(session)
         }
+        session.updatedAt = updatedAt
         let grams = AlcoholMath.alcoholGrams(volumeMl: drink.volumeMl, abvPercent: drink.abvPercent)
-        let entry = DrinkLog(loggedAt: date, alcoholGrams: grams, drinkTypeId: drink.id, session: session)
+        let entry = DrinkLog(
+            loggedAt: date,
+            alcoholGrams: grams,
+            drinkTypeId: drink.id,
+            session: session,
+            updatedAt: updatedAt
+        )
         context.insert(entry)
         try? context.save()
     }
@@ -48,12 +56,14 @@ final class NightStore {
         guard let session = activeSession() else { return }
         guard let last = session.logs.max(by: { $0.loggedAt < $1.loggedAt }) else { return }
         context.delete(last)
+        session.updatedAt = .now
         try? context.save()
     }
 
     func endNight(at date: Date = .now) {
         guard let session = activeSession() else { return }
         session.endedAt = date
+        session.updatedAt = .now
         try? context.save()
     }
 

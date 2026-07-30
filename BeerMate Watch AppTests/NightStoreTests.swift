@@ -35,6 +35,18 @@ struct NightStoreTests {
         #expect(abs(store.tonightAlcoholGrams - 19.725) < 0.001)
     }
 
+    @Test func logUpdatesExistingSessionTimestamp() throws {
+        let (store, context) = try makeStore()
+        let beer = try context.fetch(FetchDescriptor<DrinkType>()).first { $0.name == "Beer" }!
+        store.log(drink: beer)
+        let session = store.activeSession()!
+        session.updatedAt = .distantPast
+
+        store.log(drink: beer)
+
+        #expect(session.updatedAt > .distantPast)
+    }
+
     @Test func softDrinkAddsZeroGrams() throws {
         let (store, context) = try makeStore()
         let soft = try context.fetch(FetchDescriptor<DrinkType>()).first { $0.name == "Soft drink" }!
@@ -51,12 +63,27 @@ struct NightStoreTests {
         #expect(store.tonightDrinkCount == 0)
     }
 
+    @Test func undoUpdatesSessionTimestamp() throws {
+        let (store, context) = try makeStore()
+        let beer = try context.fetch(FetchDescriptor<DrinkType>()).first { $0.name == "Beer" }!
+        store.log(drink: beer)
+        let session = store.activeSession()!
+        session.updatedAt = .distantPast
+
+        store.undoLastLog()
+
+        #expect(session.updatedAt > .distantPast)
+    }
+
     @Test func endNightClearsActiveSession() throws {
         let (store, context) = try makeStore()
         let beer = try context.fetch(FetchDescriptor<DrinkType>()).first { $0.name == "Beer" }!
         store.log(drink: beer)
+        let session = store.activeSession()!
+        session.updatedAt = .distantPast
         store.endNight()
         #expect(store.activeSession() == nil)
+        #expect(session.updatedAt > .distantPast)
     }
 
     @Test func currentEstimateAggregatesSessionEliminationOnce() throws {

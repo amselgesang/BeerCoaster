@@ -128,6 +128,47 @@ struct SharedStoreMigrationTests {
         #expect(sharedSessions.first?.id == session.id)
     }
 
+    @Test func copyAllPreservesSyncTimestampsAndDrinkTypeTombstone() throws {
+        let legacy = try makeInMemoryContext()
+        let shared = try makeInMemoryContext()
+        let typeUpdatedAt = Date(timeIntervalSince1970: 1_000)
+        let deletedAt = Date(timeIntervalSince1970: 1_100)
+        let profileUpdatedAt = Date(timeIntervalSince1970: 1_200)
+        let sessionUpdatedAt = Date(timeIntervalSince1970: 1_300)
+        let logUpdatedAt = Date(timeIntervalSince1970: 1_400)
+        let type = DrinkType(
+            name: "Archived",
+            abvPercent: 5,
+            volumeMl: 500,
+            isPreset: false,
+            sortOrder: 4,
+            updatedAt: typeUpdatedAt,
+            deletedAt: deletedAt
+        )
+        let profile = UserProfile(bodyWeightKg: 80, sex: .male, updatedAt: profileUpdatedAt)
+        let session = DrinkingSession(updatedAt: sessionUpdatedAt)
+        let log = DrinkLog(
+            alcoholGrams: 12.3,
+            drinkTypeId: type.id,
+            session: session,
+            updatedAt: logUpdatedAt
+        )
+        legacy.insert(type)
+        legacy.insert(profile)
+        legacy.insert(session)
+        legacy.insert(log)
+        try legacy.save()
+
+        try MigrationCopy.copyAll(from: legacy, to: shared)
+        try shared.save()
+
+        #expect(try shared.fetch(FetchDescriptor<DrinkType>()).first?.updatedAt == typeUpdatedAt)
+        #expect(try shared.fetch(FetchDescriptor<DrinkType>()).first?.deletedAt == deletedAt)
+        #expect(try shared.fetch(FetchDescriptor<UserProfile>()).first?.updatedAt == profileUpdatedAt)
+        #expect(try shared.fetch(FetchDescriptor<DrinkingSession>()).first?.updatedAt == sessionUpdatedAt)
+        #expect(try shared.fetch(FetchDescriptor<DrinkLog>()).first?.updatedAt == logUpdatedAt)
+    }
+
     @Test func copyAllHandlesEmptyLegacyStoreAsNoOp() throws {
         let legacy = try makeInMemoryContext()
         let shared = try makeInMemoryContext()

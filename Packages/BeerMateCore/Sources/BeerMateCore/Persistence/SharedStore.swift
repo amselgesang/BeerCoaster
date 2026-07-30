@@ -91,7 +91,9 @@ public enum MigrationCopy {
                     abvPercent: type.abvPercent,
                     volumeMl: type.volumeMl,
                     isPreset: type.isPreset,
-                    sortOrder: type.sortOrder
+                    sortOrder: type.sortOrder,
+                    updatedAt: type.updatedAt,
+                    deletedAt: type.deletedAt
                 )
             )
         }
@@ -104,7 +106,8 @@ public enum MigrationCopy {
             UserProfile(
                 bodyWeightKg: profile.bodyWeightKg,
                 sex: profile.sex,
-                disclaimerAcceptedAt: profile.disclaimerAcceptedAt
+                disclaimerAcceptedAt: profile.disclaimerAcceptedAt,
+                updatedAt: profile.updatedAt
             )
         )
     }
@@ -120,7 +123,12 @@ public enum MigrationCopy {
         )
         guard !sourceSessions.isEmpty else { return sessionsById }
         for session in sourceSessions where sessionsById[session.id] == nil {
-            let copy = DrinkingSession(id: session.id, startedAt: session.startedAt, endedAt: session.endedAt)
+            let copy = DrinkingSession(
+                id: session.id,
+                startedAt: session.startedAt,
+                endedAt: session.endedAt,
+                updatedAt: session.updatedAt
+            )
             destination.insert(copy)
             sessionsById[session.id] = copy
         }
@@ -143,7 +151,8 @@ public enum MigrationCopy {
                     loggedAt: log.loggedAt,
                     alcoholGrams: log.alcoholGrams,
                     drinkTypeId: log.drinkTypeId,
-                    session: relinkedSession
+                    session: relinkedSession,
+                    updatedAt: log.updatedAt
                 )
             )
         }
