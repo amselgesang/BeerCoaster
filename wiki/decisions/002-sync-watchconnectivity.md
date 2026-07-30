@@ -31,7 +31,7 @@ The next sync slice ships **bidirectional** alignment: Watch nights appear in iP
 
 ## Consequences
 
-- iPhone stats can show Watch nights once sync delivers; until then, stats remain iPhone-local
+- iPhone stats include Watch nights only after a Watch snapshot is delivered and applied; unpaired or undelivered state stays iPhone-local
 - Role ownership and delete semantics are documented in [013](013-sync-role-ownership.md) and [sync](../systems/sync.md)
 - `BeerMateCore` gains `SyncSnapshot`, `SyncMerge`, and codec helpers testable without WC hardware
 - Do not document App Group as Watch↔iPhone sync

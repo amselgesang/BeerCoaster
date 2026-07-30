@@ -7,9 +7,9 @@ sources: []
 
 # Later releases
 
-Feature ideas deferred past the current Watch MVP and iPhone stats shell. These are **ideas**, not settled product requirements — scope, priority, and UX still need decisions before implementation.
+Feature ideas deferred past the shipped Watch MVP, iPhone companion (Stats / Drinks / Profile), and WatchConnectivity snapshot sync. These are **ideas**, not settled product requirements — scope, priority, and UX still need decisions before implementation.
 
-Already deferred elsewhere (catalog CRUD, photos, WatchConnectivity) stays on those pages; this page collects newer backlog ideas.
+Already deferred elsewhere (photos, CloudKit / multi-device-beyond-pair) stays on those pages; this page collects newer backlog ideas.
 
 ## Ideas backlog
 
@@ -47,6 +47,5 @@ Where possible, pair with **dedicated background images** for the current pub �
 
 ## Related deferred slices
 
-- Custom drink-type editor and optional photos — [Drink type](drink-type.md), [iPhone app](../platforms/iphone-app.md)
-- Week/month stats beyond the first iPhone shell — [Statistics](statistics.md)
-- WatchConnectivity wake/fallback — [Sync](../systems/sync.md)
+- Optional drink photos — [Drink type](drink-type.md), [007](../decisions/007-photos-iphone-only.md)
+- CloudKit / multi-device-beyond-pair — [Sync](../systems/sync.md), [002](../decisions/002-sync-watchconnectivity.md)

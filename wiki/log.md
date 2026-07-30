@@ -71,3 +71,11 @@ Append-only record of wiki operations.
 - Shipped: bidirectional always-`transferFile` snapshots, role-owned merge/apply, iPhone drink-type CRUD and profile editing
 - Stats can include paired Watch sessions and logs after snapshot delivery
 - Corrected ADR 013 to cite the design spec for the full `SyncSnapshot` wire shape
+- Verified: `BeerMateCore` tests; Watch scheme tests; iPhone scheme build
+
+## [2026-07-30] lint | Sync review hardening + wiki stale claims
+
+- Preserve Watch disclaimer when iPhone profile snapshot sends `nil`; catalog replace drops Watch-only types
+- Clear pending `deletedIds` only after successful `transferFile` finish; enqueue on WC activation/reachability
+- Watch profile read-only post-onboarding; seed presets only on empty catalog (not when only tombstones remain)
+- Updated: index, later-releases, ADR 009/002, iphone-app wording

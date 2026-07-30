@@ -3,14 +3,11 @@ import SwiftData
 import BeerMateCore
 
 struct SessionMenuView: View {
-    @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
     let store: NightStore
     @Binding var now: Date
     @Binding var flashMessage: String?
     @Query private var profiles: [UserProfile]
-    @State private var editWeight: Double = 75
-    @State private var editSex: Sex = .male
 
     var body: some View {
         List {
@@ -30,23 +27,11 @@ struct SessionMenuView: View {
             }
             if let profile = profiles.first {
                 Section("Profile") {
-                    Text("Weight \(Int(editWeight)) kg")
-                    Slider(value: $editWeight, in: 40...150, step: 1)
-                    Picker("Sex", selection: $editSex) {
-                        ForEach(Sex.allCases) { s in
-                            Text(s.displayName).tag(s)
-                        }
-                    }
-                    Button("Save profile") {
-                        profile.bodyWeightKg = editWeight
-                        profile.sex = editSex
-                        try? modelContext.save()
-                        now = Date()
-                    }
-                }
-                .onAppear {
-                    editWeight = profile.bodyWeightKg
-                    editSex = profile.sex
+                    Text("Weight \(Int(profile.bodyWeightKg)) kg")
+                    Text(profile.sex.displayName)
+                    Text("Edit weight and sex on iPhone.")
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
                 }
             }
         }

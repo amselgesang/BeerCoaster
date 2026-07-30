@@ -130,4 +130,68 @@ struct SyncMergeTests {
         SyncMerge.apply(snap, to: &state, localRole: .watch)
         #expect(state.drinkTypes[id]?.name == "Wine")
     }
+
+    @Test func watchPreservesDisclaimerWhenIphoneSendsNil() {
+        var state = LocalSyncState()
+        let accepted = Date(timeIntervalSince1970: 1_700_000_000)
+        state.userProfile = UserProfileDTO(
+            bodyWeightKg: 80,
+            sexRaw: Sex.male.rawValue,
+            disclaimerAcceptedAt: accepted,
+            updatedAt: t0
+        )
+        let snap = SyncSnapshot(
+            schemaVersion: 1,
+            sentAt: t1,
+            source: .iphone,
+            drinkTypes: nil,
+            userProfile: UserProfileDTO(
+                bodyWeightKg: 75,
+                sexRaw: Sex.female.rawValue,
+                disclaimerAcceptedAt: nil,
+                updatedAt: t1
+            ),
+            sessions: nil,
+            drinkLogs: nil,
+            deletedSessionIds: nil,
+            deletedDrinkLogIds: nil
+        )
+        SyncMerge.apply(snap, to: &state, localRole: .watch)
+        #expect(state.userProfile?.bodyWeightKg == 75)
+        #expect(state.userProfile?.sexRaw == Sex.female.rawValue)
+        #expect(state.userProfile?.disclaimerAcceptedAt == accepted)
+    }
+
+    @Test func watchDropsCatalogRowsMissingFromIphoneSnapshot() {
+        var state = LocalSyncState()
+        let keepId = UUID()
+        let orphanId = UUID()
+        state.drinkTypes[keepId] = DrinkTypeDTO(
+            id: keepId, name: "Beer", abvPercent: 5, volumeMl: 500,
+            isPreset: true, sortOrder: 0, updatedAt: t0, deletedAt: nil
+        )
+        state.drinkTypes[orphanId] = DrinkTypeDTO(
+            id: orphanId, name: "Orphan", abvPercent: 5, volumeMl: 500,
+            isPreset: true, sortOrder: 1, updatedAt: t0, deletedAt: nil
+        )
+        let snap = SyncSnapshot(
+            schemaVersion: 1,
+            sentAt: t1,
+            source: .iphone,
+            drinkTypes: [
+                DrinkTypeDTO(
+                    id: keepId, name: "Beer", abvPercent: 5, volumeMl: 500,
+                    isPreset: true, sortOrder: 0, updatedAt: t1, deletedAt: nil
+                )
+            ],
+            userProfile: nil,
+            sessions: nil,
+            drinkLogs: nil,
+            deletedSessionIds: nil,
+            deletedDrinkLogIds: nil
+        )
+        SyncMerge.apply(snap, to: &state, localRole: .watch)
+        #expect(state.drinkTypes[keepId] != nil)
+        #expect(state.drinkTypes[orphanId] == nil)
+    }
 }

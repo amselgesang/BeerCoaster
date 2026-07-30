@@ -8,8 +8,8 @@ import BeerMateCore
 /// Outbound snapshots are always sent as JSON files via `transferFile`. Inbound files are
 /// decoded and merged into the local store via `SyncMerge`/`SyncApplicator` from
 /// `BeerMateCore`. Sessions/logs deleted on the Watch are tracked in `UserDefaults` until
-/// they've been included in a built outbound snapshot, so a deletion made while
-/// disconnected from the phone isn't lost.
+/// a transfer that included them finishes successfully, so a failed or dropped transfer
+/// does not lose delete tombstones.
 @MainActor
 final class SyncService: NSObject, WCSessionDelegate {
     private enum DefaultsKey {
@@ -17,9 +17,16 @@ final class SyncService: NSObject, WCSessionDelegate {
         static let deletedDrinkLogIds = "SyncService.pendingDeletedDrinkLogIds"
     }
 
+    private struct PendingDeletePayload {
+        let sessionIds: [UUID]
+        let drinkLogIds: [UUID]
+    }
+
     private var context: ModelContext?
     private let session: WCSession? = WCSession.isSupported() ? .default : nil
     private let defaults: UserDefaults
+    /// Maps outbound file URLs to the delete IDs included in that snapshot.
+    private var inFlightDeletes: [URL: PendingDeletePayload] = [:]
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
@@ -62,8 +69,8 @@ final class SyncService: NSObject, WCSessionDelegate {
     }
 
     /// Builds a fresh snapshot of Watch-owned data (sessions, drink logs, and any pending
-    /// deletions) and queues it for delivery to the iPhone. Pending deletions are cleared
-    /// once they've been folded into the built snapshot.
+    /// deletions) and queues it for delivery to the iPhone. Pending deletions stay until
+    /// `didFinish` reports success for that transfer.
     func enqueueOutbound() {
         guard let session, let context else { return }
         let deletedSessionIds = pendingDeletedSessionIds
@@ -77,8 +84,10 @@ final class SyncService: NSObject, WCSessionDelegate {
             let data = try SyncPayloadCodec.encode(snapshot)
             let url = try Self.writeTempFile(data: data)
             session.transferFile(url, metadata: nil)
-            pendingDeletedSessionIds = []
-            pendingDeletedDrinkLogIds = []
+            inFlightDeletes[url] = PendingDeletePayload(
+                sessionIds: deletedSessionIds,
+                drinkLogIds: deletedDrinkLogIds
+            )
         } catch {
             print("SyncService: failed to enqueue outbound snapshot: \(error)")
         }
@@ -105,13 +114,45 @@ final class SyncService: NSObject, WCSessionDelegate {
         }
     }
 
+    private func acknowledgeDeleteTransfer(fileURL: URL, error: (any Error)?) {
+        guard let payload = inFlightDeletes.removeValue(forKey: fileURL) else { return }
+        guard error == nil else { return }
+        let doneSessions = Set(payload.sessionIds)
+        let doneLogs = Set(payload.drinkLogIds)
+        pendingDeletedSessionIds = pendingDeletedSessionIds.filter { !doneSessions.contains($0) }
+        pendingDeletedDrinkLogIds = pendingDeletedDrinkLogIds.filter { !doneLogs.contains($0) }
+    }
+
     // MARK: - WCSessionDelegate
 
     nonisolated func session(
         _ session: WCSession,
         activationDidCompleteWith activationState: WCSessionActivationState,
         error: (any Error)?
-    ) {}
+    ) {
+        guard activationState == .activated, error == nil else { return }
+        Task { @MainActor [weak self] in
+            self?.enqueueOutbound()
+        }
+    }
+
+    nonisolated func sessionReachabilityDidChange(_ session: WCSession) {
+        guard session.isReachable else { return }
+        Task { @MainActor [weak self] in
+            self?.enqueueOutbound()
+        }
+    }
+
+    nonisolated func session(
+        _ session: WCSession,
+        didFinish fileTransfer: WCSessionFileTransfer,
+        error: (any Error)?
+    ) {
+        let url = fileTransfer.file.fileURL
+        Task { @MainActor [weak self] in
+            self?.acknowledgeDeleteTransfer(fileURL: url, error: error)
+        }
+    }
 
     nonisolated func session(_ session: WCSession, didReceive file: WCSessionFile) {
         guard let data = try? Data(contentsOf: file.fileURL) else { return }

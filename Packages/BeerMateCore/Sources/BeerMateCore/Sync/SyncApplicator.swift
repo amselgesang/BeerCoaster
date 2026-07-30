@@ -129,9 +129,14 @@ public enum SyncApplicator {
     }
 
     private static func saveDrinkTypes(_ incoming: [UUID: DrinkTypeDTO], to context: ModelContext) throws {
-        var existingById = Dictionary(
-            uniqueKeysWithValues: try context.fetch(FetchDescriptor<DrinkType>()).map { ($0.id, $0) }
-        )
+        let existingTypes = try context.fetch(FetchDescriptor<DrinkType>())
+        var existingById = Dictionary(uniqueKeysWithValues: existingTypes.map { ($0.id, $0) })
+
+        for type in existingTypes where incoming[type.id] == nil {
+            context.delete(type)
+            existingById.removeValue(forKey: type.id)
+        }
+
         for (id, dto) in incoming {
             if let existing = existingById[id] {
                 existing.name = dto.name

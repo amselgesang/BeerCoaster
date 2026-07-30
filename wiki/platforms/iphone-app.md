@@ -26,7 +26,7 @@ Per [011](../decisions/011-stats-first-ui.md):
 - One daily bar chart of grams
 - [Disclaimer](../concepts/disclaimer.md) if Estimate-related copy appears on the same surface
 
-Query helpers live in **`BeerMateCore`** (`StatsQuery`). **`StatsView`** is the iPhone root screen.
+Query helpers live in **`BeerMateCore`** (`StatsQuery`). **`StatsView`** is the Stats tab (alongside Drinks and Profile).
 
 **Data scope:** Stats query the iPhone store. Once a paired Watch snapshot is delivered and applied, its sessions and logs are copied into that store and included in Stats.
 

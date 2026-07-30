@@ -27,7 +27,7 @@ Catalog of BeerMate wiki pages. Agents: read this first on query.
 ## Platforms
 
 - [Watch app](platforms/watch-app.md) — logging + live estimate
-- [iPhone app](platforms/iphone-app.md) — stats shell (this plan); catalog deferred
+- [iPhone app](platforms/iphone-app.md) — Stats / Drinks / Profile; catalog CRUD + WC sync shipped
 
 ## Systems
 

@@ -23,12 +23,15 @@ public enum SyncMerge {
 
     private static func applyDrinkTypes(_ incoming: [DrinkTypeDTO]?, to state: inout LocalSyncState) {
         guard let incoming else { return }
+        let incomingIds = Set(incoming.map(\.id))
         for dto in incoming {
             if let existing = state.drinkTypes[dto.id], dto.updatedAt < existing.updatedAt {
                 continue
             }
             state.drinkTypes[dto.id] = dto
         }
+        // iPhone catalog is authoritative: drop Watch-only rows not present in the snapshot.
+        state.drinkTypes = state.drinkTypes.filter { incomingIds.contains($0.key) }
     }
 
     private static func applyUserProfile(_ incoming: UserProfileDTO?, to state: inout LocalSyncState) {
@@ -36,7 +39,14 @@ public enum SyncMerge {
         if let existing = state.userProfile, incoming.updatedAt < existing.updatedAt {
             return
         }
-        state.userProfile = incoming
+        // Disclaimer acceptance is Watch onboarding state; never clear a local acceptance with nil.
+        let disclaimer = incoming.disclaimerAcceptedAt ?? state.userProfile?.disclaimerAcceptedAt
+        state.userProfile = UserProfileDTO(
+            bodyWeightKg: incoming.bodyWeightKg,
+            sexRaw: incoming.sexRaw,
+            disclaimerAcceptedAt: disclaimer,
+            updatedAt: incoming.updatedAt
+        )
     }
 
     private static func applySessions(_ incoming: [SessionDTO]?, to state: inout LocalSyncState) {

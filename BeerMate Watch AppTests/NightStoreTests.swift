@@ -26,7 +26,7 @@ struct NightStoreTests {
         #expect(types.count == 4)
     }
 
-    @Test func seedsWhenOnlyDeletedTypesExist() throws {
+    @Test func doesNotSeedWhenOnlyDeletedTypesExist() throws {
         let schema = Schema([UserProfile.self, DrinkType.self, DrinkingSession.self, DrinkLog.self])
         let config = ModelConfiguration(isStoredInMemoryOnly: true)
         let container = try ModelContainer(for: schema, configurations: config)
@@ -45,8 +45,8 @@ struct NightStoreTests {
         PresetSeeder.seedIfNeeded(context: context)
 
         let types = try context.fetch(FetchDescriptor<DrinkType>())
-        #expect(types.filter { $0.deletedAt == nil }.count == 4)
-        #expect(types.count == 5)
+        #expect(types.filter { $0.deletedAt == nil }.isEmpty)
+        #expect(types.count == 1)
     }
 
     @Test func doesNotSeedWhenLiveTypeExists() throws {
