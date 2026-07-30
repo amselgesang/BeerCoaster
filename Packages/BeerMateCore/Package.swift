@@ -5,7 +5,8 @@ let package = Package(
     name: "BeerMateCore",
     platforms: [
         .iOS(.v18),
-        .watchOS(.v11)
+        .watchOS(.v11),
+        .macOS(.v14)
     ],
     products: [
         .library(name: "BeerMateCore", targets: ["BeerMateCore"])

@@ -14,9 +14,10 @@ struct BeerMate_Watch_AppApp: App {
     private let container: ModelContainer
 
     init() {
-        let schema = Schema([UserProfile.self, DrinkType.self, DrinkingSession.self, DrinkLog.self])
         do {
-            container = try ModelContainer(for: schema)
+            let container = try SharedStore.makeContainer()
+            try SharedStore.migrateLegacyStoreIfNeeded(into: container)
+            self.container = container
         } catch {
             fatalError("Failed to create ModelContainer: \(error)")
         }

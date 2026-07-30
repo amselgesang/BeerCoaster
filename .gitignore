@@ -1,0 +1,5 @@
+
+# SwiftPM
+.swiftpm/
+Packages/**/.swiftpm/
+Packages/**/.build/
