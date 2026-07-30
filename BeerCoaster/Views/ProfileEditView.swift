@@ -1,6 +1,6 @@
 //
 //  ProfileEditView.swift
-//  BeerMate
+//  BeerCoaster
 //
 
 import SwiftUI

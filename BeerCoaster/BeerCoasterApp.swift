@@ -1,6 +1,6 @@
 //
 //  BeerCoasterApp.swift
-//  BeerMate
+//  BeerCoaster
 //
 
 import SwiftUI

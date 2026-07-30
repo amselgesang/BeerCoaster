@@ -1,6 +1,6 @@
 //
 //  ContentView.swift
-//  BeerMate
+//  BeerCoaster
 //
 
 import SwiftUI

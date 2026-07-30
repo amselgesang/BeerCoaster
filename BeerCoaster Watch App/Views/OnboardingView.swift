@@ -31,7 +31,7 @@ struct OnboardingView: View {
                     }
                 }
             }
-            .navigationTitle("BeerMate")
+            .navigationTitle("BeerCoaster")
         }
     }
 

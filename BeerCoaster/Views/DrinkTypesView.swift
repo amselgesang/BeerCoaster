@@ -1,6 +1,6 @@
 //
 //  DrinkTypesView.swift
-//  BeerMate
+//  BeerCoaster
 //
 
 import SwiftUI

@@ -1,6 +1,6 @@
 //
 //  StatsView.swift
-//  BeerMate
+//  BeerCoaster
 //
 
 import SwiftUI
