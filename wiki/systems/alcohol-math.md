@@ -8,7 +8,7 @@ sources:
 
 # Alcohol math
 
-How BeerMate turns drink logs into grams of alcohol and an **estimated** BAC. Always pair with [Disclaimer](../concepts/disclaimer.md).
+How BeerCoaster turns drink logs into grams of alcohol and an **estimated** BAC. Always pair with [Disclaimer](../concepts/disclaimer.md).
 
 ## Grams of pure alcohol (per drink)
 

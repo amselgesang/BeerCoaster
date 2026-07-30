@@ -24,7 +24,7 @@ The next sync slice ships **bidirectional** alignment: Watch nights appear in iP
 - Use **WatchConnectivity** as the **primary near-term** Watch ↔ iPhone sync mechanism.
 - **Direction:** bidirectional — each device sends snapshots of entities it owns (see [013](013-sync-role-ownership.md)).
 - **Transport:** **snapshot sync** — encode a `SyncSnapshot` JSON payload and deliver via **`WCSession.transferFile`** for all outbound snapshots (single code path; avoids dual routing by payload size).
-- Keep **App Group + BeerMateCore** for per-device store layout and same-device extensions ([009](009-app-group-shared-store.md)).
+- Keep **App Group + BeerCoasterCore** for per-device store layout and same-device extensions ([009](009-app-group-shared-store.md)).
 - **Defer CloudKit/iCloud** until multi-device-beyond-pair or offline multi-phone needs appear.
 - **Defer** live `sendMessage`-only paths, conflict UI, and photos ([007](007-photos-iphone-only.md)).
 - Triggers: after authoritative local write, on `WCSession` activation/reachability; iPhone may expose **Sync now**. Apply is idempotent.
@@ -33,7 +33,7 @@ The next sync slice ships **bidirectional** alignment: Watch nights appear in iP
 
 - iPhone stats include Watch nights only after a Watch snapshot is delivered and applied; unpaired or undelivered state stays iPhone-local
 - Role ownership and delete semantics are documented in [013](013-sync-role-ownership.md) and [sync](../systems/sync.md)
-- `BeerMateCore` gains `SyncSnapshot`, `SyncMerge`, and codec helpers testable without WC hardware
+- `BeerCoasterCore` gains `SyncSnapshot`, `SyncMerge`, and codec helpers testable without WC hardware
 - Do not document App Group as Watch↔iPhone sync
 
 Related: [013 — Role ownership](013-sync-role-ownership.md), [Sync](../systems/sync.md), [Persistence](../systems/persistence.md), [009 — App Group](009-app-group-shared-store.md), [iPhone app](../platforms/iphone-app.md).

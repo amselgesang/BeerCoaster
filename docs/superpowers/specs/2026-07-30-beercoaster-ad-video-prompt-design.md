@@ -1,6 +1,6 @@
 
 
-# BeerMate Coaster Ad — AI Video Prompt Design
+# BeerCoaster Coaster Ad — AI Video Prompt Design
 
 Date: 2026-07-30  
 Status: Approved  
@@ -8,7 +8,7 @@ Type: Creative brief / generation prompt (not app code)
 
 ## Purpose
 
-Provide a ready-to-paste prompt pack for a **7-second**, photorealistic, advertisement-like clip for AI video generators. The spot sells BeerMate’s night-out tracking idea through a classic Bavarian **beer-coaster tally** metaphor, then closes on a **BeerMate** end card / logo beat.
+Provide a ready-to-paste prompt pack for a **7-second**, photorealistic, advertisement-like clip for AI video generators. The spot sells BeerCoaster’s night-out tracking idea through a classic Bavarian **beer-coaster tally** metaphor, then closes on a **BeerCoaster** end card / logo beat.
 
 **Stability rule:** never generate video first. Generate and **finalize a still storyboard** (key-frame images), then drive video from those locked frames.
 
@@ -33,7 +33,7 @@ Do **not** describe the fifth mark as a separate tick beside the group, a fifth 
 | Spot type       | Product / brand ad (lifestyle metaphor, not Watch UI demo)                                                                                                       |
 | Tone            | Warm pub night — friendly, social, low-key                                                                                                                       |
 | Structure       | Single continuous macro take, then hard cut to end card / logo                                                                                                   |
-| Branding        | End card / logo beat — BeerMate **logo character** (app-icon man with Masskrug in the wooden/gold barrel ring) appears with the “BeerMate” wordmark; he **speaks** the tagline **“Prost! To great times!”** (lip-sync + voice). May start as soon as the logo scene begins. No app UI mid-shot |
+| Branding        | End card / logo beat — BeerCoaster **logo character** (app-icon man with Masskrug in the wooden/gold barrel ring) appears with the “BeerCoaster” wordmark; he **speaks** the tagline **“Prost! To great times!”** (lip-sync + voice). May start as soon as the logo scene begins. No app UI mid-shot |
 | Duration        | **7 seconds** total                                                                                                                                              |
 | Coaster texture | Match the attached reference photo exactly (matte white cardboard, deep royal-blue vintage Munich brewery print)                                                 |
 | Brewery mark    | Use image reference: `raw/assets/nice-france-may-augustiner-brau-munchen-beer-coaster-blue-vintage-brewery-logo-traditional-bavarian-design-round-449415158.jpg` |
@@ -45,7 +45,7 @@ Do **not** describe the fifth mark as a separate tick beside the group, a fifth 
 
 ## Non-goals
 
-- Showing Apple Watch / BeerMate UI in the live-action portion
+- Showing Apple Watch / BeerCoaster UI in the live-action portion
 - Multi-cut editorial (mug slam / pen tick as separate generated shots)
 - Cartoon or logo-drink-out animation (separate later-releases idea)
 - Music bed or VO script (add in post if needed)
@@ -64,7 +64,7 @@ Do **not** describe the fifth mark as a separate tick beside the group, a fifth 
 | 0.8–2.6s | Handled Masskrug lands on the coaster within the blue ring; foam surge + slide on misted glass          |
 | 2.6–4.2s | Pen draws the **fifth** mark: one **horizontal crossing pull** through all four verticals               |
 | 4.2–4.6s | Brief beat — group of five now complete; **keep short**; do not linger on a static tabletop hold        |
-| 4.6–7.0s | BeerMate logo / end card — logo character on screen; he **says** **“Prost! To great times!”** (~2.4s) |
+| 4.6–7.0s | BeerCoaster logo / end card — logo character on screen; he **says** **“Prost! To great times!”** (~2.4s) |
 
 
 
@@ -107,7 +107,7 @@ Generate **five still key frames** as separate images (or one labeled contact sh
 | **KF2** | ~2.0s | Masskrug **down** inside the blue ring; foam surge / overflow starting; condensation on glass. Tallies still **four uncrossed verticals** (pen not yet drawing). |
 | **KF3** | ~3.4s | Hand + black ballpoint mid-stroke: **horizontal crossing pull in progress** through the four verticals (or just completed). Mug still on coaster. |
 | **KF4** | ~4.4s | Short beat: mug on coaster, **completed group of five** (four verticals + one horizontal cross). No logo yet. |
-| **KF5** | ~5.5–7.0s | End card: BeerMate **logo character** (match app icon) centered — smiling man with Masskrug in wooden/gold riveted ring — plus “BeerMate” wordmark. Still implies he is about to speak / mid-toast; tagline is **spoken in Phase B**, not only printed. |
+| **KF5** | ~5.5–7.0s | End card: BeerCoaster **logo character** (match app icon) centered — smiling man with Masskrug in wooden/gold riveted ring — plus “BeerCoaster” wordmark. Still implies he is about to speak / mid-toast; tagline is **spoken in Phase B**, not only printed. |
 
 **Gate:** regenerate any failing frame before moving on. Do not “fix it in video.” Lock only when all of the following pass:
 
@@ -115,7 +115,7 @@ Generate **five still key frames** as separate images (or one labeled contact sh
 - Mug base fits the printed blue ring (not oversized / undersized)
 - KF1–KF2: exactly four verticals, uncrossed
 - KF3–KF4: fifth mark is the horizontal cross through all four
-- KF5: BeerMate logo character matches app icon; “BeerMate” wordmark readable
+- KF5: BeerCoaster logo character matches app icon; “BeerCoaster” wordmark readable
 - Continuity: same table, light, coaster artwork, mug look across KF1–KF4
 - Tagline delivery is validated in Phase B audio (character speaks it)
 
@@ -157,14 +157,14 @@ Same camera, coaster, and mug as KF2. A human hand (no face, no phone, no watch)
 ```text
 [Shared still style]
 
-Same setup as KF3. Hand may be exiting or gone. Tallies show the completed classic group-of-five: four verticals crossed by one horizontal. Mug still on coaster within the blue ring. Brief calm beat — no BeerMate text yet.
+Same setup as KF3. Hand may be exiting or gone. Tallies show the completed classic group-of-five: four verticals crossed by one horizontal. Mug still on coaster within the blue ring. Brief calm beat — no BeerCoaster text yet.
 ```
 
-**KF5 — BeerMate logo character (end card)**
+**KF5 — BeerCoaster logo character (end card)**
 
 ```text
-Brand end-card still matching the BeerMate app icon character: a friendly smiling man with dark wavy hair and short beard, navy blue henley, holding a dimpled Masskrug of golden lager with white foam in a toast pose, framed in a circular dark-wood barrel opening with a bright gold/brass riveted outer ring, on a soft out-of-focus Bavarian pub bokeh or deep dark background. Clean white wordmark “BeerMate” near the logo. Character mouth slightly open / mid-toast expression ready to speak. Match Design/AppIcons logo character 1:1 — do not invent a different mascot. No coaster live-action, no mug slam scene, no extra UI.
-IMAGE REFERENCE (required): attach the BeerMate app icon (e.g. Design/AppIcons/watch/AppIcon-1024.png) for character and ring fidelity.
+Brand end-card still matching the BeerCoaster app icon character: a friendly smiling man with dark wavy hair and short beard, navy blue henley, holding a dimpled Masskrug of golden lager with white foam in a toast pose, framed in a circular dark-wood barrel opening with a bright gold/brass riveted outer ring, on a soft out-of-focus Bavarian pub bokeh or deep dark background. Clean white wordmark “BeerCoaster” near the logo. Character mouth slightly open / mid-toast expression ready to speak. Match Design/AppIcons logo character 1:1 — do not invent a different mascot. No coaster live-action, no mug slam scene, no extra UI.
+IMAGE REFERENCE (required): attach the BeerCoaster app icon (e.g. Design/AppIcons/watch/AppIcon-1024.png) for character and ring fidelity.
 ```
 
 ### Phase B — Video only after storyboard is locked
@@ -189,9 +189,9 @@ Motion timeline:
 0.8–2.6s — interpolate to KF2: Masskrug lands inside the blue ring with a solid thud; beer surges; foam overflows and slides down misted condensation-covered glass.
 2.6–4.2s — interpolate to KF3: hand with black ballpoint draws one horizontal crossing pull through all four verticals (classic group-of-five).
 4.2–4.6s — brief settle on KF4: completed crossed tally, mug on coaster; keep this hold very short.
-4.6–7.0s — hard cut to KF5: BeerMate logo character animation. The logo character (app-icon man with the Masskrug in the wooden/gold ring) animates naturally — subtle toast motion, friendly face, clear lip-sync — and **speaks aloud** the exact line: “Prost! To great times!” Warm, cheerful, pub-friendly male voice matching the character. “BeerMate” wordmark visible. Optional light text caption of the same line is fine only if it does not replace the spoken delivery. Hold to 7.0s.
+4.6–7.0s — hard cut to KF5: BeerCoaster logo character animation. The logo character (app-icon man with the Masskrug in the wooden/gold ring) animates naturally — subtle toast motion, friendly face, clear lip-sync — and **speaks aloud** the exact line: “Prost! To great times!” Warm, cheerful, pub-friendly male voice matching the character. “BeerCoaster” wordmark visible. Optional light text caption of the same line is fine only if it does not replace the spoken delivery. Hold to 7.0s.
 
-No face/phone/smartwatch in the live-action coaster portion. During the logo beat, only the BeerMate logo character speaks the tagline. Natural materials for the tabletop; logo beat may match the illustrated brand character. No CGI gloss on the beer-foam live-action.
+No face/phone/smartwatch in the live-action coaster portion. During the logo beat, only the BeerCoaster logo character speaks the tagline. Natural materials for the tabletop; logo beat may match the illustrated brand character. No CGI gloss on the beer-foam live-action.
 ```
 
 
@@ -212,7 +212,7 @@ cartoon, anime, 3D render, plastic glass, fake foam, text on screen during actio
 - **Always attach** the coaster reference image to every coaster-visible still and to the video job.
 - Feed **locked KF images** into the video tool as storyboard / keyframes / first-last frames.
 - Prefer continuous live-action KF1→KF4; hard-cut or composite KF5 if the tool mangled the logo character, wordmark, or spoken line.
-- End-card: attach **BeerMate app icon** as character reference; tagline must be **spoken by the logo character**: **“Prost! To great times!”** (exact wording). Text-only tagline is not enough.
+- End-card: attach **BeerCoaster app icon** as character reference; tagline must be **spoken by the logo character**: **“Prost! To great times!”** (exact wording). Text-only tagline is not enough.
 - Enable audio generation for Phase B (or ADR VO in post lip-synced to the character) if the video tool’s speech is weak.
 - Aspect ratio: default **16:9** for ads; switch to **9:16** for feed by adding `vertical 9:16 smartphone feed composition, subject centered` to still and video prompts.
 - Sound: soft mug thud + quiet pen scratch in live-action; logo beat = character VO of the tagline; no music required unless added in post.
@@ -229,7 +229,7 @@ cartoon, anime, 3D render, plastic glass, fake foam, text on screen during actio
 - Mug base sits correctly inside the blue ring in KF2–KF4
 - KF1–KF2: exactly **four vertical** black tallies, **uncrossed**
 - KF3–KF4: fifth mark is one **horizontal crossing pull** through all four
-- KF5 shows the **BeerMate logo character** (matches app icon) + readable **BeerMate** wordmark
+- KF5 shows the **BeerCoaster logo character** (matches app icon) + readable **BeerCoaster** wordmark
 
 ### Final video (Phase B)
 

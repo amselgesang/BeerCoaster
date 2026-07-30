@@ -27,7 +27,7 @@ Complications showing progress of [alcohol-level estimate](bac-estimate.md), rem
 
 ### 3. Logo drink-out animation
 
-Animation of the BeerMate logo drinking out the beer and resolving into a check — likely as delight feedback after a successful log or when a session goal completes.
+Animation of the BeerCoaster logo drinking out the beer and resolving into a check — likely as delight feedback after a successful log or when a session goal completes.
 
 > Open question: Trigger (every log vs goal complete vs first log of the night); Watch-only vs shared brand motion on iPhone.
 
@@ -43,7 +43,7 @@ Use **Activity Analog** and **Activity Digital** watch faces (or the closest sup
 
 Where possible, pair with **dedicated background images** for the current pub — e.g. the logo of the key brewery on tap (in many places the house identity is derived from the brewery whose beer is poured).
 
-> Open question: What watchOS APIs actually allow for Activity-style faces vs custom faces / complications; how rings map to BeerMate metrics; how the user (or app) picks the pub/brewery image; image rights and offline caching; fallback when no brewery art is available.
+> Open question: What watchOS APIs actually allow for Activity-style faces vs custom faces / complications; how rings map to BeerCoaster metrics; how the user (or app) picks the pub/brewery image; image rights and offline caching; fallback when no brewery art is available.
 
 ## Related deferred slices
 

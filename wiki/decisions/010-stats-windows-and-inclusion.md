@@ -13,7 +13,7 @@ Accepted (2026-07-30)
 
 ## Context
 
-[iPhone statistics](../concepts/statistics.md) need defined time windows and log-inclusion rules before query helpers ship in `BeerMateCore`. [ADR 006](../decisions/006-stats-alcohol-grams.md) locks pure alcohol grams as the metric; window semantics and active-session handling were open.
+[iPhone statistics](../concepts/statistics.md) need defined time windows and log-inclusion rules before query helpers ship in `BeerCoasterCore`. [ADR 006](../decisions/006-stats-alcohol-grams.md) locks pure alcohol grams as the metric; window semantics and active-session handling were open.
 
 ## Decision
 
@@ -30,7 +30,7 @@ Expose a single window-mode control (calendar vs rolling) applied to the selecte
 
 ## Consequences
 
-- `StatsQuery` in `BeerMateCore` implements both calendar and rolling boundaries; locale week start matters for calendar-week edge cases
+- `StatsQuery` in `BeerCoasterCore` implements both calendar and rolling boundaries; locale week start matters for calendar-week edge cases
 - Stats sum stored `alcoholGrams` ([006](../decisions/006-stats-alcohol-grams.md)); do not filter to ended sessions only
 - Empty windows return zero totals and empty daily buckets
 

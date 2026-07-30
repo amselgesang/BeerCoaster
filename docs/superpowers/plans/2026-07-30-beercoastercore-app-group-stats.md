@@ -1,18 +1,18 @@
-# BeerMateCore + App Group + Stats Foundations Implementation Plan
+# BeerCoasterCore + App Group + Stats Foundations Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** File the locked iPhone-blocking decisions in the wiki, extract shared math/models into `BeerMateCore`, put Watch + iPhone on one App Group SwiftData store (with one-time migration), and ship tested `StatsQuery` plus a minimal iPhone stats screen.
+**Goal:** File the locked iPhone-blocking decisions in the wiki, extract shared math/models into `BeerCoasterCore`, put Watch + iPhone on one App Group SwiftData store (with one-time migration), and ship tested `StatsQuery` plus a minimal iPhone stats screen.
 
-**Architecture:** Local Swift package `BeerMateCore` owns SwiftData models, alcohol math, session metabolism, shared `ModelContainer` factory, and stats window queries. Watch and iPhone apps depend on the package and open the same App Group store. WatchConnectivity stays unused. iPhone container becomes a real iOS application that embeds the Watch app.
+**Architecture:** Local Swift package `BeerCoasterCore` owns SwiftData models, alcohol math, session metabolism, shared `ModelContainer` factory, and stats window queries. Watch and iPhone apps depend on the package and open the same App Group store. WatchConnectivity stays unused. iPhone container becomes a real iOS application that embeds the Watch app.
 
-**Tech Stack:** Swift 5, SwiftUI, SwiftData, Swift Testing, local SPM package, iOS 26.0 / watchOS 26.5, Xcode synchronized root groups, App Group `group.eu.tamascom.concepts.BeerMate`.
+**Tech Stack:** Swift 5, SwiftUI, SwiftData, Swift Testing, local SPM package, iOS 26.0 / watchOS 26.5, Xcode synchronized root groups, App Group `group.eu.tamascom.concepts.BeerCoaster`.
 
 ## Global Constraints
 
 - Spec: `docs/superpowers/specs/2026-07-30-iphone-blocking-decisions-design.md`
-- App Group id exactly: `group.eu.tamascom.concepts.BeerMate`
-- Bundle ids unchanged: `eu.tamascom.concepts.BeerMate` (iPhone), `eu.tamascom.concepts.BeerMate.watchkitapp` (Watch)
+- App Group id exactly: `group.eu.tamascom.concepts.BeerCoaster`
+- Bundle ids unchanged: `eu.tamascom.concepts.BeerCoaster` (iPhone), `eu.tamascom.concepts.BeerCoaster.watchkitapp` (Watch)
 - Ethanol density `0.789`; β `0.015`; r male `0.68` / female `0.55`
 - Absorption remains **instant** at `loggedAt`
 - Stats metric = sum of `DrinkLog.alcoholGrams`; include any log by `loggedAt` in window
@@ -29,25 +29,25 @@
 
 | Path | Responsibility |
 |---|---|
-| `Packages/BeerMateCore/Package.swift` | Local package; iOS + watchOS |
-| `Packages/BeerMateCore/Sources/BeerMateCore/Math/AlcoholMath.swift` | Grams + BAC + elimination rate |
-| `Packages/BeerMateCore/Sources/BeerMateCore/Math/SessionMetabolism.swift` | FIFO remaining |
-| `Packages/BeerMateCore/Sources/BeerMateCore/Models/*.swift` | SwiftData models + `Sex` |
-| `Packages/BeerMateCore/Sources/BeerMateCore/Persistence/SharedStore.swift` | Schema, App Group config, migration |
-| `Packages/BeerMateCore/Sources/BeerMateCore/Stats/StatsQuery.swift` | Window math + aggregates |
-| `Packages/BeerMateCore/Tests/BeerMateCoreTests/*.swift` | Math + StatsQuery tests |
-| `BeerMate Watch App/*.swift` | UI + `NightStore` + `DurationFormat` + `PresetSeeder`; import BeerMateCore |
-| `BeerMate Watch App/BeerMate.entitlements` | App Group |
-| `BeerMate/BeerMateApp.swift` | iOS `@main` + shared container |
-| `BeerMate/Views/StatsView.swift` | Week/month + calendar/rolling + chart |
-| `BeerMate/BeerMate.entitlements` | App Group |
-| `BeerMate.xcodeproj/project.pbxproj` | SPM deps; iOS app product type; Sources phase |
+| `Packages/BeerCoasterCore/Package.swift` | Local package; iOS + watchOS |
+| `Packages/BeerCoasterCore/Sources/BeerCoasterCore/Math/AlcoholMath.swift` | Grams + BAC + elimination rate |
+| `Packages/BeerCoasterCore/Sources/BeerCoasterCore/Math/SessionMetabolism.swift` | FIFO remaining |
+| `Packages/BeerCoasterCore/Sources/BeerCoasterCore/Models/*.swift` | SwiftData models + `Sex` |
+| `Packages/BeerCoasterCore/Sources/BeerCoasterCore/Persistence/SharedStore.swift` | Schema, App Group config, migration |
+| `Packages/BeerCoasterCore/Sources/BeerCoasterCore/Stats/StatsQuery.swift` | Window math + aggregates |
+| `Packages/BeerCoasterCore/Tests/BeerCoasterCoreTests/*.swift` | Math + StatsQuery tests |
+| `BeerCoaster Watch App/*.swift` | UI + `NightStore` + `DurationFormat` + `PresetSeeder`; import BeerCoasterCore |
+| `BeerCoaster Watch App/BeerCoaster.entitlements` | App Group |
+| `BeerCoaster/BeerCoasterApp.swift` | iOS `@main` + shared container |
+| `BeerCoaster/Views/StatsView.swift` | Week/month + calendar/rolling + chart |
+| `BeerCoaster/BeerCoaster.entitlements` | App Group |
+| `BeerCoaster.xcodeproj/project.pbxproj` | SPM deps; iOS app product type; Sources phase |
 | `wiki/decisions/002-*.md`, `009`–`012`, hubs | Decision capture |
 
 Delete after move (no duplicates left in Watch target):
-- `BeerMate Watch App/Math/AlcoholMath.swift`
-- `BeerMate Watch App/Math/SessionMetabolism.swift`
-- `BeerMate Watch App/Models/*.swift`
+- `BeerCoaster Watch App/Math/AlcoholMath.swift`
+- `BeerCoaster Watch App/Math/SessionMetabolism.swift`
+- `BeerCoaster Watch App/Models/*.swift`
 
 Move tests: `AlcoholMathTests.swift`, `SessionMetabolismTests.swift` → package tests.
 
@@ -77,14 +77,14 @@ Replace status/decision body so App Group is primary for paired devices; WatchCo
 
 Use the same frontmatter pattern as existing ADRs (`title`, `type: decision`, `updated`, `sources`). Bodies must state:
 
-- **009:** App Group `group.eu.tamascom.concepts.BeerMate` + `BeerMateCore` package; one SwiftData store; one-time migration from Watch-local store
+- **009:** App Group `group.eu.tamascom.concepts.BeerCoaster` + `BeerCoasterCore` package; one SwiftData store; one-time migration from Watch-local store
 - **010:** Calendar week/month default; rolling 7/30 toggle; include logs by `loggedAt` (active session counts)
 - **011:** Totals (grams + optional count) + one daily bar chart; iPhone-only UI for now; queries in Core
 - **012:** Instant absorption for v1; closes prior open question
 
 - [ ] **Step 3: Refresh hubs and system/concept pages**
 
-Remove the closed open questions from `synthesis.md`, `statistics.md`, `bac-estimate.md`, `sync.md`, `persistence.md`. Point persistence at App Group + BeerMateCore. Note iPhone gains a real app shell in this plan (stats only). Update `index.md` decision list. Append `wiki/log.md` entry `## [2026-07-30] ingest | iPhone-blocking decisions`.
+Remove the closed open questions from `synthesis.md`, `statistics.md`, `bac-estimate.md`, `sync.md`, `persistence.md`. Point persistence at App Group + BeerCoasterCore. Note iPhone gains a real app shell in this plan (stats only). Update `index.md` decision list. Append `wiki/log.md` entry `## [2026-07-30] ingest | iPhone-blocking decisions`.
 
 - [ ] **Step 4: Commit**
 
@@ -93,25 +93,25 @@ git add wiki
 git commit -m "$(cat <<'EOF'
 Document App Group, stats windows, and instant absorption ADRs.
 
-Close iPhone-blocking open questions in the wiki ahead of BeerMateCore work.
+Close iPhone-blocking open questions in the wiki ahead of BeerCoasterCore work.
 EOF
 )"
 ```
 
 ---
 
-### Task 2: Create BeerMateCore and move pure math (TDD)
+### Task 2: Create BeerCoasterCore and move pure math (TDD)
 
 **Files:**
-- Create: `Packages/BeerMateCore/Package.swift`
-- Create: `Packages/BeerMateCore/Sources/BeerMateCore/Math/AlcoholMath.swift` (copy from Watch)
-- Create: `Packages/BeerMateCore/Sources/BeerMateCore/Math/SessionMetabolism.swift` (copy from Watch)
-- Create: `Packages/BeerMateCore/Tests/BeerMateCoreTests/AlcoholMathTests.swift`
-- Create: `Packages/BeerMateCore/Tests/BeerMateCoreTests/SessionMetabolismTests.swift`
-- Modify: `BeerMate.xcodeproj/project.pbxproj` — add local package + Watch product dependency (can wait until Task 3 if preferred; package must exist here)
+- Create: `Packages/BeerCoasterCore/Package.swift`
+- Create: `Packages/BeerCoasterCore/Sources/BeerCoasterCore/Math/AlcoholMath.swift` (copy from Watch)
+- Create: `Packages/BeerCoasterCore/Sources/BeerCoasterCore/Math/SessionMetabolism.swift` (copy from Watch)
+- Create: `Packages/BeerCoasterCore/Tests/BeerCoasterCoreTests/AlcoholMathTests.swift`
+- Create: `Packages/BeerCoasterCore/Tests/BeerCoasterCoreTests/SessionMetabolismTests.swift`
+- Modify: `BeerCoaster.xcodeproj/project.pbxproj` — add local package + Watch product dependency (can wait until Task 3 if preferred; package must exist here)
 
 **Interfaces:**
-- Produces: module `BeerMateCore` with existing `AlcoholMath` / `SessionMetabolism` APIs unchanged
+- Produces: module `BeerCoasterCore` with existing `AlcoholMath` / `SessionMetabolism` APIs unchanged
 - Consumes: none
 
 - [ ] **Step 1: Scaffold Package.swift**
@@ -121,19 +121,19 @@ EOF
 import PackageDescription
 
 let package = Package(
-    name: "BeerMateCore",
+    name: "BeerCoasterCore",
     platforms: [
         .iOS(.v18),
         .watchOS(.v11)
     ],
     products: [
-        .library(name: "BeerMateCore", targets: ["BeerMateCore"])
+        .library(name: "BeerCoasterCore", targets: ["BeerCoasterCore"])
     ],
     targets: [
-        .target(name: "BeerMateCore"),
+        .target(name: "BeerCoasterCore"),
         .testTarget(
-            name: "BeerMateCoreTests",
-            dependencies: ["BeerMateCore"]
+            name: "BeerCoasterCoreTests",
+            dependencies: ["BeerCoasterCore"]
         )
     ]
 )
@@ -143,23 +143,23 @@ let package = Package(
 
 - [ ] **Step 2: Copy math sources into the package**
 
-Move file contents verbatim into `Sources/BeerMateCore/Math/`. Keep `import Foundation` only. Types must be `public` where Watch/iPhone need them (`public enum AlcoholMath`, `public` on nested structs and methods used outside the module).
+Move file contents verbatim into `Sources/BeerCoasterCore/Math/`. Keep `import Foundation` only. Types must be `public` where Watch/iPhone need them (`public enum AlcoholMath`, `public` on nested structs and methods used outside the module).
 
 - [ ] **Step 3: Port tests to package**
 
-Copy `AlcoholMathTests` / `SessionMetabolismTests` into `BeerMateCoreTests`, change:
+Copy `AlcoholMathTests` / `SessionMetabolismTests` into `BeerCoasterCoreTests`, change:
 
 ```swift
 import Testing
-import BeerMateCore
+import BeerCoasterCore
 ```
 
-(remove `@testable import BeerMate_Watch_App`).
+(remove `@testable import BeerCoaster_Watch_App`).
 
 - [ ] **Step 4: Run package tests**
 
 ```bash
-cd Packages/BeerMateCore
+cd Packages/BeerCoasterCore
 swift test
 ```
 
@@ -168,9 +168,9 @@ Expected: PASS (all prior math/metabolism fixtures).
 - [ ] **Step 5: Commit**
 
 ```bash
-git add Packages/BeerMateCore
+git add Packages/BeerCoasterCore
 git commit -m "$(cat <<'EOF'
-Add BeerMateCore package with alcohol math and metabolism.
+Add BeerCoasterCore package with alcohol math and metabolism.
 
 Move pure calculation code and its unit tests into a shared library.
 EOF
@@ -179,22 +179,22 @@ EOF
 
 ---
 
-### Task 3: Move SwiftData models into BeerMateCore; wire Watch
+### Task 3: Move SwiftData models into BeerCoasterCore; wire Watch
 
 **Files:**
-- Create: `Packages/BeerMateCore/Sources/BeerMateCore/Models/Sex.swift`
-- Create: `Packages/BeerMateCore/Sources/BeerMateCore/Models/UserProfile.swift`
-- Create: `Packages/BeerMateCore/Sources/BeerMateCore/Models/DrinkType.swift`
-- Create: `Packages/BeerMateCore/Sources/BeerMateCore/Models/DrinkingSession.swift`
-- Create: `Packages/BeerMateCore/Sources/BeerMateCore/Models/DrinkLog.swift`
-- Modify: `BeerMate.xcodeproj/project.pbxproj` — `XCLocalSwiftPackageReference` + Watch `packageProductDependencies` = BeerMateCore
-- Modify: every Watch Swift file that referenced models/math — `import BeerMateCore`
-- Modify: `BeerMate Watch AppTests/*.swift` — `import BeerMateCore` where needed; delete Watch copies of math tests if moved
-- Delete: `BeerMate Watch App/Models/*.swift`, `BeerMate Watch App/Math/AlcoholMath.swift`, `BeerMate Watch App/Math/SessionMetabolism.swift`
+- Create: `Packages/BeerCoasterCore/Sources/BeerCoasterCore/Models/Sex.swift`
+- Create: `Packages/BeerCoasterCore/Sources/BeerCoasterCore/Models/UserProfile.swift`
+- Create: `Packages/BeerCoasterCore/Sources/BeerCoasterCore/Models/DrinkType.swift`
+- Create: `Packages/BeerCoasterCore/Sources/BeerCoasterCore/Models/DrinkingSession.swift`
+- Create: `Packages/BeerCoasterCore/Sources/BeerCoasterCore/Models/DrinkLog.swift`
+- Modify: `BeerCoaster.xcodeproj/project.pbxproj` — `XCLocalSwiftPackageReference` + Watch `packageProductDependencies` = BeerCoasterCore
+- Modify: every Watch Swift file that referenced models/math — `import BeerCoasterCore`
+- Modify: `BeerCoaster Watch AppTests/*.swift` — `import BeerCoasterCore` where needed; delete Watch copies of math tests if moved
+- Delete: `BeerCoaster Watch App/Models/*.swift`, `BeerCoaster Watch App/Math/AlcoholMath.swift`, `BeerCoaster Watch App/Math/SessionMetabolism.swift`
 
 **Interfaces:**
-- Consumes: BeerMateCore math from Task 2
-- Produces: `@Model` types exported from `BeerMateCore` with same property names as today (`public` classes)
+- Consumes: BeerCoasterCore math from Task 2
+- Produces: `@Model` types exported from `BeerCoasterCore` with same property names as today (`public` classes)
 
 - [ ] **Step 1: Copy models into package**
 
@@ -204,22 +204,22 @@ Add `import SwiftData` on model files. Ensure `Sex` enum stays with same cases a
 
 In `project.pbxproj`:
 
-- `XCLocalSwiftPackageReference` with `relativePath = Packages/BeerMateCore`
-- `XCSwiftPackageProductDependency` productName `BeerMateCore`
-- Attach to **BeerMate Watch App** target `packageProductDependencies`
+- `XCLocalSwiftPackageReference` with `relativePath = Packages/BeerCoasterCore`
+- `XCSwiftPackageProductDependency` productName `BeerCoasterCore`
+- Attach to **BeerCoaster Watch App** target `packageProductDependencies`
 - Add package reference to project `packageReferences`
 
-(Xcode UI alternative: File → Add Package Dependencies → Add Local → select `Packages/BeerMateCore`, add to Watch target.)
+(Xcode UI alternative: File → Add Package Dependencies → Add Local → select `Packages/BeerCoasterCore`, add to Watch target.)
 
 - [ ] **Step 3: Update Watch imports and delete duplicates**
 
-Add `import BeerMateCore` to `BeerMateApp`, models consumers (`NightStore`, views, seeder, tests). Delete Watch `Models/` and moved Math files. Keep `DurationFormat.swift`.
+Add `import BeerCoasterCore` to `BeerCoasterApp`, models consumers (`NightStore`, views, seeder, tests). Delete Watch `Models/` and moved Math files. Keep `DurationFormat.swift`.
 
 - [ ] **Step 4: Build and test Watch**
 
 ```bash
 export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
-xcodebuild -scheme "BeerMate Watch App" \
+xcodebuild -scheme "BeerCoaster Watch App" \
   -destination 'platform=watchOS Simulator,name=Apple Watch Series 11 (46mm)' \
   CODE_SIGNING_ALLOWED=NO test
 ```
@@ -229,9 +229,9 @@ Expected: BUILD SUCCEEDED; all Watch + linked tests PASS.
 - [ ] **Step 5: Commit**
 
 ```bash
-git add Packages/BeerMateCore "BeerMate Watch App" "BeerMate Watch AppTests" BeerMate.xcodeproj
+git add Packages/BeerCoasterCore "BeerCoaster Watch App" "BeerCoaster Watch AppTests" BeerCoaster.xcodeproj
 git commit -m "$(cat <<'EOF'
-Share SwiftData models via BeerMateCore on the Watch app.
+Share SwiftData models via BeerCoasterCore on the Watch app.
 
 Remove duplicated model and math sources from the Watch target.
 EOF
@@ -243,16 +243,16 @@ EOF
 ### Task 4: App Group store + one-time migration
 
 **Files:**
-- Create: `Packages/BeerMateCore/Sources/BeerMateCore/Persistence/SharedStore.swift`
-- Create: `Packages/BeerMateCore/Tests/BeerMateCoreTests/SharedStoreMigrationTests.swift`
-- Create: `BeerMate Watch App/BeerMate.entitlements`
-- Modify: `BeerMate Watch App/BeerMateApp.swift`
-- Modify: `BeerMate.xcodeproj/project.pbxproj` — `CODE_SIGN_ENTITLEMENTS` for Watch Debug/Release
+- Create: `Packages/BeerCoasterCore/Sources/BeerCoasterCore/Persistence/SharedStore.swift`
+- Create: `Packages/BeerCoasterCore/Tests/BeerCoasterCoreTests/SharedStoreMigrationTests.swift`
+- Create: `BeerCoaster Watch App/BeerCoaster.entitlements`
+- Modify: `BeerCoaster Watch App/BeerCoasterApp.swift`
+- Modify: `BeerCoaster.xcodeproj/project.pbxproj` — `CODE_SIGN_ENTITLEMENTS` for Watch Debug/Release
 
 **Interfaces:**
 - Produces:
   - `public enum SharedStore`
-  - `public static let appGroupId = "group.eu.tamascom.concepts.BeerMate"`
+  - `public static let appGroupId = "group.eu.tamascom.concepts.BeerCoaster"`
   - `public static var schema: Schema` — UserProfile, DrinkType, DrinkingSession, DrinkLog
   - `public static func makeContainer(inMemory: Bool = false) throws -> ModelContainer`
   - `public static func migrateLegacyStoreIfNeeded(into shared: ModelContainer) throws`
@@ -270,7 +270,7 @@ import Foundation
 import SwiftData
 
 public enum SharedStore {
-    public static let appGroupId = "group.eu.tamascom.concepts.BeerMate"
+    public static let appGroupId = "group.eu.tamascom.concepts.BeerCoaster"
 
     public static var schema: Schema {
         Schema([UserProfile.self, DrinkType.self, DrinkingSession.self, DrinkLog.self])
@@ -284,7 +284,7 @@ public enum SharedStore {
             )
         }
         let config = ModelConfiguration(
-            "BeerMate",
+            "BeerCoaster",
             schema: schema,
             groupContainer: .identifier(appGroupId)
         )
@@ -295,7 +295,7 @@ public enum SharedStore {
     /// and a legacy store has data. Safe to call on every launch.
     public static func migrateLegacyStoreIfNeeded(into shared: ModelContainer) throws {
         let defaults = UserDefaults.standard
-        let flag = "BeerMate.didMigrateToAppGroup"
+        let flag = "BeerCoaster.didMigrateToAppGroup"
         if defaults.bool(forKey: flag) { return }
 
         let sharedContext = ModelContext(shared)
@@ -325,9 +325,9 @@ Implement `MigrationCopy.copyAll` to insert new model instances preserving `id` 
 
 - [ ] **Step 3: Entitlements for Watch**
 
-Create `BeerMate Watch App/BeerMate.entitlements` with `com.apple.security.application-groups` = `group.eu.tamascom.concepts.BeerMate`. Set `CODE_SIGN_ENTITLEMENTS = "BeerMate Watch App/BeerMate.entitlements"` on Watch Debug/Release.
+Create `BeerCoaster Watch App/BeerCoaster.entitlements` with `com.apple.security.application-groups` = `group.eu.tamascom.concepts.BeerCoaster`. Set `CODE_SIGN_ENTITLEMENTS = "BeerCoaster Watch App/BeerCoaster.entitlements"` on Watch Debug/Release.
 
-- [ ] **Step 4: Wire BeerMateApp**
+- [ ] **Step 4: Wire BeerCoasterApp**
 
 ```swift
 init() {
@@ -344,9 +344,9 @@ init() {
 - [ ] **Step 5: Run package tests + Watch build**
 
 ```bash
-cd Packages/BeerMateCore && swift test
+cd Packages/BeerCoasterCore && swift test
 export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
-xcodebuild -scheme "BeerMate Watch App" \
+xcodebuild -scheme "BeerCoaster Watch App" \
   -destination 'platform=watchOS Simulator,name=Apple Watch Series 11 (46mm)' \
   CODE_SIGNING_ALLOWED=NO build
 ```
@@ -356,7 +356,7 @@ Expected: tests PASS; Watch BUILD SUCCEEDED.
 - [ ] **Step 6: Commit**
 
 ```bash
-git add Packages/BeerMateCore "BeerMate Watch App" BeerMate.xcodeproj
+git add Packages/BeerCoasterCore "BeerCoaster Watch App" BeerCoaster.xcodeproj
 git commit -m "$(cat <<'EOF'
 Open Watch SwiftData from the shared App Group store.
 
@@ -370,8 +370,8 @@ EOF
 ### Task 5: StatsQuery (TDD)
 
 **Files:**
-- Create: `Packages/BeerMateCore/Sources/BeerMateCore/Stats/StatsQuery.swift`
-- Create: `Packages/BeerMateCore/Tests/BeerMateCoreTests/StatsQueryTests.swift`
+- Create: `Packages/BeerCoasterCore/Sources/BeerCoasterCore/Stats/StatsQuery.swift`
+- Create: `Packages/BeerCoasterCore/Tests/BeerCoasterCoreTests/StatsQueryTests.swift`
 
 **Interfaces:**
 - Produces:
@@ -389,7 +389,7 @@ EOF
 ```swift
 import Foundation
 import Testing
-import BeerMateCore
+import BeerCoasterCore
 
 struct StatsQueryTests {
     let cal: Calendar = {
@@ -441,7 +441,7 @@ struct StatsQueryTests {
 - [ ] **Step 2: Run tests — expect FAIL**
 
 ```bash
-cd Packages/BeerMateCore && swift test --filter StatsQueryTests
+cd Packages/BeerCoasterCore && swift test --filter StatsQueryTests
 ```
 
 Expected: FAIL (type not found).
@@ -457,13 +457,13 @@ Expected: FAIL (type not found).
 - [ ] **Step 4: Run tests — expect PASS**
 
 ```bash
-cd Packages/BeerMateCore && swift test --filter StatsQueryTests
+cd Packages/BeerCoasterCore && swift test --filter StatsQueryTests
 ```
 
 - [ ] **Step 5: Commit**
 
 ```bash
-git add Packages/BeerMateCore
+git add Packages/BeerCoasterCore
 git commit -m "$(cat <<'EOF'
 Add StatsQuery for calendar and rolling alcohol-gram windows.
 
@@ -477,12 +477,12 @@ EOF
 ### Task 6: iPhone app shell + StatsView
 
 **Files:**
-- Create: `BeerMate/BeerMateApp.swift`
-- Create: `BeerMate/ContentView.swift`
-- Create: `BeerMate/Views/StatsView.swift`
-- Create: `BeerMate/BeerMate.entitlements`
-- Modify: `BeerMate.xcodeproj/project.pbxproj` — convert container to iOS app; Sources/Frameworks; SPM; entitlements; Watch `INFOPLIST_KEY_WKWatchOnly` → `NO`
-- Create: `BeerMate.xcodeproj/xcshareddata/xcschemes/BeerMate.xcscheme` if missing
+- Create: `BeerCoaster/BeerCoasterApp.swift`
+- Create: `BeerCoaster/ContentView.swift`
+- Create: `BeerCoaster/Views/StatsView.swift`
+- Create: `BeerCoaster/BeerCoaster.entitlements`
+- Modify: `BeerCoaster.xcodeproj/project.pbxproj` — convert container to iOS app; Sources/Frameworks; SPM; entitlements; Watch `INFOPLIST_KEY_WKWatchOnly` → `NO`
+- Create: `BeerCoaster.xcodeproj/xcshareddata/xcschemes/BeerCoaster.xcscheme` if missing
 
 **Interfaces:**
 - Consumes: `SharedStore.makeContainer`, `StatsQuery`, models from Core
@@ -490,14 +490,14 @@ EOF
 
 - [ ] **Step 1: Convert iPhone target to a real application**
 
-In `project.pbxproj` for target `BeerMate`:
+In `project.pbxproj` for target `BeerCoaster`:
 
 - `productType = "com.apple.product-type.application"`
 - Add `PBXSourcesBuildPhase` + `PBXFrameworksBuildPhase` before Resources
 - Keep Embed Watch Content
-- Add `packageProductDependencies` → BeerMateCore
+- Add `packageProductDependencies` → BeerCoasterCore
 - Debug/Release settings add:
-  - `CODE_SIGN_ENTITLEMENTS = BeerMate/BeerMate.entitlements`
+  - `CODE_SIGN_ENTITLEMENTS = BeerCoaster/BeerCoaster.entitlements`
   - `GENERATE_INFOPLIST_FILE = YES`
   - `TARGETED_DEVICE_FAMILY = "1,2"`
   - Keep `SDKROOT = iphoneos`, bundle id, team, `IPHONEOS_DEPLOYMENT_TARGET = 26.0`
@@ -507,15 +507,15 @@ On Watch target Debug/Release: set `INFOPLIST_KEY_WKWatchOnly = NO`.
 
 - [ ] **Step 2: Entitlements + app entry**
 
-Same App Group entitlements as Watch under `BeerMate/BeerMate.entitlements`.
+Same App Group entitlements as Watch under `BeerCoaster/BeerCoaster.entitlements`.
 
 ```swift
 import SwiftUI
 import SwiftData
-import BeerMateCore
+import BeerCoasterCore
 
 @main
-struct BeerMateApp: App {
+struct BeerCoasterApp: App {
     private let container: ModelContainer
 
     init() {
@@ -552,22 +552,22 @@ struct BeerMateApp: App {
 
 ```bash
 export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
-xcodebuild -scheme "BeerMate Watch App" \
+xcodebuild -scheme "BeerCoaster Watch App" \
   -destination 'platform=watchOS Simulator,name=Apple Watch Series 11 (46mm)' \
   CODE_SIGNING_ALLOWED=NO test
-xcodebuild -scheme BeerMate \
+xcodebuild -scheme BeerCoaster \
   -destination 'platform=iOS Simulator,name=iPhone 16' \
   CODE_SIGNING_ALLOWED=NO build
 ```
 
-Adjust simulator name via `xcrun simctl list devices available` if needed. Create shared `BeerMate` scheme if `xcodebuild -list` does not show it.
+Adjust simulator name via `xcrun simctl list devices available` if needed. Create shared `BeerCoaster` scheme if `xcodebuild -list` does not show it.
 
 Expected: tests PASS; iOS BUILD SUCCEEDED.
 
 - [ ] **Step 5: Commit**
 
 ```bash
-git add BeerMate BeerMate.xcodeproj Packages/BeerMateCore "BeerMate Watch App"
+git add BeerCoaster BeerCoaster.xcodeproj Packages/BeerCoasterCore "BeerCoaster Watch App"
 git commit -m "$(cat <<'EOF'
 Add iPhone stats shell on the shared App Group store.
 
@@ -590,9 +590,9 @@ Remove “no phone feature sources” claims; state stats-only iPhone shell exis
 - [ ] **Step 2: Full verification**
 
 ```bash
-cd Packages/BeerMateCore && swift test
+cd Packages/BeerCoasterCore && swift test
 export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
-xcodebuild -scheme "BeerMate Watch App" \
+xcodebuild -scheme "BeerCoaster Watch App" \
   -destination 'platform=watchOS Simulator,name=Apple Watch Series 11 (46mm)' \
   CODE_SIGNING_ALLOWED=NO test
 ```
@@ -616,7 +616,7 @@ EOF
 | Spec requirement | Task |
 |---|---|
 | App Group + shared SwiftData | 4, 6 |
-| BeerMateCore package | 2, 3 |
+| BeerCoasterCore package | 2, 3 |
 | WatchConnectivity deferred | 1 (ADR 002/009) |
 | Stats calendar default + rolling toggle | 5, 6 |
 | Include logs by `loggedAt` | 5 |
@@ -628,7 +628,7 @@ EOF
 
 ## Placeholder / consistency check
 
-- App Group id consistent: `group.eu.tamascom.concepts.BeerMate`
+- App Group id consistent: `group.eu.tamascom.concepts.BeerCoaster`
 - `StatsQuery` signatures match Task 5 ↔ Task 6
 - `SharedStore.makeContainer` used by Watch and iPhone
-- Models live only in BeerMateCore after Task 3
+- Models live only in BeerCoasterCore after Task 3

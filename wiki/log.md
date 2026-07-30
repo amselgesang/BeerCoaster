@@ -40,11 +40,11 @@ Append-only record of wiki operations.
 - Closed open questions: App Group vs WC, stats windows, stats UI density, absorption timing, log inclusion by timestamp
 - Source: design spec `docs/superpowers/specs/2026-07-30-iphone-blocking-decisions-design.md`
 
-## [2026-07-30] ingest | BeerMateCore + App Group + iPhone stats shell
+## [2026-07-30] ingest | BeerCoasterCore + App Group + iPhone stats shell
 
 - Updated: iphone-app, overview, synthesis — stats-only iPhone shell shipped; catalog CRUD still deferred
-- Code: `BeerMateCore` package, `SharedStore`, `StatsQuery`, `StatsView`; Watch + iPhone on App Group store
-- Source: plan `docs/superpowers/plans/2026-07-30-beermatecore-app-group-stats.md`
+- Code: `BeerCoasterCore` package, `SharedStore`, `StatsQuery`, `StatsView`; Watch + iPhone on App Group store
+- Source: plan `docs/superpowers/plans/2026-07-30-beercoastercore-app-group-stats.md`
 
 ## [2026-07-30] seed | Activity faces + pub branding idea
 
@@ -71,7 +71,7 @@ Append-only record of wiki operations.
 - Shipped: bidirectional always-`transferFile` snapshots, role-owned merge/apply, iPhone drink-type CRUD and profile editing
 - Stats can include paired Watch sessions and logs after snapshot delivery
 - Corrected ADR 013 to cite the design spec for the full `SyncSnapshot` wire shape
-- Verified: `BeerMateCore` tests; Watch scheme tests; iPhone scheme build
+- Verified: `BeerCoasterCore` tests; Watch scheme tests; iPhone scheme build
 
 ## [2026-07-30] lint | Sync review hardening + wiki stale claims
 
@@ -79,3 +79,9 @@ Append-only record of wiki operations.
 - Clear pending `deletedIds` only after successful `transferFile` finish; enqueue on WC activation/reachability
 - Watch profile read-only post-onboarding; seed presets only on empty catalog (not when only tombstones remain)
 - Updated: index, later-releases, ADR 009/002, iphone-app wording
+
+## [2026-07-30] lint | Product rename to BeerCoaster
+
+- Renamed product, bundle IDs, App Group, package `BeerCoasterCore`, Xcode targets, and documentation
+- App Group data not migrated (clean reset)
+- Source: design `docs/superpowers/specs/2026-07-30-beercoaster-rename-design.md`

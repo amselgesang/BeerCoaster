@@ -20,7 +20,7 @@ The on-device **estimated** blood alcohol concentration (or equivalent display) 
 
 ## Widmark-style estimate
 
-BeerMate uses a simplified **Widmark-style** model: pure alcohol from logged drinks, distributed across body water, minus linear elimination over elapsed time. The result is an **estimate** for personal awareness — not a measured BAC.
+BeerCoaster uses a simplified **Widmark-style** model: pure alcohol from logged drinks, distributed across body water, minus linear elimination over elapsed time. The result is an **estimate** for personal awareness — not a measured BAC.
 
 ### Inputs
 

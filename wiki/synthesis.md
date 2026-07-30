@@ -10,12 +10,12 @@ sources:
 
 ## Thesis
 
-BeerMate optimizes for **ergonomic logging on the wrist** and **catalog + stats on the phone**. The alcohol number on screen is a **personal estimate for the night**, not a clinical or legal BAC.
+BeerCoaster optimizes for **ergonomic logging on the wrist** and **catalog + stats on the phone**. The alcohol number on screen is a **personal estimate for the night**, not a clinical or legal BAC.
 
 ## Priorities
 
 1. Watch: onboarding, preset drink logging, live labeled estimate, undo / end night — SwiftData via **`SharedStore`** (Watch App Group store)
-2. Shared models/math in **`BeerMateCore`** ([009](decisions/009-app-group-shared-store.md))
+2. Shared models/math in **`BeerCoasterCore`** ([009](decisions/009-app-group-shared-store.md))
 3. iPhone stats UI (totals + daily chart), minimal catalog CRUD, and profile editing — **shipped**; photos deferred
 4. **WatchConnectivity** snapshot sync for Watch ↔ iPhone alignment — **shipped** ([002](decisions/002-sync-watchconnectivity.md), [013](decisions/013-sync-role-ownership.md)); always `transferFile`; App Group is per-device only
 5. Clear disclaimer near every estimate
@@ -31,7 +31,7 @@ BeerMate optimizes for **ergonomic logging on the wrist** and **catalog + stats 
 - [Statistics in pure alcohol grams](decisions/006-stats-alcohol-grams.md) — forward-looking iPhone metric
 - [Photos iPhone-only](decisions/007-photos-iphone-only.md) — Watch text-only MVP; no photos
 - [FIFO remaining alcohol](decisions/008-fifo-remaining-alcohol.md) — per-drink remaining grams + Tonight clear time; session Estimate formula unchanged; 3-minute shared refresh
-- [App Group shared store](decisions/009-app-group-shared-store.md) — `group.eu.tamascom.concepts.BeerMate` + `BeerMateCore`; per-device store; Watch legacy migration; does not sync across devices
+- [App Group shared store](decisions/009-app-group-shared-store.md) — `group.eu.tamascom.concepts.BeerCoaster` + `BeerCoasterCore`; per-device store; Watch legacy migration; does not sync across devices
 - [Stats windows and inclusion](decisions/010-stats-windows-and-inclusion.md) — calendar default, rolling toggle; include by `loggedAt`
 - [Stats first UI](decisions/011-stats-first-ui.md) — totals + one daily bar chart; queries in Core
 - [Instant absorption](decisions/012-instant-absorption.md) — instant at log time for v1

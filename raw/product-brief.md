@@ -1,11 +1,11 @@
-# BeerMate Product Brief
+# BeerCoaster Product Brief
 
 Filed: 2026-07-29  
 Status: immutable raw source
 
 ## Summary
 
-BeerMate tracks drinks for a night out. It is an easy-to-use, clear, ergonomic, modern application running on Apple Watch and connected to iPhone.
+BeerCoaster tracks drinks for a night out. It is an easy-to-use, clear, ergonomic, modern application running on Apple Watch and connected to iPhone.
 
 ## Watch
 

@@ -1,4 +1,4 @@
-# BeerMate iPhone-Blocking Decisions — Design Spec
+# BeerCoaster iPhone-Blocking Decisions — Design Spec
 
 Date: 2026-07-30  
 Status: Approved for implementation planning  
@@ -12,9 +12,9 @@ Lock the open product/architecture questions that block the **iPhone feature sli
 
 | Topic | Choice |
 |---|---|
-| Shared data | **App Group SwiftData** per device + **`BeerMateCore`** (same-device extensions); **not** Watch↔iPhone sync |
+| Shared data | **App Group SwiftData** per device + **`BeerCoasterCore`** (same-device extensions); **not** Watch↔iPhone sync |
 | Sync protocol | **WatchConnectivity** required for Watch ↔ iPhone alignment (not shipped in this slice); CloudKit deferred |
-| Shared code | Local Swift package **`BeerMateCore`** (models, alcohol math, stats queries) |
+| Shared code | Local Swift package **`BeerCoasterCore`** (models, alcohol math, stats queries) |
 | Stats metric | Pure alcohol grams (unchanged — ADR 006) |
 | Stats windows | **Calendar week/month as default**; **toggle to rolling 7 / 30 days** |
 | Stats log inclusion | Any drink log whose `loggedAt` falls in the window (**active session included**) |
@@ -24,7 +24,7 @@ Lock the open product/architecture questions that block the **iPhone feature sli
 ## Goals
 
 - Clear ADRs and wiki so the next iPhone implementation plan has no open blockers on these topics
-- Architecture that shares **code** (`BeerMateCore`) and per-device App Group layout; cross-device sync is a follow-on
+- Architecture that shares **code** (`BeerCoasterCore`) and per-device App Group layout; cross-device sync is a follow-on
 - Stats behavior defined enough to implement queries and a first phone stats screen (iPhone-local until sync)
 
 ## Non-goals (this decision package)
@@ -34,18 +34,18 @@ Lock the open product/architecture questions that block the **iPhone feature sli
 - CloudKit / iCloud
 - WatchConnectivity message/file protocol
 - Custom β or absorption delay/ramp
-- Shipping the `BeerMateCore` migration in this doc alone (covered by a follow-on implementation plan)
+- Shipping the `BeerCoasterCore` migration in this doc alone (covered by a follow-on implementation plan)
 
 ## Architecture
 
 ```
-BeerMateCore (local Swift package)
+BeerCoasterCore (local Swift package)
 ├── SwiftData models (UserProfile, DrinkType, Session, DrinkLog, …)
 ├── AlcoholMath + SessionMetabolism (existing pure functions)
 └── StatsQuery (window → total grams, daily buckets)
 
-BeerMate (iOS)        → App Group SwiftData on the iPhone
-BeerMate Watch App    → App Group SwiftData on the Watch
+BeerCoaster (iOS)        → App Group SwiftData on the iPhone
+BeerCoaster Watch App    → App Group SwiftData on the Watch
          │
          └── WatchConnectivity / CloudKit (follow-on) for cross-device alignment
 ```
@@ -56,7 +56,7 @@ App Groups do **not** share one database between Watch and iPhone. Each device h
 
 ### Persistence
 
-- Both targets enable App Group id `group.eu.tamascom.concepts.BeerMate` and open SwiftData with that group container **on their own device**.
+- Both targets enable App Group id `group.eu.tamascom.concepts.BeerCoaster` and open SwiftData with that group container **on their own device**.
 - **Watch one-time migration:** if the Watch App Group store is empty and a legacy Watch-local store exists, copy into the Watch App Group store.
 - Cross-device identity of records requires sync — not App Group.
 
@@ -92,7 +92,7 @@ Include every `DrinkLog` with `loggedAt` inside `[windowStart, windowEnd)`. Sess
 4. One chart: daily bars of grams for days in the selected window  
 5. Disclaimer accessible if any Estimate-related copy appears on the same surface (stats grams alone are historical totals, not BAC)
 
-Query helpers (`totalGrams`, `dailyBuckets`) live in `BeerMateCore`.
+Query helpers (`totalGrams`, `dailyBuckets`) live in `BeerCoasterCore`.
 
 ## Estimate / absorption
 
@@ -107,7 +107,7 @@ Expected wiki updates (implementation or immediate doc follow-up):
 | ADR | Action |
 |---|---|
 | 002 WatchConnectivity | Update status: App Group primary for paired store; WC deferred |
-| New — App Group shared store | Record App Group + `BeerMateCore` decision |
+| New — App Group shared store | Record App Group + `BeerCoasterCore` decision |
 | New — Stats windows & inclusion | Calendar default, rolling toggle, include by `loggedAt` |
 | New — Stats first UI | Totals + daily bar chart |
 | New — Instant absorption | Close absorption open question as instant for v1 |
@@ -122,7 +122,7 @@ Also refresh: `wiki/systems/persistence.md`, `wiki/systems/sync.md`, `wiki/conce
 
 ## Open questions explicitly closed (with amendment)
 
-- Shared **code** + per-device App Group layout → **BeerMateCore + App Group** ([009](../../wiki/decisions/009-app-group-shared-store.md)); cross-device sync → **WatchConnectivity** ([002](../../wiki/decisions/002-sync-watchconnectivity.md))
+- Shared **code** + per-device App Group layout → **BeerCoasterCore + App Group** ([009](../../wiki/decisions/009-app-group-shared-store.md)); cross-device sync → **WatchConnectivity** ([002](../../wiki/decisions/002-sync-watchconnectivity.md))
 - Calendar vs rolling → **both** (calendar default)
 - Stats UI density → **totals + one daily chart**
 - Absorption delay → **instant**

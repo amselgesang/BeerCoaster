@@ -7,11 +7,11 @@ sources: []
 
 # Wiki Index
 
-Catalog of BeerMate wiki pages. Agents: read this first on query.
+Catalog of BeerCoaster wiki pages. Agents: read this first on query.
 
 ## Hubs
 
-- [Overview](overview.md) — what BeerMate is
+- [Overview](overview.md) — what BeerCoaster is
 - [Synthesis](synthesis.md) — thesis, priorities, open questions
 - [Log](log.md) — activity timeline
 
@@ -46,7 +46,7 @@ Catalog of BeerMate wiki pages. Agents: read this first on query.
 - [006 Statistics in pure alcohol grams](decisions/006-stats-alcohol-grams.md) — forward-looking iPhone metric
 - [007 Photos iPhone-only](decisions/007-photos-iphone-only.md) — Watch text-only MVP
 - [008 FIFO remaining alcohol](decisions/008-fifo-remaining-alcohol.md) — per-drink remaining + time to clear
-- [009 App Group shared store](decisions/009-app-group-shared-store.md) — per-device App Group + BeerMateCore; not cross-device sync
+- [009 App Group shared store](decisions/009-app-group-shared-store.md) — per-device App Group + BeerCoasterCore; not cross-device sync
 - [010 Stats windows and inclusion](decisions/010-stats-windows-and-inclusion.md) — calendar default, rolling toggle
 - [011 Stats first UI](decisions/011-stats-first-ui.md) — totals + daily bar chart
 - [012 Instant absorption](decisions/012-instant-absorption.md) — instant at log time for v1

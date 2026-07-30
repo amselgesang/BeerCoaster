@@ -4,21 +4,21 @@
 
 **Goal:** Bidirectional Watch ↔ iPhone snapshot sync over WatchConnectivity so iPhone Stats show Watch nights, plus minimal iPhone drink-type CRUD and profile edit (iPhone owns catalog/profile; Watch owns sessions/logs).
 
-**Architecture:** Pure `SyncSnapshot` / `SyncMerge` in `BeerMateCore`; thin `SyncApplicator` maps merge results into SwiftData; each app hosts `SyncService` (`WCSession`) that always sends JSON via `transferFile`. iPhone gains Stats | Drink types | Profile tabs.
+**Architecture:** Pure `SyncSnapshot` / `SyncMerge` in `BeerCoasterCore`; thin `SyncApplicator` maps merge results into SwiftData; each app hosts `SyncService` (`WCSession`) that always sends JSON via `transferFile`. iPhone gains Stats | Drink types | Profile tabs.
 
-**Tech Stack:** Swift 5, SwiftUI, SwiftData, WatchConnectivity, Swift Testing, `BeerMateCore`, iOS 26 / watchOS 26.5.
+**Tech Stack:** Swift 5, SwiftUI, SwiftData, WatchConnectivity, Swift Testing, `BeerCoasterCore`, iOS 26 / watchOS 26.5.
 
 ## Global Constraints
 
 - Spec: `docs/superpowers/specs/2026-07-30-watchconnectivity-sync-design.md`
-- App Group id: `group.eu.tamascom.concepts.BeerMate` (per-device stores unchanged)
+- App Group id: `group.eu.tamascom.concepts.BeerCoaster` (per-device stores unchanged)
 - Ownership: Watch → sessions/logs; iPhone → drink types/profile
 - Transport: **always `transferFile`** (JSON file); no `sendMessage` requirement
 - `DrinkType` soft-delete via `deletedAt`; Watch snapshots carry `deletedSessionIds` / `deletedDrinkLogIds`
 - No photos, CloudKit, or conflict UI
 - `schemaVersion = 1`
 - `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer`
-- Package tests: `cd Packages/BeerMateCore && swift test`
+- Package tests: `cd Packages/BeerCoasterCore && swift test`
 - Watch tests: default signing (App Group); destination `platform=watchOS Simulator,name=Apple Watch Series 11 (46mm)`
 
 ---
@@ -27,22 +27,22 @@
 
 | Path | Responsibility |
 |---|---|
-| `Packages/BeerMateCore/Sources/BeerMateCore/Models/*.swift` | Add `updatedAt`; `DrinkType.deletedAt` |
-| `Packages/BeerMateCore/Sources/BeerMateCore/Sync/SyncSnapshot.swift` | Codable DTOs + snapshot envelope |
-| `Packages/BeerMateCore/Sources/BeerMateCore/Sync/SyncMerge.swift` | Pure role-based merge into `LocalSyncState` |
-| `Packages/BeerMateCore/Sources/BeerMateCore/Sync/LocalSyncState.swift` | In-memory sync state |
-| `Packages/BeerMateCore/Sources/BeerMateCore/Sync/SyncApplicator.swift` | `LocalSyncState` ↔ `ModelContext` |
-| `Packages/BeerMateCore/Sources/BeerMateCore/Sync/SyncPayloadCodec.swift` | JSON encode/decode Data |
-| `Packages/BeerMateCore/Tests/BeerMateCoreTests/SyncMergeTests.swift` | Merge fixtures |
-| `Packages/BeerMateCore/Tests/BeerMateCoreTests/SyncApplicatorTests.swift` | In-memory SwiftData apply |
-| `Packages/BeerMateCore/Tests/BeerMateCoreTests/SyncPayloadCodecTests.swift` | Codec round-trip |
-| `BeerMate/Services/SyncService.swift` | iPhone WCSession |
-| `BeerMate Watch App/Services/SyncService.swift` | Watch WCSession |
-| `BeerMate/Views/DrinkTypesView.swift` | Catalog list CRUD |
-| `BeerMate/Views/DrinkTypeEditView.swift` | Add/edit sheet |
-| `BeerMate/Views/ProfileEditView.swift` | Weight + sex |
-| `BeerMate/ContentView.swift` | TabView Stats \| Drinks \| Profile |
-| `BeerMate Watch App/Services/NightStore.swift` | Touch `updatedAt`; notify sync; track deletes |
+| `Packages/BeerCoasterCore/Sources/BeerCoasterCore/Models/*.swift` | Add `updatedAt`; `DrinkType.deletedAt` |
+| `Packages/BeerCoasterCore/Sources/BeerCoasterCore/Sync/SyncSnapshot.swift` | Codable DTOs + snapshot envelope |
+| `Packages/BeerCoasterCore/Sources/BeerCoasterCore/Sync/SyncMerge.swift` | Pure role-based merge into `LocalSyncState` |
+| `Packages/BeerCoasterCore/Sources/BeerCoasterCore/Sync/LocalSyncState.swift` | In-memory sync state |
+| `Packages/BeerCoasterCore/Sources/BeerCoasterCore/Sync/SyncApplicator.swift` | `LocalSyncState` ↔ `ModelContext` |
+| `Packages/BeerCoasterCore/Sources/BeerCoasterCore/Sync/SyncPayloadCodec.swift` | JSON encode/decode Data |
+| `Packages/BeerCoasterCore/Tests/BeerCoasterCoreTests/SyncMergeTests.swift` | Merge fixtures |
+| `Packages/BeerCoasterCore/Tests/BeerCoasterCoreTests/SyncApplicatorTests.swift` | In-memory SwiftData apply |
+| `Packages/BeerCoasterCore/Tests/BeerCoasterCoreTests/SyncPayloadCodecTests.swift` | Codec round-trip |
+| `BeerCoaster/Services/SyncService.swift` | iPhone WCSession |
+| `BeerCoaster Watch App/Services/SyncService.swift` | Watch WCSession |
+| `BeerCoaster/Views/DrinkTypesView.swift` | Catalog list CRUD |
+| `BeerCoaster/Views/DrinkTypeEditView.swift` | Add/edit sheet |
+| `BeerCoaster/Views/ProfileEditView.swift` | Weight + sex |
+| `BeerCoaster/ContentView.swift` | TabView Stats \| Drinks \| Profile |
+| `BeerCoaster Watch App/Services/NightStore.swift` | Touch `updatedAt`; notify sync; track deletes |
 | `wiki/decisions/002-*.md`, `013-sync-role-ownership.md`, hubs | Decision capture |
 
 ---
@@ -86,10 +86,10 @@ EOF
 ### Task 2: Schema — `updatedAt` + `deletedAt`
 
 **Files:**
-- Modify: `Packages/BeerMateCore/Sources/BeerMateCore/Models/DrinkType.swift`
-- Modify: `Packages/BeerMateCore/Sources/BeerMateCore/Models/DrinkLog.swift`
-- Modify: `Packages/BeerMateCore/Sources/BeerMateCore/Models/DrinkingSession.swift`
-- Modify: `Packages/BeerMateCore/Sources/BeerMateCore/Models/UserProfile.swift`
+- Modify: `Packages/BeerCoasterCore/Sources/BeerCoasterCore/Models/DrinkType.swift`
+- Modify: `Packages/BeerCoasterCore/Sources/BeerCoasterCore/Models/DrinkLog.swift`
+- Modify: `Packages/BeerCoasterCore/Sources/BeerCoasterCore/Models/DrinkingSession.swift`
+- Modify: `Packages/BeerCoasterCore/Sources/BeerCoasterCore/Models/UserProfile.swift`
 - Modify: `PresetSeeder`, `NightStore`, `MigrationCopy`, tests — set `updatedAt`
 
 **Interfaces:**
@@ -141,8 +141,8 @@ Update `PresetSeeder`, `MigrationCopy`, and NightStore mutate paths (`updatedAt 
 
 ```bash
 export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
-cd Packages/BeerMateCore && swift test
-cd ../.. && xcodebuild -scheme "BeerMate Watch App" \
+cd Packages/BeerCoasterCore && swift test
+cd ../.. && xcodebuild -scheme "BeerCoaster Watch App" \
   -destination 'platform=watchOS Simulator,name=Apple Watch Series 11 (46mm)' build
 ```
 
@@ -151,7 +151,7 @@ Expected: PASS / BUILD SUCCEEDED.
 - [ ] **Step 4: Commit**
 
 ```bash
-git add Packages/BeerMateCore "BeerMate Watch App" "BeerMate Watch AppTests"
+git add Packages/BeerCoasterCore "BeerCoaster Watch App" "BeerCoaster Watch AppTests"
 git commit -m "$(cat <<'EOF'
 Add updatedAt and drink-type tombstones for sync.
 
@@ -165,9 +165,9 @@ EOF
 ### Task 3: SyncSnapshot DTOs + codec (TDD)
 
 **Files:**
-- Create: `Packages/BeerMateCore/Sources/BeerMateCore/Sync/SyncSnapshot.swift`
-- Create: `Packages/BeerMateCore/Sources/BeerMateCore/Sync/SyncPayloadCodec.swift`
-- Create: `Packages/BeerMateCore/Tests/BeerMateCoreTests/SyncPayloadCodecTests.swift`
+- Create: `Packages/BeerCoasterCore/Sources/BeerCoasterCore/Sync/SyncSnapshot.swift`
+- Create: `Packages/BeerCoasterCore/Sources/BeerCoasterCore/Sync/SyncPayloadCodec.swift`
+- Create: `Packages/BeerCoasterCore/Tests/BeerCoasterCoreTests/SyncPayloadCodecTests.swift`
 
 **Interfaces:**
 - Produces:
@@ -185,7 +185,7 @@ EOF
 ```swift
 import Foundation
 import Testing
-import BeerMateCore
+import BeerCoasterCore
 
 struct SyncPayloadCodecTests {
     @Test func roundTripPreservesWatchSnapshot() throws {
@@ -219,7 +219,7 @@ struct SyncPayloadCodecTests {
 - [ ] **Step 2: Run — expect FAIL**
 
 ```bash
-cd Packages/BeerMateCore && swift test --filter SyncPayloadCodecTests
+cd Packages/BeerCoasterCore && swift test --filter SyncPayloadCodecTests
 ```
 
 - [ ] **Step 3: Implement DTOs + codec**
@@ -229,7 +229,7 @@ cd Packages/BeerMateCore && swift test --filter SyncPayloadCodecTests
 - [ ] **Step 5: Commit**
 
 ```bash
-git add Packages/BeerMateCore
+git add Packages/BeerCoasterCore
 git commit -m "$(cat <<'EOF'
 Add SyncSnapshot DTOs and JSON codec for WC transfers.
 
@@ -243,9 +243,9 @@ EOF
 ### Task 4: SyncMerge (TDD, pure)
 
 **Files:**
-- Create: `Packages/BeerMateCore/Sources/BeerMateCore/Sync/LocalSyncState.swift`
-- Create: `Packages/BeerMateCore/Sources/BeerMateCore/Sync/SyncMerge.swift`
-- Create: `Packages/BeerMateCore/Tests/BeerMateCoreTests/SyncMergeTests.swift`
+- Create: `Packages/BeerCoasterCore/Sources/BeerCoasterCore/Sync/LocalSyncState.swift`
+- Create: `Packages/BeerCoasterCore/Sources/BeerCoasterCore/Sync/SyncMerge.swift`
+- Create: `Packages/BeerCoasterCore/Tests/BeerCoasterCoreTests/SyncMergeTests.swift`
 
 **Interfaces:**
 - Produces:
@@ -264,7 +264,7 @@ EOF
 ```swift
 import Foundation
 import Testing
-import BeerMateCore
+import BeerCoasterCore
 
 struct SyncMergeTests {
     let t0 = Date(timeIntervalSince1970: 1_800_000_000)
@@ -400,7 +400,7 @@ struct SyncMergeTests {
 - [ ] **Step 2: Run — FAIL**
 
 ```bash
-cd Packages/BeerMateCore && swift test --filter SyncMergeTests
+cd Packages/BeerCoasterCore && swift test --filter SyncMergeTests
 ```
 
 - [ ] **Step 3: Implement LocalSyncState + SyncMerge.apply**
@@ -410,7 +410,7 @@ cd Packages/BeerMateCore && swift test --filter SyncMergeTests
 - [ ] **Step 5: Commit**
 
 ```bash
-git add Packages/BeerMateCore
+git add Packages/BeerCoasterCore
 git commit -m "$(cat <<'EOF'
 Add role-based SyncMerge for snapshot application.
 
@@ -424,8 +424,8 @@ EOF
 ### Task 5: SyncApplicator (SwiftData bridge)
 
 **Files:**
-- Create: `Packages/BeerMateCore/Sources/BeerMateCore/Sync/SyncApplicator.swift`
-- Create: `Packages/BeerMateCore/Tests/BeerMateCoreTests/SyncApplicatorTests.swift`
+- Create: `Packages/BeerCoasterCore/Sources/BeerCoasterCore/Sync/SyncApplicator.swift`
+- Create: `Packages/BeerCoasterCore/Tests/BeerCoasterCoreTests/SyncApplicatorTests.swift`
 
 **Interfaces:**
 - Produces:
@@ -442,7 +442,7 @@ EOF
 - [ ] **Step 3: PASS + commit**
 
 ```bash
-git add Packages/BeerMateCore
+git add Packages/BeerCoasterCore
 git commit -m "$(cat <<'EOF'
 Bridge SyncMerge to SwiftData via SyncApplicator.
 
@@ -456,9 +456,9 @@ EOF
 ### Task 6: SyncService (Watch + iPhone)
 
 **Files:**
-- Create: `BeerMate/Services/SyncService.swift`
-- Create: `BeerMate Watch App/Services/SyncService.swift`
-- Modify: `BeerMate/BeerMateApp.swift`, `BeerMate Watch App/BeerMateApp.swift`
+- Create: `BeerCoaster/Services/SyncService.swift`
+- Create: `BeerCoaster Watch App/Services/SyncService.swift`
+- Modify: `BeerCoaster/BeerCoasterApp.swift`, `BeerCoaster Watch App/BeerCoasterApp.swift`
 
 **Interfaces:**
 - `@MainActor final class SyncService: NSObject, WCSessionDelegate`
@@ -467,7 +467,7 @@ EOF
 - Always `transferFile` with JSON from `SyncPayloadCodec.encode`
 - On receive file: decode → loadState → SyncMerge.apply → save
 - Watch keeps pending `deletedSessionIds` / `deletedDrinkLogIds` until included in a built snapshot
-- **Do not** import WatchConnectivity into `BeerMateCore`
+- **Do not** import WatchConnectivity into `BeerCoasterCore`
 
 - [ ] **Step 1: Implement both SyncServices**
 
@@ -476,15 +476,15 @@ EOF
 - [ ] **Step 3: Build**
 
 ```bash
-xcodebuild -scheme BeerMate -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
-xcodebuild -scheme "BeerMate Watch App" \
+xcodebuild -scheme BeerCoaster -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
+xcodebuild -scheme "BeerCoaster Watch App" \
   -destination 'platform=watchOS Simulator,name=Apple Watch Series 11 (46mm)' build
 ```
 
 - [ ] **Step 4: Commit**
 
 ```bash
-git add BeerMate "BeerMate Watch App"
+git add BeerCoaster "BeerCoaster Watch App"
 git commit -m "$(cat <<'EOF'
 Add WatchConnectivity SyncService on Watch and iPhone.
 
@@ -498,7 +498,7 @@ EOF
 ### Task 7: Watch triggers + hide tombstones
 
 **Files:**
-- Modify: `BeerMate Watch App/Services/NightStore.swift`
+- Modify: `BeerCoaster Watch App/Services/NightStore.swift`
 - Modify: Tonight / drink queries to exclude `deletedAt != nil`
 - Modify: `PresetSeeder` — seed only if no live (non-deleted) types
 
@@ -511,14 +511,14 @@ EOF
 - [ ] **Step 4: Watch tests**
 
 ```bash
-xcodebuild -scheme "BeerMate Watch App" \
+xcodebuild -scheme "BeerCoaster Watch App" \
   -destination 'platform=watchOS Simulator,name=Apple Watch Series 11 (46mm)' test
 ```
 
 - [ ] **Step 5: Commit**
 
 ```bash
-git add "BeerMate Watch App"
+git add "BeerCoaster Watch App"
 git commit -m "$(cat <<'EOF'
 Enqueue Watch sync after night changes and hide deleted types.
 
@@ -532,11 +532,11 @@ EOF
 ### Task 8: iPhone catalog CRUD + profile + tabs
 
 **Files:**
-- Create: `BeerMate/Views/DrinkTypesView.swift`
-- Create: `BeerMate/Views/DrinkTypeEditView.swift`
-- Create: `BeerMate/Views/ProfileEditView.swift`
-- Modify: `BeerMate/ContentView.swift`
-- Modify: `BeerMate/Views/StatsView.swift` — Sync now button
+- Create: `BeerCoaster/Views/DrinkTypesView.swift`
+- Create: `BeerCoaster/Views/DrinkTypeEditView.swift`
+- Create: `BeerCoaster/Views/ProfileEditView.swift`
+- Modify: `BeerCoaster/ContentView.swift`
+- Modify: `BeerCoaster/Views/StatsView.swift` — Sync now button
 
 - [ ] **Step 1: TabView**
 
@@ -556,13 +556,13 @@ TabView {
 - [ ] **Step 3: Build iPhone**
 
 ```bash
-xcodebuild -scheme BeerMate -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
+xcodebuild -scheme BeerCoaster -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
 ```
 
 - [ ] **Step 4: Commit**
 
 ```bash
-git add BeerMate
+git add BeerCoaster
 git commit -m "$(cat <<'EOF'
 Add iPhone drink-type CRUD and profile editor with sync hooks.
 
@@ -583,10 +583,10 @@ EOF
 - [ ] **Step 2: Verify**
 
 ```bash
-cd Packages/BeerMateCore && swift test
-xcodebuild -scheme "BeerMate Watch App" \
+cd Packages/BeerCoasterCore && swift test
+xcodebuild -scheme "BeerCoaster Watch App" \
   -destination 'platform=watchOS Simulator,name=Apple Watch Series 11 (46mm)' test
-xcodebuild -scheme BeerMate -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
+xcodebuild -scheme BeerCoaster -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
 ```
 
 - [ ] **Step 3: Commit**
@@ -619,4 +619,4 @@ EOF
 
 - Always-`transferFile` locked (resolves spec open question)
 - `SyncMerge` / `SyncApplicator` / `SyncService` signatures aligned
-- WatchConnectivity stays out of `BeerMateCore`
+- WatchConnectivity stays out of `BeerCoasterCore`

@@ -42,7 +42,7 @@ Primary logging surface during a night. Must feel fast with minimal glances and 
 
 ## Codebase status
 
-Xcode Watch App target (`BeerMate Watch App/`) — Watch MVP and bidirectional WatchConnectivity snapshot sync are shipped. It uses **`BeerMateCore`** and Watch App Group store `group.eu.tamascom.concepts.BeerMate` with one-time legacy migration on first launch.
+Xcode Watch App target (`BeerCoaster Watch App/`) — Watch MVP and bidirectional WatchConnectivity snapshot sync are shipped. It uses **`BeerCoasterCore`** and Watch App Group store `group.eu.tamascom.concepts.BeerCoaster` with one-time legacy migration on first launch.
 
 The Watch remains authoritative for sessions and logs. Log, undo, and end-night writes enqueue JSON snapshots via `transferFile`; received iPhone snapshots apply catalog and profile updates. Drink-type tombstones are excluded from the preset list.
 

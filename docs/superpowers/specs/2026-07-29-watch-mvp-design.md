@@ -1,4 +1,4 @@
-# BeerMate Watch-First MVP — Design Spec
+# BeerCoaster Watch-First MVP — Design Spec
 
 Date: 2026-07-29  
 Status: Approved for implementation planning  
@@ -38,7 +38,7 @@ Ship a usable **Apple Watch** night-out loop: log drinks, see a labeled alcohol-
 ## Architecture
 
 ```
-BeerMate Watch App
+BeerCoaster Watch App
 ├── Onboarding (profile + disclaimer accept)
 ├── Tonight home (estimate + drink list)
 ├── Disclaimer sheet

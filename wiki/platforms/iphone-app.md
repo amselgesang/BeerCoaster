@@ -26,13 +26,13 @@ Per [011](../decisions/011-stats-first-ui.md):
 - One daily bar chart of grams
 - [Disclaimer](../concepts/disclaimer.md) if Estimate-related copy appears on the same surface
 
-Query helpers live in **`BeerMateCore`** (`StatsQuery`). **`StatsView`** is the Stats tab (alongside Drinks and Profile).
+Query helpers live in **`BeerCoasterCore`** (`StatsQuery`). **`StatsView`** is the Stats tab (alongside Drinks and Profile).
 
 **Data scope:** Stats query the iPhone store. Once a paired Watch snapshot is delivered and applied, its sessions and logs are copied into that store and included in Stats.
 
 ## Codebase status
 
-The iOS target `BeerMate` is a real companion application (`com.apple.product-type.application`) embedding the Watch app. `ContentView` provides **Stats**, **Drinks**, and **Profile** tabs, using **`SharedStore.makeContainer`** and App Group entitlements ([009](../decisions/009-app-group-shared-store.md)).
+The iOS target `BeerCoaster` is a real companion application (`com.apple.product-type.application`) embedding the Watch app. `ContentView` provides **Stats**, **Drinks**, and **Profile** tabs, using **`SharedStore.makeContainer`** and App Group entitlements ([009](../decisions/009-app-group-shared-store.md)).
 
 Drink-type add/edit/delete and minimal profile editing are shipped. Catalog/profile writes enqueue iPhone-owned snapshots; incoming Watch-owned sessions/logs feed Stats.
 

@@ -47,6 +47,6 @@ Bidirectional Watch ↔ iPhone sync ([002](002-sync-watchconnectivity.md)) needs
 - No conflict UI or manual merge screens in this slice
 - Schema migration adds `updatedAt` on sync entities and `deletedAt` on `DrinkType`
 - iPhone gains minimal drink-type CRUD and profile edit; Watch continues logging and receives catalog/profile updates
-- Unit tests target `SyncMerge` in `BeerMateCore` without paired hardware
+- Unit tests target `SyncMerge` in `BeerCoasterCore` without paired hardware
 
 Related: [002 — WatchConnectivity](002-sync-watchconnectivity.md), [Sync](../systems/sync.md), [Drink type](../concepts/drink-type.md), [Session](../concepts/session.md), [Persistence](../systems/persistence.md).

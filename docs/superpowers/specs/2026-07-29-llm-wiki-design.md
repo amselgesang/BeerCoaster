@@ -1,4 +1,4 @@
-# BeerMate LLM Wiki — Design Spec
+# BeerCoaster LLM Wiki — Design Spec
 
 Date: 2026-07-29  
 Status: Approved for implementation planning  
@@ -6,9 +6,9 @@ Pattern: [Karpathy LLM Wiki](https://gist.githubusercontent.com/karpathy/442a6bf
 
 ## Purpose
 
-Build a **product and engineering knowledge base** for BeerMate: a persistent, LLM-maintained wiki that compounds decisions, concepts, and platform notes as the app is designed and built.
+Build a **product and engineering knowledge base** for BeerCoaster: a persistent, LLM-maintained wiki that compounds decisions, concepts, and platform notes as the app is designed and built.
 
-BeerMate itself is an easy-to-use Apple Watch + iPhone companion for tracking drinks during a night out and showing a **calculated alcohol-level estimate**. The wiki documents that product; it is not a personal drinking journal.
+BeerCoaster itself is an easy-to-use Apple Watch + iPhone companion for tracking drinks during a night out and showing a **calculated alcohol-level estimate**. The wiki documents that product; it is not a personal drinking journal.
 
 ## Goals
 
@@ -25,7 +25,7 @@ BeerMate itself is an easy-to-use Apple Watch + iPhone companion for tracking dr
 
 ## Product thesis (seed into synthesis)
 
-BeerMate is a two-device drinking-night companion:
+BeerCoaster is a two-device drinking-night companion:
 
 - **Watch** — one-tap (or few-tap) logging of bought/consumed drinks and a live **estimated** alcohol level; ergonomics first
 - **iPhone** — manage drink types (alcohol %, size, optional photo) and time-based week/month consumption statistics
@@ -120,7 +120,7 @@ wiki/
 
 ### Hubs
 
-- `overview.md` — what BeerMate is
+- `overview.md` — what BeerCoaster is
 - `synthesis.md` — current thesis, priorities, open questions, contradictions
 - `index.md` — catalog of every page with one-line summary
 - `log.md` — append-only activity timeline

@@ -1,4 +1,4 @@
-# BeerMate Agent Guide (LLM Wiki Schema)
+# BeerCoaster Agent Guide (LLM Wiki Schema)
 
 This repo uses an [LLM Wiki](https://gist.githubusercontent.com/karpathy/442a6bf555914893e9891c11519de94f/raw/ac46de1ad27f92b28ac95459c782c07f6b8c964a/llm-wiki.md) for product and engineering knowledge.
 
@@ -12,7 +12,7 @@ This repo uses an [LLM Wiki](https://gist.githubusercontent.com/karpathy/442a6bf
 | Wiki        | `wiki/`                 | Agent-owned — create/update freely; keep consistent |
 
 
-App source under `BeerMate Watch App/` is separate from the wiki. Do not change app code unless the human asks for an implementation task.
+App source under `BeerCoaster Watch App/` is separate from the wiki. Do not change app code unless the human asks for an implementation task.
 
 ## Page conventions
 

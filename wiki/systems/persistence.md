@@ -8,11 +8,11 @@ sources:
 
 # Persistence
 
-Local SwiftData storage configured via App Group on each device, with shared models in **`BeerMateCore`**.
+Local SwiftData storage configured via App Group on each device, with shared models in **`BeerCoasterCore`**.
 
 ## Technology
 
-**SwiftData** with App Group id `group.eu.tamascom.concepts.BeerMate` ([009](../decisions/009-app-group-shared-store.md)). Models and query helpers live in **`BeerMateCore`**.
+**SwiftData** with App Group id `group.eu.tamascom.concepts.BeerCoaster` ([009](../decisions/009-app-group-shared-store.md)). Models and query helpers live in **`BeerCoasterCore`**.
 
 **Important:** Watch and iPhone each open an App Group store on **their own device**. That is **not** one shared database across the pair. Cross-device sync is [WatchConnectivity / CloudKit](sync.md) ([002](../decisions/002-sync-watchconnectivity.md)).
 

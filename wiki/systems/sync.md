@@ -28,7 +28,7 @@ Keep Watch and iPhone aligned on drink types and session logs.
 
 **Deletes:** soft-delete tombstones (`deletedAt`) on drink types; Watch snapshots include `deletedSessionIds` / `deletedDrinkLogIds` for removed sessions/logs.
 
-**Triggers:** after authoritative local write, on session activation/reachability; optional iPhone **Sync now**. Apply is idempotent via `SyncMerge` in `BeerMateCore`.
+**Triggers:** after authoritative local write, on session activation/reachability; optional iPhone **Sync now**. Apply is idempotent via `SyncMerge` in `BeerCoasterCore`.
 
 **Deferred:** CloudKit/iCloud, live `sendMessage`-only path, conflict UI, photos ([007](../decisions/007-photos-iphone-only.md)).
 

@@ -8,7 +8,7 @@ sources:
 
 # Disclaimer
 
-BeerMate’s alcohol level is an **estimate** derived from logged drinks and simplified models. It is:
+BeerCoaster’s alcohol level is an **estimate** derived from logged drinks and simplified models. It is:
 
 - **Not medical advice**
 - **Not a clinical BAC measurement**

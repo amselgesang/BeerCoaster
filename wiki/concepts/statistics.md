@@ -31,7 +31,7 @@ Include every `DrinkLog` whose `loggedAt` falls in the window. Session `endedAt`
 
 Decision: [011 — Stats first UI](../decisions/011-stats-first-ui.md).
 
-Scope (Week / Month), mode toggle (Calendar / Rolling), headline total grams (+ optional drink count), one daily bar chart. Query helpers (`totalGrams`, `dailyBuckets`) live in `BeerMateCore`.
+Scope (Week / Month), mode toggle (Calendar / Rolling), headline total grams (+ optional drink count), one daily bar chart. Query helpers (`totalGrams`, `dailyBuckets`) live in `BeerCoasterCore`.
 
 ## Inputs
 

@@ -6,7 +6,7 @@
 
 **Architecture:** Pure `AlcoholMath.eliminationGramsPerHour` + `SessionMetabolism` FIFO simulator over drink snapshots (no SwiftData in math). UI: Tonight shows metabolism time + tappable summary; `SessionDrinksView` lists newest-first rows. Headline Estimate formula unchanged; its timer moves from 30s to 3 minutes.
 
-**Tech Stack:** Swift, SwiftUI, SwiftData, Swift Testing, watchOS 26.5, module `BeerMate_Watch_App`.
+**Tech Stack:** Swift, SwiftUI, SwiftData, Swift Testing, watchOS 26.5, module `BeerCoaster_Watch_App`.
 
 ## Global Constraints
 
@@ -24,13 +24,13 @@
 
 | Path | Responsibility |
 |---|---|
-| `BeerMate Watch App/Math/AlcoholMath.swift` | Add `eliminationGramsPerHour` |
-| `BeerMate Watch App/Math/SessionMetabolism.swift` | FIFO remaining + duration helpers |
-| `BeerMate Watch App/Math/DurationFormat.swift` | Compact `~Xh Ym` / `Clear` strings |
-| `BeerMate Watch AppTests/AlcoholMathTests.swift` | grams/hour fixture |
-| `BeerMate Watch AppTests/SessionMetabolismTests.swift` | FIFO fixtures |
-| `BeerMate Watch App/Views/SessionDrinksView.swift` | Detail list |
-| `BeerMate Watch App/Views/TonightView.swift` | Metabolism time, link, 3-min timer |
+| `BeerCoaster Watch App/Math/AlcoholMath.swift` | Add `eliminationGramsPerHour` |
+| `BeerCoaster Watch App/Math/SessionMetabolism.swift` | FIFO remaining + duration helpers |
+| `BeerCoaster Watch App/Math/DurationFormat.swift` | Compact `~Xh Ym` / `Clear` strings |
+| `BeerCoaster Watch AppTests/AlcoholMathTests.swift` | grams/hour fixture |
+| `BeerCoaster Watch AppTests/SessionMetabolismTests.swift` | FIFO fixtures |
+| `BeerCoaster Watch App/Views/SessionDrinksView.swift` | Detail list |
+| `BeerCoaster Watch App/Views/TonightView.swift` | Metabolism time, link, 3-min timer |
 | `wiki/decisions/008-fifo-remaining-alcohol.md` + related wiki pages | Document decision |
 
 ---
@@ -38,8 +38,8 @@
 ### Task 1: eliminationGramsPerHour (TDD)
 
 **Files:**
-- Modify: `BeerMate Watch App/Math/AlcoholMath.swift`
-- Modify: `BeerMate Watch AppTests/AlcoholMathTests.swift`
+- Modify: `BeerCoaster Watch App/Math/AlcoholMath.swift`
+- Modify: `BeerCoaster Watch AppTests/AlcoholMathTests.swift`
 
 **Interfaces:**
 - Produces: `AlcoholMath.eliminationGramsPerHour(bodyWeightKg:r:beta:) -> Double`
@@ -60,9 +60,9 @@ Append to `AlcoholMathTests.swift`:
 
 ```bash
 export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
-xcodebuild test -project BeerMate.xcodeproj -scheme "BeerMate Watch App" \
+xcodebuild test -project BeerCoaster.xcodeproj -scheme "BeerCoaster Watch App" \
   -destination 'platform=watchOS Simulator,name=Apple Watch Series 11 (46mm)' \
-  -only-testing:"BeerMate Watch AppTests/AlcoholMathTests/eliminationGramsPerHourMale70kg"
+  -only-testing:"BeerCoaster Watch AppTests/AlcoholMathTests/eliminationGramsPerHourMale70kg"
 ```
 
 - [ ] **Step 3: Implement**
@@ -85,7 +85,7 @@ static func eliminationGramsPerHour(
 - [ ] **Step 5: Commit**
 
 ```bash
-git add "BeerMate Watch App/Math/AlcoholMath.swift" "BeerMate Watch AppTests/AlcoholMathTests.swift"
+git add "BeerCoaster Watch App/Math/AlcoholMath.swift" "BeerCoaster Watch AppTests/AlcoholMathTests.swift"
 git commit -m "$(cat <<'EOF'
 Add elimination grams-per-hour helper for FIFO metabolism.
 
@@ -98,8 +98,8 @@ EOF
 ### Task 2: SessionMetabolism FIFO (TDD)
 
 **Files:**
-- Create: `BeerMate Watch App/Math/SessionMetabolism.swift`
-- Create: `BeerMate Watch AppTests/SessionMetabolismTests.swift`
+- Create: `BeerCoaster Watch App/Math/SessionMetabolism.swift`
+- Create: `BeerCoaster Watch AppTests/SessionMetabolismTests.swift`
 
 **Interfaces:**
 - Produces:
@@ -159,7 +159,7 @@ enum SessionMetabolism {
 ```swift
 import Testing
 import Foundation
-@testable import BeerMate_Watch_App
+@testable import BeerCoaster_Watch_App
 
 struct SessionMetabolismTests {
     let t0 = Date(timeIntervalSince1970: 1_000_000)
@@ -209,9 +209,9 @@ struct SessionMetabolismTests {
 
 ```bash
 export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
-xcodebuild test -project BeerMate.xcodeproj -scheme "BeerMate Watch App" \
+xcodebuild test -project BeerCoaster.xcodeproj -scheme "BeerCoaster Watch App" \
   -destination 'platform=watchOS Simulator,name=Apple Watch Series 11 (46mm)' \
-  -only-testing:"BeerMate Watch AppTests/SessionMetabolismTests"
+  -only-testing:"BeerCoaster Watch AppTests/SessionMetabolismTests"
 ```
 
 - [ ] **Step 3: Implement `SessionMetabolism.swift`** with the algorithm above (full file). Include a private helper:
@@ -233,7 +233,7 @@ private static func applyBurn(_ burn: Double, to remaining: inout [Double]) {
 - [ ] **Step 5: Commit**
 
 ```bash
-git add "BeerMate Watch App/Math/SessionMetabolism.swift" "BeerMate Watch AppTests/SessionMetabolismTests.swift"
+git add "BeerCoaster Watch App/Math/SessionMetabolism.swift" "BeerCoaster Watch AppTests/SessionMetabolismTests.swift"
 git commit -m "$(cat <<'EOF'
 Add FIFO session metabolism remaining-alcohol calculator.
 
@@ -246,8 +246,8 @@ EOF
 ### Task 3: Duration formatting helper
 
 **Files:**
-- Create: `BeerMate Watch App/Math/DurationFormat.swift`
-- Create: `BeerMate Watch AppTests/DurationFormatTests.swift`
+- Create: `BeerCoaster Watch App/Math/DurationFormat.swift`
+- Create: `BeerCoaster Watch AppTests/DurationFormatTests.swift`
 
 **Interfaces:**
 ```swift
@@ -261,7 +261,7 @@ enum DurationFormat {
 
 ```swift
 import Testing
-@testable import BeerMate_Watch_App
+@testable import BeerCoaster_Watch_App
 
 struct DurationFormatTests {
     @Test func clearWhenZero() {
@@ -302,7 +302,7 @@ enum DurationFormat {
 - [ ] **Step 5: Commit**
 
 ```bash
-git add "BeerMate Watch App/Math/DurationFormat.swift" "BeerMate Watch AppTests/DurationFormatTests.swift"
+git add "BeerCoaster Watch App/Math/DurationFormat.swift" "BeerCoaster Watch AppTests/DurationFormatTests.swift"
 git commit -m "$(cat <<'EOF'
 Add compact metabolism duration labels for Watch UI.
 
@@ -315,7 +315,7 @@ EOF
 ### Task 4: Tonight UI — metabolism time, summary link, 3-minute timer
 
 **Files:**
-- Modify: `BeerMate Watch App/Views/TonightView.swift`
+- Modify: `BeerCoaster Watch App/Views/TonightView.swift`
 
 **Interfaces:**
 - Consumes: `SessionMetabolism`, `DurationFormat`, existing `NightStore`
@@ -375,7 +375,7 @@ if let meta = metabolism(at: now) {
 
 ```bash
 export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
-xcodebuild build -project BeerMate.xcodeproj -scheme "BeerMate Watch App" \
+xcodebuild build -project BeerCoaster.xcodeproj -scheme "BeerCoaster Watch App" \
   -destination 'platform=watchOS Simulator,name=Apple Watch Series 11 (46mm)'
 ```
 
@@ -384,7 +384,7 @@ If `SessionDrinksView` missing, add a temporary stub `Text("Session drinks")` an
 - [ ] **Step 5: Commit**
 
 ```bash
-git add "BeerMate Watch App/Views/TonightView.swift"
+git add "BeerCoaster Watch App/Views/TonightView.swift"
 git commit -m "$(cat <<'EOF'
 Show metabolism clear time on Tonight with 3-minute refresh.
 
@@ -397,7 +397,7 @@ EOF
 ### Task 5: SessionDrinksView
 
 **Files:**
-- Create: `BeerMate Watch App/Views/SessionDrinksView.swift`
+- Create: `BeerCoaster Watch App/Views/SessionDrinksView.swift`
 - Remove stub if Task 4 added one
 
 - [ ] **Step 1: Implement SessionDrinksView**
@@ -476,9 +476,9 @@ struct SessionDrinksView: View {
 
 ```bash
 export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
-xcodebuild test -project BeerMate.xcodeproj -scheme "BeerMate Watch App" \
+xcodebuild test -project BeerCoaster.xcodeproj -scheme "BeerCoaster Watch App" \
   -destination 'platform=watchOS Simulator,name=Apple Watch Series 11 (46mm)' \
-  -only-testing:"BeerMate Watch AppTests"
+  -only-testing:"BeerCoaster Watch AppTests"
 ```
 
 Expected: all AlcoholMath, NightStore, SessionMetabolism, DurationFormat tests pass.
@@ -486,7 +486,7 @@ Expected: all AlcoholMath, NightStore, SessionMetabolism, DurationFormat tests p
 - [ ] **Step 3: Commit**
 
 ```bash
-git add "BeerMate Watch App/Views/SessionDrinksView.swift" "BeerMate Watch App/Views/TonightView.swift"
+git add "BeerCoaster Watch App/Views/SessionDrinksView.swift" "BeerCoaster Watch App/Views/TonightView.swift"
 git commit -m "$(cat <<'EOF'
 Add session drinks detail list with remaining alcohol progress.
 

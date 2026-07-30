@@ -25,13 +25,13 @@ The iPhone slice needs a first stats screen scope before catalog CRUD or photos.
 4. One chart: daily bars of grams for days in the selected window
 5. [Disclaimer](../concepts/disclaimer.md) accessible if any Estimate-related copy appears on the same surface (stats grams alone are historical totals, not BAC)
 
-**Queries live in `BeerMateCore`:** `totalGrams` and `dailyBuckets` helpers for the selected window. **iPhone-only UI for now** — Watch MVP keeps no week/month stats screen.
+**Queries live in `BeerCoasterCore`:** `totalGrams` and `dailyBuckets` helpers for the selected window. **iPhone-only UI for now** — Watch MVP keeps no week/month stats screen.
 
 ## Consequences
 
 - iPhone gains a real app shell in this plan slice — stats screen only; catalog CRUD deferred
 - No multi-chart dashboard or trend overlays in v1
 - Drink count is optional secondary display, not the primary metric
-- Unit tests target `StatsQuery` in `BeerMateCore` (calendar week edge, month boundary, rolling 7/30, empty window, active-session logs included)
+- Unit tests target `StatsQuery` in `BeerCoasterCore` (calendar week edge, month boundary, rolling 7/30, empty window, active-session logs included)
 
 Related: [Statistics](../concepts/statistics.md), [iPhone app](../platforms/iphone-app.md), [006 — Statistics in pure alcohol grams](../decisions/006-stats-alcohol-grams.md).

@@ -1,4 +1,4 @@
-# BeerMate WatchConnectivity Sync + Catalog CRUD — Design Spec
+# BeerCoaster WatchConnectivity Sync + Catalog CRUD — Design Spec
 
 Date: 2026-07-30  
 Status: Approved for implementation planning  
@@ -25,7 +25,7 @@ Ship **bidirectional Watch ↔ iPhone sync** so iPhone Stats reflect Watch night
 - After a Watch night, paired iPhone Stats show the same pure-alcohol grams (once sync delivers)
 - iPhone can add/edit/delete drink types; Watch catalog updates after sync
 - Profile (weight, sex) editable on iPhone and applied on Watch after sync
-- Merge/apply logic unit-tested in `BeerMateCore` without WC hardware
+- Merge/apply logic unit-tested in `BeerCoasterCore` without WC hardware
 
 ## Non-goals
 
@@ -39,7 +39,7 @@ Ship **bidirectional Watch ↔ iPhone sync** so iPhone Stats reflect Watch night
 ## Architecture
 
 ```
-BeerMateCore
+BeerCoasterCore
 ├── Models (+ updatedAt, DrinkType.deletedAt)
 ├── Sync/
 │   ├── SyncSnapshot (Codable wire DTOs)
@@ -47,7 +47,7 @@ BeerMateCore
 │   └── SyncPayloadCodec (JSON encode/decode, size routing hint)
 └── StatsQuery (unchanged)
 
-BeerMate (iOS)                    BeerMate Watch App
+BeerCoaster (iOS)                    BeerCoaster Watch App
 ├── SyncService (WCSession)       ├── SyncService (WCSession)
 ├── Catalog UI (CRUD)             ├── NightStore (triggers outbound)
 ├── StatsView (existing)          └── receives catalog/profile
