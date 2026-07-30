@@ -40,7 +40,7 @@ Bidirectional Watch ↔ iPhone sync ([002](002-sync-watchconnectivity.md)) needs
 
 ### Wire snapshot (summary)
 
-`SyncSnapshot` includes `schemaVersion`, `sentAt`, `source` (`watch` | `iphone`), and optional arrays/DTOs for peer-owned entities plus Watch-side delete-id lists. Full shape documented in [sync](../systems/sync.md).
+`SyncSnapshot` includes `schemaVersion`, `sentAt`, `source` (`watch` | `iphone`), and optional arrays/DTOs for peer-owned entities plus Watch-side delete-id lists. The full wire shape is documented in the [WatchConnectivity sync design spec](../../docs/superpowers/specs/2026-07-30-watchconnectivity-sync-design.md#wire-format); [sync](../systems/sync.md) documents the operational summary.
 
 ## Consequences
 

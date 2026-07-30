@@ -38,11 +38,12 @@ Primary logging surface during a night. Must feel fast with minimal glances and 
 - Custom drink-type editor
 - Week/month [statistics](../concepts/statistics.md) UI ([011](../decisions/011-stats-first-ui.md) — iPhone-only for now)
 - Drink photos
-- Cross-device sync — WatchConnectivity not shipped yet ([002](../decisions/002-sync-watchconnectivity.md)); App Group is per-device only ([009](../decisions/009-app-group-shared-store.md))
 - Session goals, complications, Activity Analog/Digital faces (+ pub brewery backgrounds), logo drink-out animation, beer-coaster tally UI — see [Later releases](../concepts/later-releases.md)
 
 ## Codebase status
 
-Xcode Watch App target (`BeerMate Watch App/`) — Watch MVP shipped on mainline feature work. Uses **`BeerMateCore`** and Watch App Group store `group.eu.tamascom.concepts.BeerMate` with one-time legacy migration on first launch.
+Xcode Watch App target (`BeerMate Watch App/`) — Watch MVP and bidirectional WatchConnectivity snapshot sync are shipped. It uses **`BeerMateCore`** and Watch App Group store `group.eu.tamascom.concepts.BeerMate` with one-time legacy migration on first launch.
+
+The Watch remains authoritative for sessions and logs. Log, undo, and end-night writes enqueue JSON snapshots via `transferFile`; received iPhone snapshots apply catalog and profile updates. Drink-type tombstones are excluded from the preset list.
 
 Related: [Persistence](../systems/persistence.md), [Alcohol math](../systems/alcohol-math.md), [Sync](../systems/sync.md).

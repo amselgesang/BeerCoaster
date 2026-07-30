@@ -16,8 +16,8 @@ BeerMate optimizes for **ergonomic logging on the wrist** and **catalog + stats 
 
 1. Watch: onboarding, preset drink logging, live labeled estimate, undo / end night — SwiftData via **`SharedStore`** (Watch App Group store)
 2. Shared models/math in **`BeerMateCore`** ([009](decisions/009-app-group-shared-store.md))
-3. iPhone stats UI (totals + daily chart) — **shipped** in `StatsView` (**iPhone-local** data until sync); catalog CRUD and photos deferred
-4. **WatchConnectivity** snapshot sync for Watch ↔ iPhone alignment — **in progress** ([002](decisions/002-sync-watchconnectivity.md), [013](decisions/013-sync-role-ownership.md)); always `transferFile`; App Group is per-device only
+3. iPhone stats UI (totals + daily chart), minimal catalog CRUD, and profile editing — **shipped**; photos deferred
+4. **WatchConnectivity** snapshot sync for Watch ↔ iPhone alignment — **shipped** ([002](decisions/002-sync-watchconnectivity.md), [013](decisions/013-sync-role-ownership.md)); always `transferFile`; App Group is per-device only
 5. Clear disclaimer near every estimate
 
 ## Decisions so far
@@ -46,5 +46,5 @@ _(Sync conflict and source-of-truth questions closed by [013](decisions/013-sync
 
 ## Contradictions / gaps
 
-- Product brief also calls for iPhone catalog CRUD and photos; only the **stats-only shell** is implemented so far — see [iPhone app](platforms/iphone-app.md).
-- Watch night logs are not visible on iPhone until sync ships ([009](decisions/009-app-group-shared-store.md) amendment).
+- Product brief also calls for drink photos; catalog CRUD is shipped, but photos remain deferred — see [iPhone app](platforms/iphone-app.md).
+- Watch night logs become visible in iPhone Stats after WatchConnectivity delivers and applies the Watch snapshot; delivery is asynchronous.

@@ -13,9 +13,9 @@ Keep Watch and iPhone aligned on drink types and session logs.
 
 ## Current reality
 
-**App Group does not sync Watch ↔ iPhone.** Each device has its own store ([009](../decisions/009-app-group-shared-store.md)). iPhone [stats](../concepts/statistics.md) show **iPhone-local** logs until the WatchConnectivity snapshot pipeline ships.
+**WatchConnectivity snapshot sync is shipped.** App Group still does not sync Watch ↔ iPhone: each device has its own store ([009](../decisions/009-app-group-shared-store.md)). Once a Watch snapshot is delivered and applied, iPhone [stats](../concepts/statistics.md) include the copied Watch sessions and logs.
 
-## Snapshot design (approved; implementation in progress)
+## Snapshot implementation
 
 **Bidirectional** snapshot sync over WatchConnectivity ([002](../decisions/002-sync-watchconnectivity.md)) with **role-based ownership** ([013](../decisions/013-sync-role-ownership.md)):
 

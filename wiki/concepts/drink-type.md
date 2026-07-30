@@ -1,7 +1,7 @@
 ---
 title: Drink type
 type: concept
-updated: 2026-07-29
+updated: 2026-07-30
 sources:
   - raw/product-brief.md
 ---
@@ -17,8 +17,10 @@ A reusable catalog entry describing a drink the user can log.
 | Name | Display label (e.g. “Beer”, “Wine”) |
 | ABV % | Alcohol by volume (0…100) |
 | Volume | Serving size in ml |
-| isPreset | Shipped default vs user-created (later) |
+| isPreset | Shipped default vs user-created |
 | sortOrder | Display order on Watch |
+| updatedAt | Last-write timestamp used by sync merge |
+| deletedAt | Optional soft-delete tombstone |
 
 Photo fields are **omitted in Watch MVP** — see [007 — Photos iPhone-only](../decisions/007-photos-iphone-only.md).
 
@@ -33,12 +35,14 @@ Decision: [005 — Default drink presets](../decisions/005-default-drink-presets
 | Shot | 40 ml | 40% |
 | Soft drink | 330 ml | 0% |
 
-Soft drink logs **0 g** alcohol. Watch MVP has no catalog editor; CRUD and optional photos defer to a later [iPhone](../platforms/iphone-app.md) slice.
+Soft drink logs **0 g** alcohol. Watch has no catalog editor. Catalog CRUD is shipped on [iPhone](../platforms/iphone-app.md); optional photos remain deferred.
 
 ## Where managed
 
-- **Watch MVP:** Select / log presets during a [session](session.md)
-- **Later iPhone:** Create / edit / delete catalog entries and optional photos
+- **Watch:** Select / log active entries during a [session](session.md); receive iPhone-owned catalog snapshots
+- **iPhone:** Create / edit / soft-delete catalog entries; writes enqueue sync
+
+Deleted entries retain their stable IDs and `deletedAt` tombstones so deletion propagates to Watch. Both UIs hide tombstoned entries.
 
 ## Derived quantity
 

@@ -64,3 +64,10 @@ Append-only record of wiki operations.
 - Decision: 013-sync-role-ownership — Watch owns sessions/logs; iPhone owns drink types/profile; soft-delete + deletedIds
 - Updated: sync, index, synthesis
 - Source: design spec `docs/superpowers/specs/2026-07-30-watchconnectivity-sync-design.md`
+
+## [2026-07-30] ingest | WatchConnectivity sync + catalog CRUD shipped
+
+- Updated: iPhone app, Watch app, drink type, persistence, sync, overview, synthesis
+- Shipped: bidirectional always-`transferFile` snapshots, role-owned merge/apply, iPhone drink-type CRUD and profile editing
+- Stats can include paired Watch sessions and logs after snapshot delivery
+- Corrected ADR 013 to cite the design spec for the full `SyncSnapshot` wire shape

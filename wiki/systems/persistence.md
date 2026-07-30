@@ -22,10 +22,10 @@ Local SwiftData storage configured via App Group on each device, with shared mod
 
 | Model | Key fields |
 |---|---|
-| `UserProfile` | `bodyWeightKg`, `sex` (male/female → *r*), `disclaimerAcceptedAt` |
-| `DrinkType` | `id`, `name`, `abvPercent`, `volumeMl`, `isPreset`, `sortOrder` — no photo fields |
-| `Session` | `id`, `startedAt`, `endedAt?` (`nil` = active) |
-| `DrinkLog` | `id`, `sessionId`, `drinkTypeId`, `loggedAt`, `alcoholGrams` |
+| `UserProfile` | `bodyWeightKg`, `sex` (male/female → *r*), `disclaimerAcceptedAt`, `updatedAt` |
+| `DrinkType` | `id`, `name`, `abvPercent`, `volumeMl`, `isPreset`, `sortOrder`, `updatedAt`, `deletedAt?` — no photo fields |
+| `Session` | `id`, `startedAt`, `endedAt?` (`nil` = active), `updatedAt` |
+| `DrinkLog` | `id`, `sessionId`, `drinkTypeId`, `loggedAt`, `alcoholGrams`, `updatedAt` |
 
 ## Seeding
 
@@ -33,11 +33,13 @@ On first launch, if the drink catalog is empty, seed four [presets](../decisions
 
 ## Alignment
 
-| Data | Watch | iPhone (pre-sync) |
+| Data | Authoritative store | Peer replica |
 |---|---|---|
-| Drink types | Watch App Group store | Separate iPhone store (seeded presets) |
-| Session + logs | Watch App Group store | iPhone-local only until WC/CloudKit |
+| Drink types | iPhone App Group store | Watch copy via WatchConnectivity, including soft-delete tombstones |
+| Session + logs | Watch App Group store | iPhone copy via WatchConnectivity; hard deletes use ID tombstones |
 | Drink photos | Not stored | Deferred ([007](../decisions/007-photos-iphone-only.md)) |
-| User profile | Watch store | Separate until sync |
+| User profile | iPhone App Group store | Watch copy via WatchConnectivity |
+
+Each device still owns a separate SwiftData file. Sync copies role-owned snapshots between those files; it does not turn the App Group into cross-device storage.
 
 Related: [Statistics](../concepts/statistics.md), [Sync](sync.md).
