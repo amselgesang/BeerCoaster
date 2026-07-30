@@ -3,6 +3,8 @@ import SwiftData
 import Foundation
 @testable import BeerMateCore
 
+private struct StubLegacyOpenError: Error {}
+
 @MainActor
 struct SharedStoreMigrationTests {
     private func makeInMemoryContext() throws -> ModelContext {
@@ -11,6 +13,22 @@ struct SharedStoreMigrationTests {
             configurations: ModelConfiguration(isStoredInMemoryOnly: true)
         )
         return ModelContext(container)
+    }
+
+    private func makeInMemoryContainer() throws -> ModelContainer {
+        try ModelContainer(
+            for: SharedStore.schema,
+            configurations: ModelConfiguration(isStoredInMemoryOnly: true)
+        )
+    }
+
+    /// Isolated `UserDefaults` suite per test so migration-flag state never leaks between tests
+    /// or the real `UserDefaults.standard`.
+    private func makeIsolatedDefaults(named name: String) -> UserDefaults {
+        let suiteName = "SharedStoreMigrationTests.\(name).\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suiteName)!
+        defaults.removePersistentDomain(forName: suiteName)
+        return defaults
     }
 
     @Test func appGroupIdMatchesExpectedIdentifier() {
@@ -121,5 +139,86 @@ struct SharedStoreMigrationTests {
         #expect(try shared.fetch(FetchDescriptor<UserProfile>()).isEmpty)
         #expect(try shared.fetch(FetchDescriptor<DrinkingSession>()).isEmpty)
         #expect(try shared.fetch(FetchDescriptor<DrinkLog>()).isEmpty)
+    }
+
+    // MARK: - migrateLegacyStoreIfNeeded decision branches
+
+    @Test func migrateLegacyStoreIfNeededNoOpsWhenFlagAlreadySet() throws {
+        let defaults = makeIsolatedDefaults(named: "flagAlreadySet")
+        defaults.set(true, forKey: "BeerMate.didMigrateToAppGroup")
+        let shared = try makeInMemoryContainer()
+
+        var legacyFactoryCalled = false
+        try SharedStore.migrateLegacyStoreIfNeeded(
+            into: shared,
+            defaults: defaults,
+            legacyContainerFactory: {
+                legacyFactoryCalled = true
+                return try self.makeInMemoryContainer()
+            }
+        )
+
+        #expect(!legacyFactoryCalled)
+        #expect(defaults.bool(forKey: "BeerMate.didMigrateToAppGroup"))
+        #expect(try ModelContext(shared).fetch(FetchDescriptor<DrinkType>()).isEmpty)
+    }
+
+    @Test func migrateLegacyStoreIfNeededSetsFlagWithoutCopyingWhenSharedAlreadyHasDrinkTypes() throws {
+        let defaults = makeIsolatedDefaults(named: "sharedAlreadyPopulated")
+        let shared = try makeInMemoryContainer()
+        let sharedContext = ModelContext(shared)
+        sharedContext.insert(DrinkType(name: "Lager", abvPercent: 5, volumeMl: 500, isPreset: true, sortOrder: 0))
+        try sharedContext.save()
+
+        var legacyFactoryCalled = false
+        try SharedStore.migrateLegacyStoreIfNeeded(
+            into: shared,
+            defaults: defaults,
+            legacyContainerFactory: {
+                legacyFactoryCalled = true
+                return try self.makeInMemoryContainer()
+            }
+        )
+
+        #expect(!legacyFactoryCalled)
+        #expect(defaults.bool(forKey: "BeerMate.didMigrateToAppGroup"))
+        #expect(try sharedContext.fetch(FetchDescriptor<DrinkType>()).count == 1)
+    }
+
+    @Test func migrateLegacyStoreIfNeededLeavesFlagUnsetAndRethrowsWhenLegacyOpenFails() throws {
+        let defaults = makeIsolatedDefaults(named: "legacyOpenFails")
+        let shared = try makeInMemoryContainer()
+
+        #expect(throws: StubLegacyOpenError.self) {
+            try SharedStore.migrateLegacyStoreIfNeeded(
+                into: shared,
+                defaults: defaults,
+                legacyContainerFactory: {
+                    throw StubLegacyOpenError()
+                }
+            )
+        }
+
+        #expect(!defaults.bool(forKey: "BeerMate.didMigrateToAppGroup"))
+    }
+
+    @Test func migrateLegacyStoreIfNeededCopiesFromLegacyAndSetsFlagOnSuccess() throws {
+        let defaults = makeIsolatedDefaults(named: "successfulCopy")
+        let shared = try makeInMemoryContainer()
+        let legacy = try makeInMemoryContainer()
+        let legacyContext = ModelContext(legacy)
+        legacyContext.insert(DrinkType(name: "Wine", abvPercent: 12, volumeMl: 150, isPreset: true, sortOrder: 0))
+        try legacyContext.save()
+
+        try SharedStore.migrateLegacyStoreIfNeeded(
+            into: shared,
+            defaults: defaults,
+            legacyContainerFactory: { legacy }
+        )
+
+        #expect(defaults.bool(forKey: "BeerMate.didMigrateToAppGroup"))
+        let sharedTypes = try ModelContext(shared).fetch(FetchDescriptor<DrinkType>())
+        #expect(sharedTypes.count == 1)
+        #expect(sharedTypes.first?.name == "Wine")
     }
 }

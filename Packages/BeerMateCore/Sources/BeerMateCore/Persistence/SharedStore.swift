@@ -28,8 +28,19 @@ public enum SharedStore {
     /// Copies from the default (pre-App-Group) on-disk store into `shared` the first time
     /// this runs after the app has moved to the shared store. Safe to call on every launch:
     /// it no-ops once the flag is set, and `MigrationCopy.copyAll` itself is idempotent.
-    public static func migrateLegacyStoreIfNeeded(into shared: ModelContainer) throws {
-        let defaults = UserDefaults.standard
+    ///
+    /// If opening or reading the legacy store throws, the flag is deliberately left **unset**
+    /// and the error is rethrown, so the next launch retries the migration instead of silently
+    /// losing the user's legacy data forever.
+    ///
+    /// - Parameter legacyContainerFactory: Injectable seam for tests to simulate a legacy-store
+    ///   open failure without touching the file system. Defaults to opening the real on-disk
+    ///   legacy `ModelContainer`.
+    public static func migrateLegacyStoreIfNeeded(
+        into shared: ModelContainer,
+        defaults: UserDefaults = .standard,
+        legacyContainerFactory: (() throws -> ModelContainer)? = nil
+    ) throws {
         let flag = "BeerMate.didMigrateToAppGroup"
         if defaults.bool(forKey: flag) { return }
 
@@ -40,13 +51,13 @@ public enum SharedStore {
             return
         }
 
-        guard let legacy = try? ModelContainer(for: schema, configurations: [ModelConfiguration(schema: schema)]) else {
-            // No legacy store to migrate from (e.g. a fresh install) — nothing to do.
-            defaults.set(true, forKey: flag)
-            return
+        let makeLegacy = legacyContainerFactory ?? {
+            try ModelContainer(for: schema, configurations: [ModelConfiguration(schema: schema)])
         }
+        let legacy = try makeLegacy()
         let legacyContext = ModelContext(legacy)
-        guard let legacyTypes = try? legacyContext.fetch(FetchDescriptor<DrinkType>()), !legacyTypes.isEmpty else {
+        let legacyTypes = try legacyContext.fetch(FetchDescriptor<DrinkType>())
+        guard !legacyTypes.isEmpty else {
             defaults.set(true, forKey: flag)
             return
         }
