@@ -17,6 +17,8 @@ A night is modeled as a **[session](concepts/session.md)**. Math lives in **[alc
 
 Read the current thesis in **[synthesis](synthesis.md)**. Always see the **[disclaimer](concepts/disclaimer.md)** before trusting any estimate.
 
-## Current codebase gap
+## Current codebase status
 
-The Xcode project has a Watch app scaffold plus an iOS **container** target that embeds it. The BeerMateCore + App Group plan adds a stats-only iPhone shell and shared store; catalog CRUD is still deferred.
+- **Watch app** — MVP logging, estimate, session drinks ([watch app](platforms/watch-app.md))
+- **`BeerMateCore`** — shared models, alcohol math, `StatsQuery`, `SharedStore` (App Group `group.eu.tamascom.concepts.BeerMate`)
+- **iPhone app** — stats-only shell (`StatsView`: week/month, calendar/rolling, totals + daily chart); catalog CRUD still deferred ([iPhone app](platforms/iphone-app.md))

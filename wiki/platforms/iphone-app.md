@@ -17,23 +17,21 @@ Management and analytics surface.
 3. Configure estimate personalization when those inputs are decided
 4. Share data with Watch via App Group ([009](../decisions/009-app-group-shared-store.md)); [sync](../systems/sync.md) protocol deferred
 
-## First stats UI (this plan)
+## Stats UI (shipped)
 
 Per [011](../decisions/011-stats-first-ui.md):
 
 - Scope: Week / Month; mode toggle: Calendar / Rolling ([010](../decisions/010-stats-windows-and-inclusion.md))
-- Headline total pure alcohol grams (+ optional drink count)
+- Headline total pure alcohol grams (+ drink count)
 - One daily bar chart of grams
 - [Disclaimer](../concepts/disclaimer.md) if Estimate-related copy appears on the same surface
 
-Query helpers live in **`BeerMateCore`**. iPhone-only UI for now — Watch keeps no stats screen.
+Query helpers live in **`BeerMateCore`** (`StatsQuery`). **`StatsView`** is the iPhone root screen — Watch keeps no stats screen.
 
 ## Codebase status
 
-**Gap:** Product brief requires iPhone features; the repo has no iPhone **feature code** yet.
+The iOS **container** target `BeerMate` (`com.apple.product-type.application.watchapp2-container`) embeds the Watch app and now includes a **stats-only app shell**: `BeerMateApp` → `ContentView` → `StatsView`, backed by **`SharedStore.makeContainer`** and the App Group shared SwiftData store ([009](../decisions/009-app-group-shared-store.md)).
 
-The Xcode project already includes an iOS **container** target `BeerMate` (`com.apple.product-type.application.watchapp2-container`). That target embeds the Watch app and has **no Sources build phase** — only Resources and Embed Watch Content. Do **not** add a second iOS target; add Swift sources to this existing container when implementing the stats shell.
-
-This plan adds a **real app shell** (stats screen only) plus App Group shared store via **`BeerMateCore`** ([009](../decisions/009-app-group-shared-store.md)). Catalog CRUD and photos remain later slices.
+**Still deferred:** catalog CRUD (name, ABV, size, photo), estimate personalization UI, and any Estimate copy on the stats surface.
 
 Related: [Disclaimer](../concepts/disclaimer.md) for any estimate UI mirrored on phone, [Persistence](../systems/persistence.md).

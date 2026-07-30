@@ -39,3 +39,9 @@ Append-only record of wiki operations.
 - Updated: persistence, sync, statistics, bac-estimate, synthesis, iphone-app, watch-app, overview, index
 - Closed open questions: App Group vs WC, stats windows, stats UI density, absorption timing, log inclusion by timestamp
 - Source: design spec `docs/superpowers/specs/2026-07-30-iphone-blocking-decisions-design.md`
+
+## [2026-07-30] ingest | BeerMateCore + App Group + iPhone stats shell
+
+- Updated: iphone-app, overview, synthesis — stats-only iPhone shell shipped; catalog CRUD still deferred
+- Code: `BeerMateCore` package, `SharedStore`, `StatsQuery`, `StatsView`; Watch + iPhone on App Group store
+- Source: plan `docs/superpowers/plans/2026-07-30-beermatecore-app-group-stats.md`

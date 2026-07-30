@@ -14,9 +14,9 @@ BeerMate optimizes for **ergonomic logging on the wrist** and **catalog + stats 
 
 ## Priorities (Watch MVP slice)
 
-1. Watch: onboarding, preset drink logging, live labeled estimate, undo / end night — local SwiftData (migrating to App Group shared store)
+1. Watch: onboarding, preset drink logging, live labeled estimate, undo / end night — App Group shared SwiftData via **`SharedStore`**
 2. Shared SwiftData models in **`BeerMateCore`** for iPhone stats + paired alignment ([009](decisions/009-app-group-shared-store.md))
-3. iPhone stats UI (totals + daily chart) — **in progress** in BeerMateCore + App Group plan; catalog CRUD and photos deferred
+3. iPhone stats UI (totals + daily chart) — **shipped** in `StatsView`; catalog CRUD and photos deferred
 4. App Group shared store for paired Watch + iPhone; WatchConnectivity deferred ([002](decisions/002-sync-watchconnectivity.md))
 5. Clear disclaimer near every estimate
 
@@ -41,4 +41,4 @@ BeerMate optimizes for **ergonomic logging on the wrist** and **catalog + stats 
 
 ## Contradictions / gaps
 
-- Product brief requires iPhone features; the Xcode project has an iOS **container** target (`BeerMate`, watchapp2-container) that embeds the Watch app. iPhone gains a **stats-only app shell** in the BeerMateCore + App Group plan; catalog CRUD remains deferred — see [iPhone app](platforms/iphone-app.md).
+- Product brief also calls for iPhone catalog CRUD and photos; only the **stats-only shell** is implemented so far — see [iPhone app](platforms/iphone-app.md).
