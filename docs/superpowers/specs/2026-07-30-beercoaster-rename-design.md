@@ -1,7 +1,7 @@
 # BeerCoaster rename — design
 
 **Date:** 2026-07-30  
-**Status:** Approved for planning  
+**Status:** Awaiting user review  
 **Product:** rename BeerMate → BeerCoaster (full identity, code, docs, GitHub)
 
 ## Goals
@@ -78,7 +78,8 @@ Prefer creating a clean multi-target **BeerCoaster** Xcode application (iPhone a
 
 ## Documentation rewrite rules
 
-- **Zero residual product name:** after the rename, text search must find no `BeerMate`, `BeerMateCore`, `eu.tamascom.concepts.BeerMate`, or `group.eu.tamascom.concepts.BeerMate` in the repo (source, wiki, docs, configs). No “formerly BeerMate” leftovers unless added later as an explicit product decision (not in this rename).
+- **Zero residual product name** in product code, Xcode configs, wiki, and other docs/plans: no `BeerMate`, `BeerMateCore`, `eu.tamascom.concepts.BeerMate`, or `group.eu.tamascom.concepts.BeerMate`. No “formerly BeerMate” blurbs elsewhere.
+- **Exception:** this rename design spec (and its later implementation plan) may keep BeerMate **only** in From→To identity tables and decision records so the rename stays auditable. Ripgrep gate excludes those two paths (or treats From-column hits as allowed).
 - Historical design/plan **filenames** that include `beermate` are renamed; content inside is rewritten to BeerCoaster / new identifiers.
 - Wiki log entries are rewritten in place to the new name (full history rewrite, not a single rename note).
 
@@ -89,7 +90,7 @@ Before GitHub/local folder rename:
 1. `cd Packages/BeerCoasterCore && swift test`
 2. Watch scheme tests (BeerCoaster Watch App) on watchOS Simulator
 3. iPhone scheme build (BeerCoaster) on iOS Simulator
-4. Repo-wide ripgrep gate: no matches for the old name/ids listed above in text files
+4. Repo-wide ripgrep gate: no matches for the old name/ids in text files, except this rename design (and its plan) From→To / decision records
 5. Spot-check: display name on both targets is BeerCoaster; entitlements App Group matches new id; Watch companion bundle id points at iPhone BeerCoaster id
 
 ## GitHub and local directory cutover
