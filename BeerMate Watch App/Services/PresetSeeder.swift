@@ -1,4 +1,5 @@
 import SwiftData
+import BeerMateCore
 
 enum PresetSeeder {
     static func seedIfNeeded(context: ModelContext) {

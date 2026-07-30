@@ -8,6 +8,8 @@
 
 /* Begin PBXBuildFile section */
 		2277B033301A00930014EADC /* BeerMate Watch App.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 2277B032301A00930014EADC /* BeerMate Watch App.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		2286D750301B1C9900233F0F /* BeerMateCore in Frameworks */ = {isa = PBXBuildFile; productRef = 716B122749E994902BACC438 /* BeerMateCore */; };
+		2286D751301B1C9900233F0F /* BeerMateCore in Frameworks */ = {isa = PBXBuildFile; productRef = FF8F7B53C17756E5422DE5DE /* BeerMateCore */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -53,7 +55,7 @@
 		2277B032301A00930014EADC /* BeerMate Watch App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "BeerMate Watch App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		2277B041301A00950014EADC /* BeerMate Watch AppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "BeerMate Watch AppTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		2277B04B301A00950014EADC /* BeerMate Watch AppUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "BeerMate Watch AppUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
-		22CEB0A1301A3F4F008F2FFA /* BeerMate Watch App.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = file; path = "BeerMate Watch App.xctestplan"; sourceTree = "<group>"; };
+		22CEB0A1301A3F4F008F2FFA /* BeerMate Watch App.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; path = "BeerMate Watch App.xctestplan"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -84,6 +86,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				2286D750301B1C9900233F0F /* BeerMateCore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -91,6 +94,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				2286D751301B1C9900233F0F /* BeerMateCore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -169,6 +173,7 @@
 			);
 			name = "BeerMate Watch App";
 			packageProductDependencies = (
+				716B122749E994902BACC438 /* BeerMateCore */,
 			);
 			productName = "BeerMate Watch App";
 			productReference = 2277B032301A00930014EADC /* BeerMate Watch App.app */;
@@ -192,6 +197,7 @@
 			);
 			name = "BeerMate Watch AppTests";
 			packageProductDependencies = (
+				FF8F7B53C17756E5422DE5DE /* BeerMateCore */,
 			);
 			productName = "BeerMate Watch AppTests";
 			productReference = 2277B041301A00950014EADC /* BeerMate Watch AppTests.xctest */;
@@ -255,6 +261,9 @@
 			);
 			mainGroup = 2277B025301A00930014EADC;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				01EB92D737FF804D18FA0EFF /* XCLocalSwiftPackageReference "Packages/BeerMateCore" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 2277B02D301A00930014EADC /* Products */;
 			projectDirPath = "";
@@ -705,6 +714,24 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		01EB92D737FF804D18FA0EFF /* XCLocalSwiftPackageReference "Packages/BeerMateCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/BeerMateCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		716B122749E994902BACC438 /* BeerMateCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = BeerMateCore;
+		};
+		FF8F7B53C17756E5422DE5DE /* BeerMateCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = BeerMateCore;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 2277B026301A00930014EADC /* Project object */;
 }

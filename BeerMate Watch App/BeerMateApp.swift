@@ -7,6 +7,7 @@
 
 import SwiftUI
 import SwiftData
+import BeerMateCore
 
 @main
 struct BeerMate_Watch_AppApp: App {

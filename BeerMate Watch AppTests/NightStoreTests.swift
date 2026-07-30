@@ -1,6 +1,7 @@
 import Testing
 import SwiftData
 import Foundation
+import BeerMateCore
 @testable import BeerMate_Watch_App
 
 @MainActor

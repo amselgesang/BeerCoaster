@@ -1,5 +1,6 @@
 import SwiftUI
 import SwiftData
+import BeerMateCore
 #if os(watchOS)
 import WatchKit
 #endif

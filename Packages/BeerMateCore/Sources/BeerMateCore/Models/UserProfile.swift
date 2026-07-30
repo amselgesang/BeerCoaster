@@ -2,17 +2,17 @@ import Foundation
 import SwiftData
 
 @Model
-final class UserProfile {
-    var bodyWeightKg: Double
-    var sexRaw: String
-    var disclaimerAcceptedAt: Date?
+public final class UserProfile {
+    public var bodyWeightKg: Double
+    public var sexRaw: String
+    public var disclaimerAcceptedAt: Date?
 
-    var sex: Sex {
+    public var sex: Sex {
         get { Sex(rawValue: sexRaw) ?? .male }
         set { sexRaw = newValue.rawValue }
     }
 
-    init(bodyWeightKg: Double, sex: Sex, disclaimerAcceptedAt: Date? = nil) {
+    public init(bodyWeightKg: Double, sex: Sex, disclaimerAcceptedAt: Date? = nil) {
         self.bodyWeightKg = bodyWeightKg
         self.sexRaw = sex.rawValue
         self.disclaimerAcceptedAt = disclaimerAcceptedAt

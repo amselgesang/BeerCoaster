@@ -1,5 +1,6 @@
 import SwiftUI
 import SwiftData
+import BeerMateCore
 
 struct SessionMenuView: View {
     @Environment(\.modelContext) private var modelContext

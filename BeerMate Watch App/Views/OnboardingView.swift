@@ -1,5 +1,6 @@
 import SwiftUI
 import SwiftData
+import BeerMateCore
 
 struct OnboardingView: View {
     @Environment(\.modelContext) private var modelContext
