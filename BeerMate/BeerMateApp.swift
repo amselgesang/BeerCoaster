@@ -27,6 +27,7 @@ struct BeerMateApp: App {
         WindowGroup {
             ContentView()
                 .tint(Color(red: 0.91, green: 0.66, blue: 0.22))
+                .environmentObject(syncService)
         }
         .modelContainer(container)
     }

@@ -1,4 +1,5 @@
 import Foundation
+import Combine
 import SwiftData
 import WatchConnectivity
 import BeerMateCore
@@ -9,7 +10,7 @@ import BeerMateCore
 /// delivered by the system even across relaunches). Inbound files are decoded and merged
 /// into the local store via `SyncMerge`/`SyncApplicator` from `BeerMateCore`.
 @MainActor
-final class SyncService: NSObject, WCSessionDelegate {
+final class SyncService: NSObject, ObservableObject, WCSessionDelegate {
     private var context: ModelContext?
     private let session: WCSession? = WCSession.isSupported() ? .default : nil
 

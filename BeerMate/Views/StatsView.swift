@@ -9,6 +9,7 @@ import Charts
 import BeerMateCore
 
 struct StatsView: View {
+    @EnvironmentObject private var syncService: SyncService
     @Query(sort: \DrinkLog.loggedAt) private var logs: [DrinkLog]
 
     @State private var scope: StatsScope = .week
@@ -68,6 +69,15 @@ struct StatsView: View {
             }
             .padding()
             .navigationTitle("Stats")
+            .toolbar {
+                ToolbarItem(placement: .primaryAction) {
+                    Button {
+                        syncService.enqueueOutbound()
+                    } label: {
+                        Label("Sync now", systemImage: "arrow.triangle.2.circlepath")
+                    }
+                }
+            }
         }
     }
 }
@@ -75,4 +85,5 @@ struct StatsView: View {
 #Preview {
     StatsView()
         .modelContainer(for: [UserProfile.self, DrinkType.self, DrinkingSession.self, DrinkLog.self], inMemory: true)
+        .environmentObject(SyncService())
 }
