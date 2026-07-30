@@ -1,7 +1,7 @@
 ---
 title: "ADR 006: Statistics in pure alcohol grams"
 type: decision
-updated: 2026-07-29
+updated: 2026-07-30
 sources: []
 ---
 
@@ -24,7 +24,8 @@ Watch MVP ships **without** week/month stats UI; this decision locks the metric 
 ## Consequences
 
 - Stats views aggregate stored `alcoholGrams`, not re-derived peak BAC
-- Calendar week/month vs rolling window, ended-session vs in-window log filtering, and chart vs totals remain open for the iPhone slice
+- Windows and inclusion: [010 — Stats windows and inclusion](010-stats-windows-and-inclusion.md) (calendar week/month default, rolling 7/30 toggle, include by `loggedAt`)
+- First iPhone stats UI: [011 — Stats first UI](011-stats-first-ui.md) (total grams, optional drink count, one daily bar chart)
 - Standard-drink and peak-BAC-per-session metrics are not v1 stats choices
 
 Related: [Statistics](../concepts/statistics.md), [Persistence](../systems/persistence.md), [iPhone app](../platforms/iphone-app.md).

@@ -1,7 +1,7 @@
 ---
 title: Alcohol math
 type: system
-updated: 2026-07-29
+updated: 2026-07-30
 sources:
   - raw/product-brief.md
 ---
@@ -45,7 +45,7 @@ The **× 100** factor converts mass fraction into g/dL (body-water density ≈ 1
 
 Policy: [001 — BAC as estimate](../decisions/001-bac-as-estimate.md). Product concept: [BAC estimate](../concepts/bac-estimate.md).
 
-> Open question: Model absorption delay or assume instant absorption for v1?
+Decision: [012 — Instant absorption](../decisions/012-instant-absorption.md). Alcohol grams enter the estimate and FIFO remaining model at `loggedAt`; no absorption delay or ramp in v1.
 
 ## Session aggregation
 
