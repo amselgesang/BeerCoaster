@@ -1,7 +1,7 @@
 ---
 title: Session
 type: concept
-updated: 2026-07-29
+updated: 2026-07-30
 sources:
   - raw/product-brief.md
 ---
@@ -29,4 +29,4 @@ Decision: [004 — Session auto-start, manual end](../decisions/004-session-auto
 6. **End:** User chooses **End night** in the session menu; sets `endedAt = now` (no-op if no active session).
 7. **Next night:** The next log after end starts a new session. Multiple sessions on the same calendar day are allowed.
 
-Related: [Watch app](../platforms/watch-app.md), [Persistence](../systems/persistence.md).
+Related: [Watch app](../platforms/watch-app.md), [Persistence](../systems/persistence.md), [Later releases](later-releases.md) (session goals idea).
