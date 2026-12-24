@@ -91,3 +91,9 @@ Append-only record of wiki operations.
 - Amended: 008-fifo-remaining-alcohol — Estimate now comes from FIFO remaining grams
 - Amended: 005-default-drink-presets — both devices seed fixed-ID presets; empty iPhone catalog ignored by Watch
 - Updated: alcohol-math, synthesis
+
+## [2026-12-24] ingest | Watch home redesign + English/Hungarian
+
+- Decision: 014-watch-home-redesign
+- Updated: watch-app, index
+- Not yet verified on a Watch or simulator

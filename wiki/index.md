@@ -50,6 +50,7 @@ Catalog of BeerCoaster wiki pages. Agents: read this first on query.
 - [010 Stats windows and inclusion](decisions/010-stats-windows-and-inclusion.md) — calendar default, rolling toggle
 - [011 Stats first UI](decisions/011-stats-first-ui.md) — totals + daily bar chart
 - [012 Instant absorption](decisions/012-instant-absorption.md) — instant at log time for v1
+- [014 Watch home redesign and two languages](decisions/014-watch-home-redesign.md) — big buttons, quick undo, per mille, English + Hungarian
 
 ## Queries
 

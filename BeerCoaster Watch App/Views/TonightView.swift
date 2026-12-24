@@ -1,131 +1,196 @@
+import Accessibility
 import SwiftUI
 import SwiftData
 import BeerCoasterCore
-#if os(watchOS)
 import WatchKit
-#endif
+
+enum NightRoute: Hashable {
+    case picker
+    case drinks
+    case info
+}
 
 struct TonightView: View {
     @Environment(\.scenePhase) private var scenePhase
-    @Query(
-        filter: #Predicate<DrinkType> { $0.deletedAt == nil },
-        sort: \DrinkType.sortOrder
-    ) private var drinks: [DrinkType]
+    @Query private var drinkTypes: [DrinkType]
     @State private var now = Date()
-    @State private var flashMessage: String?
-    @State private var flashToken = 0
+    @State private var path: [NightRoute] = []
+    /// Name of the drink that was just logged. While set, the home screen offers Undo.
+    @State private var loggedName: String?
+    @State private var logToken = 0
 
     let store: NightStore
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             TimelineView(.periodic(from: .now, by: 180)) { context in
                 let displayNow = max(now, context.date)
-                List {
-                    Section {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(String(format: "%.2f", store.currentEstimate(at: displayNow)))
-                                .font(.largeTitle.monospacedDigit())
-                            Text("Estimate %")
-                                .font(.caption2)
-                                .foregroundStyle(.secondary)
-                            if store.tonightDrinkCount == 0 {
-                                Text("Tap a drink to start the night")
-                                    .font(.caption2)
-                                    .foregroundStyle(.secondary)
-                            } else {
-                                Text("\(store.tonightDrinkCount) drinks · \(Int(store.tonightAlcoholGrams.rounded())) g tonight")
-                                    .font(.caption2)
-                                    .foregroundStyle(.secondary)
-                                if let meta = metabolism(at: displayNow) {
-                                    Text(DurationFormat.metabolismClearLabel(hours: meta.remainingMetabolismHours))
-                                        .font(.caption)
-                                        .foregroundStyle(.secondary)
-                                    NavigationLink {
-                                        SessionDrinksView(store: store, now: $now)
-                                    } label: {
-                                        Text("\(store.tonightDrinkCount) drinks · \(String(format: "%.1f", meta.totalRemainingGrams)) g left")
-                                            .font(.caption2)
-                                    }
+                if let status = store.status(at: displayNow, drinkTypes: drinkTypes) {
+                    home(status)
+                } else {
+                    DrinkPickerView(onPick: log)
+                        .toolbar {
+                            ToolbarItem(placement: .topBarLeading) {
+                                NavigationLink(value: NightRoute.info) {
+                                    Label("About the Estimate", systemImage: "info")
                                 }
                             }
                         }
-                        .listRowBackground(Color.clear)
-                    }
-
-                    Section("Log") {
-                        ForEach(drinks, id: \.id) { drink in
-                            Button {
-                                store.log(drink: drink)
-                                flashToken += 1
-                                flashMessage = drink.name
-                                now = Date()
-                                #if os(watchOS)
-                                WKInterfaceDevice.current().play(.click)
-                                #endif
-                            } label: {
-                                HStack {
-                                    Text(drink.name)
-                                    Spacer()
-                                    Text("\(Int(drink.volumeMl)) ml · \(Int(drink.abvPercent))%")
-                                        .font(.caption2)
-                                        .foregroundStyle(.secondary)
-                                }
-                            }
-                        }
-                    }
-
-                    if let flashMessage {
-                        Section {
-                            Text("Logged \(flashMessage)")
-                                .font(.caption2)
-                        }
-                    }
                 }
             }
-            .navigationTitle("Tonight")
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    NavigationLink {
-                        SessionMenuView(store: store, now: $now, flashMessage: $flashMessage)
+            .navigationDestination(for: NightRoute.self) { route in
+                switch route {
+                case .picker:
+                    DrinkPickerView(onPick: log)
+                case .drinks:
+                    SessionDrinksView(store: store, now: $now) {
+                        loggedName = nil
+                        path = []
+                    }
+                case .info:
+                    DisclaimerView()
+                }
+            }
+        }
+        .onAppear { now = Date() }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { now = Date() }
+        }
+        .onChange(of: path) { _, newPath in
+            // Leaving the home screen ends the quick Undo; the drink list has its own.
+            if !newPath.isEmpty { loggedName = nil }
+        }
+        .task(id: logToken) {
+            guard loggedName != nil else { return }
+            try? await Task.sleep(for: .seconds(5))
+            guard !Task.isCancelled else { return }
+            loggedName = nil
+        }
+    }
+
+    // MARK: - Home
+
+    private func home(_ status: NightStatus) -> some View {
+        // Falls back to scrolling on small watches and with large text sizes.
+        ViewThatFits(in: .vertical) {
+            homeContent(status)
+            ScrollView { homeContent(status) }
+        }
+        .navigationTitle("Tonight")
+    }
+
+    private func homeContent(_ status: NightStatus) -> some View {
+        VStack(spacing: 6) {
+            NavigationLink(value: NightRoute.drinks) {
+                estimate(status)
+            }
+            .buttonStyle(.plain)
+            .accessibilityHint("Shows tonight\u{2019}s drinks")
+
+            Spacer(minLength: 0)
+
+            if let loggedName {
+                Label("\(loggedName) logged", systemImage: "checkmark")
+                    .font(.headline)
+                    .foregroundStyle(Color.accentAmber)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+                    .padding(.horizontal, 8)
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .overlay(Capsule().strokeBorder(Color.accentAmber, lineWidth: 1.5))
+                Button(action: undo) {
+                    buttonLabel("Undo")
+                }
+                .buttonStyle(HomeButtonStyle(isPrimary: false))
+            } else {
+                if let last = status.lastDrink {
+                    Button {
+                        log(last)
                     } label: {
-                        Image(systemName: "ellipsis.circle")
+                        Label("Another \(last.inlineName)", systemImage: last.symbolName)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.7)
                     }
+                    .buttonStyle(HomeButtonStyle(isPrimary: true))
                 }
-            }
-            .onAppear { now = Date() }
-            .onChange(of: scenePhase) { _, phase in
-                if phase == .active { now = Date() }
-            }
-            .task(id: flashToken) {
-                guard flashMessage != nil else { return }
-                do {
-                    try await Task.sleep(for: .seconds(2))
-                } catch {
-                    return
+                NavigationLink(value: NightRoute.picker) {
+                    buttonLabel("Other Drink")
                 }
-                guard !Task.isCancelled else { return }
-                flashMessage = nil
+                .buttonStyle(HomeButtonStyle(isPrimary: status.lastDrink == nil))
             }
         }
     }
 
-    private func metabolism(at date: Date) -> SessionMetabolismResult? {
-        guard let session = store.activeSession(), let profile = store.profile(), !session.logs.isEmpty else { return nil }
-        let typesById = Dictionary(uniqueKeysWithValues: drinks.map { ($0.id, $0) })
-        let snapshots = session.logs.map { log in
-            DrinkAlcoholSnapshot(
-                id: log.id,
-                loggedAt: log.loggedAt,
-                alcoholGrams: log.alcoholGrams,
-                name: typesById[log.drinkTypeId]?.name ?? "Drink"
-            )
+    private func estimate(_ status: NightStatus) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            HStack(spacing: 8) {
+                Text(status.perMille, format: .number.precision(.fractionLength(1)))
+                    .font(.system(size: 50, weight: .semibold, design: .rounded))
+                    .monospacedDigit()
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(verbatim: "‰")
+                        .font(.title3)
+                    Text("estimate")
+                        .font(.footnote)
+                }
+                .foregroundStyle(.secondary)
+            }
+            HStack(spacing: 4) {
+                Text(DurationFormat.clearLabel(hours: status.metabolism.remainingMetabolismHours))
+                    .minimumScaleFactor(0.7)
+                Image(systemName: "chevron.right")
+                    .imageScale(.small)
+                    .accessibilityHidden(true)
+            }
+            .font(.footnote)
+            .foregroundStyle(.secondary)
         }
-        return SessionMetabolism.compute(
-            drinks: snapshots,
-            bodyWeightKg: profile.bodyWeightKg,
-            r: profile.sex.distributionRatio,
-            at: date
-        )
+        .lineLimit(1)
+        .padding(.horizontal, 8)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .combine)
+    }
+
+    private func buttonLabel(_ title: LocalizedStringKey) -> some View {
+        Text(title)
+            .lineLimit(1)
+            .minimumScaleFactor(0.7)
+    }
+
+    // MARK: - Actions
+
+    private func log(_ drink: DrinkType) {
+        store.log(drink: drink)
+        let name = drink.displayName
+        loggedName = name
+        logToken += 1
+        now = Date()
+        path = []
+        WKInterfaceDevice.current().play(.success)
+        AccessibilityNotification.Announcement(String(localized: "\(name) logged")).post()
+    }
+
+    private func undo() {
+        store.undoLastLog()
+        loggedName = nil
+        now = Date()
+        WKInterfaceDevice.current().play(.click)
+    }
+}
+
+/// Full-width capsule with at least a 44 pt touch target.
+private struct HomeButtonStyle: ButtonStyle {
+    let isPrimary: Bool
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.headline)
+            .foregroundStyle(isPrimary ? Color.black : Color.white)
+            .padding(.horizontal, 8)
+            .frame(maxWidth: .infinity, minHeight: 44)
+            .background(isPrimary ? Color.accentAmber : Color.white.opacity(0.17), in: Capsule())
+            .contentShape(Capsule())
+            .opacity(configuration.isPressed ? 0.6 : 1)
     }
 }

@@ -3,6 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "BeerCoasterCore",
+    defaultLocalization: "en",
     platforms: [
         .iOS(.v18),
         .watchOS(.v11),
@@ -12,7 +13,7 @@ let package = Package(
         .library(name: "BeerCoasterCore", targets: ["BeerCoasterCore"])
     ],
     targets: [
-        .target(name: "BeerCoasterCore"),
+        .target(name: "BeerCoasterCore", resources: [.process("Resources")]),
         .testTarget(
             name: "BeerCoasterCoreTests",
             dependencies: ["BeerCoasterCore"]

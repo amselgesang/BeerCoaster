@@ -1,7 +1,7 @@
 ---
 title: Watch app
 type: platform
-updated: 2026-07-30
+updated: 2026-12-24
 sources:
   - raw/product-brief.md
 ---
@@ -13,16 +13,16 @@ Primary logging surface during a night. Must feel fast with minimal glances and 
 ## Watch MVP screens
 
 1. **Onboarding** — body weight, sex, short disclaimer + Accept (required before home; [003](../decisions/003-personalization-weight-sex.md))
-2. **Tonight (home)** — large labeled Estimate; when logs exist: **metabolism remaining time** (e.g. `Est. ~2h 10m left`), tappable summary (`N drinks · X g left` → Session drinks), preset list; empty state: “Tap a drink to start the night” ([008](../decisions/008-fifo-remaining-alcohol.md))
-3. **Session drinks** — per-drink list (newest first): time, name, original → remaining grams (1 decimal), progress bar; caption “Remaining is an estimate”; Disclaimer link
-4. **Disclaimer** — full disclaimer text
-5. **Session menu** — Undo last log, End night, Edit profile ([004](../decisions/004-session-autostart-manual-end.md))
+2. **Drink picker** — grid of large tiles; first screen of a new night, later behind “Other Drink”
+3. **Tonight (home)** — large Estimate in ‰, time to clear, “Another …” and “Other Drink”; Undo for 5 seconds after a log ([014](../decisions/014-watch-home-redesign.md))
+4. **Tonight’s drinks** — per-drink list (newest first) with remaining grams, Undo Last Drink, About the Estimate, End Night with confirmation ([008](../decisions/008-fifo-remaining-alcohol.md), [004](../decisions/004-session-autostart-manual-end.md))
+5. **About the Estimate** — full [disclaimer](../concepts/disclaimer.md) text, plus read-only weight and sex
 
 ## Jobs to be done
 
 1. Tap a [drink type](../concepts/drink-type.md) preset to log into the active [session](../concepts/session.md) (first log auto-starts the session)
 2. Show the live [BAC estimate](../concepts/bac-estimate.md) (see [Disclaimer](../concepts/disclaimer.md))
-3. Undo last log or end the night from the session menu
+3. Undo from home, or undo and end the night from the drink list
 
 ## UX principles
 

@@ -1,0 +1,66 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Beer" : {
+      "localizations" : {
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sör"
+          }
+        }
+      }
+    },
+    "Female" : {
+      "localizations" : {
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nő"
+          }
+        }
+      }
+    },
+    "Male" : {
+      "localizations" : {
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Férfi"
+          }
+        }
+      }
+    },
+    "Shot" : {
+      "localizations" : {
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feles"
+          }
+        }
+      }
+    },
+    "Soft drink" : {
+      "localizations" : {
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Üdítő"
+          }
+        }
+      }
+    },
+    "Wine" : {
+      "localizations" : {
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bor"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

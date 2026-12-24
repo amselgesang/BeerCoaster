@@ -14,6 +14,11 @@ public enum AlcoholMath {
         return beta * (bodyWeightGrams * r) / 100.0
     }
 
+    /// Converts the internal percent-style value to per mille (‰) for display.
+    public static func perMille(fromGramsPerDl value: Double) -> Double {
+        value * 10
+    }
+
     public static func alcoholGrams(volumeMl: Double, abvPercent: Double) -> Double {
         volumeMl * (abvPercent / 100.0) * ethanolDensityGramsPerMl
     }

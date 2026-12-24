@@ -48,7 +48,7 @@ struct StatsView: View {
                     Spacer()
                 } else {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(String(format: "%.1f g", summary.totalGrams))
+                        Text("\(summary.totalGrams.formatted(.number.precision(.fractionLength(1)))) g")
                             .font(.largeTitle.bold())
                         Text("\(summary.drinkCount) drinks")
                             .font(.subheadline)

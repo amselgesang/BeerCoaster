@@ -58,10 +58,12 @@ final class NightStore {
     func undoLastLog() {
         guard let session = activeSession() else { return }
         guard let last = session.logs.max(by: { $0.loggedAt < $1.loggedAt }) else { return }
+        // Read before deleting: a deleted model must not be accessed after the save.
+        let deletedId = last.id
         context.delete(last)
         session.updatedAt = .now
         try? context.save()
-        onDeleteDrinkLog?(last.id)
+        onDeleteDrinkLog?(deletedId)
         onChange?()
     }
 

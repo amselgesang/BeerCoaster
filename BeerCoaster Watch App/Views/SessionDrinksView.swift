@@ -3,70 +3,81 @@ import SwiftData
 import BeerCoasterCore
 
 struct SessionDrinksView: View {
-    @Query(
-        filter: #Predicate<DrinkType> { $0.deletedAt == nil },
-        sort: \DrinkType.sortOrder
-    ) private var drinkTypes: [DrinkType]
+    @Environment(\.dismiss) private var dismiss
+    /// Includes deleted types, so a drink that was removed on the iPhone keeps its name here.
+    @Query private var drinkTypes: [DrinkType]
+    @State private var isConfirmingEnd = false
+
     let store: NightStore
     @Binding var now: Date
+    let onEndNight: () -> Void
 
     var body: some View {
-        let meta = currentMetabolism()
         List {
-            Section {
-                Text("Remaining is an estimate")
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
-                if let meta {
-                    Text(DurationFormat.metabolismClearLabel(hours: meta.remainingMetabolismHours))
-                        .font(.caption)
-                }
-                NavigationLink("Disclaimer") {
-                    DisclaimerView()
+            if let status = store.status(at: now, drinkTypes: drinkTypes) {
+                Section {
+                    ForEach(status.metabolism.rowsNewestFirst, id: \.id) { row in
+                        drinkRow(row)
+                    }
+                } footer: {
+                    Text("Remaining grams are an estimate.")
                 }
             }
-            Section("Drinks") {
-                if let meta {
-                    ForEach(meta.rowsNewestFirst, id: \.id) { row in
-                        VStack(alignment: .leading, spacing: 4) {
-                            HStack {
-                                Text(row.loggedAt, style: .time)
-                                Text(row.name)
-                                Spacer()
-                            }
-                            .font(.caption)
-                            Text(String(format: "%.1f → %.1f g", row.originalGrams, row.remainingGrams))
-                                .font(.caption2)
-                                .foregroundStyle(.secondary)
-                            ProgressView(value: row.fractionRemaining)
-                        }
-                    }
-                } else {
-                    Text("No drinks yet")
-                        .font(.caption2)
+            Section {
+                Button("Undo Last Drink", systemImage: "arrow.uturn.backward", action: undo)
+                NavigationLink(value: NightRoute.info) {
+                    Label("About the Estimate", systemImage: "info.circle")
+                }
+            }
+            Section {
+                Button("End Night", systemImage: "moon.zzz", role: .destructive) {
+                    isConfirmingEnd = true
                 }
             }
         }
-        .navigationTitle("Session drinks")
+        .navigationTitle("\(store.tonightDrinkCount) drinks")
         .onAppear { now = Date() }
+        .confirmationDialog("End the night?", isPresented: $isConfirmingEnd, titleVisibility: .visible) {
+            Button("End Night", role: .destructive) {
+                store.endNight()
+                now = Date()
+                onEndNight()
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("The next drink starts a new night, and the estimate starts again from zero.")
+        }
     }
 
-    private func currentMetabolism() -> SessionMetabolismResult? {
-        guard let session = store.activeSession(), let profile = store.profile(), !session.logs.isEmpty else { return nil }
-        let typesById = Dictionary(uniqueKeysWithValues: drinkTypes.map { ($0.id, $0) })
-        let snapshots = session.logs.map { log in
-            DrinkAlcoholSnapshot(
-                id: log.id,
-                loggedAt: log.loggedAt,
-                alcoholGrams: log.alcoholGrams,
-                name: typesById[log.drinkTypeId]?.name ?? "Drink"
-            )
+    private func drinkRow(_ row: SessionDrinkRemaining) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack {
+                Text(row.name)
+                    .font(.headline)
+                    .lineLimit(1)
+                Spacer()
+                Text(row.loggedAt, style: .time)
+                    .foregroundStyle(.secondary)
+            }
+            if row.originalGrams > 0 {
+                HStack(spacing: 8) {
+                    ProgressView(value: min(1, max(0, row.fractionRemaining)))
+                        .tint(.accentAmber)
+                        .accessibilityHidden(true)
+                    Text("\(row.remainingGrams.formatted(.number.precision(.fractionLength(0)))) g left")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .fixedSize()
+                }
+            }
         }
-        return SessionMetabolism.compute(
-            drinks: snapshots,
-            bodyWeightKg: profile.bodyWeightKg,
-            r: profile.sex.distributionRatio,
-            at: now
-        )
+        .padding(.vertical, 2)
+        .accessibilityElement(children: .combine)
+    }
+
+    private func undo() {
+        store.undoLastLog()
+        now = Date()
+        if store.tonightDrinkCount == 0 { dismiss() }
     }
 }

@@ -39,7 +39,7 @@ struct DrinkTypesView: View {
                                 editingType = type
                             } label: {
                                 VStack(alignment: .leading, spacing: 2) {
-                                    Text(type.name)
+                                    Text(type.displayName)
                                         .foregroundStyle(.primary)
                                     Text("\(formatted(type.volumeMl)) ml · \(formatted(type.abvPercent))% ABV")
                                         .font(.caption)
@@ -71,9 +71,7 @@ struct DrinkTypesView: View {
     }
 
     private func formatted(_ value: Double) -> String {
-        value.truncatingRemainder(dividingBy: 1) == 0
-            ? String(Int(value))
-            : String(format: "%.1f", value)
+        value.formatted(.number.precision(.fractionLength(0...1)))
     }
 
     private func delete(at offsets: IndexSet) {

@@ -40,7 +40,7 @@ struct BeerCoasterApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView(store: nightStore)
-                .tint(Color(red: 0.91, green: 0.66, blue: 0.22))
+                .tint(.accentAmber)
         }
         .modelContainer(container)
     }

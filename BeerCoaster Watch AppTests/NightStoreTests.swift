@@ -193,4 +193,28 @@ struct NightStoreTests {
 
         #expect(abs(store.currentEstimate(at: t.addingTimeInterval(3 * 3600)) - 0.0414) < 0.001)
     }
+
+    @Test func statusOffersTheLastDrinkAgain() throws {
+        let (store, context) = try makeStore(profile: UserProfile(bodyWeightKg: 70, sex: .male))
+        let types = try context.fetch(FetchDescriptor<DrinkType>())
+        let beer = try #require(types.first { $0.name == "Beer" })
+        let wine = try #require(types.first { $0.name == "Wine" })
+        let t = Date(timeIntervalSince1970: 1_000_000)
+        #expect(store.status(at: t, drinkTypes: types) == nil)
+
+        store.log(drink: beer, at: t)
+        store.log(drink: wine, at: t.addingTimeInterval(60))
+        #expect(store.status(at: t.addingTimeInterval(60), drinkTypes: types)?.lastDrink?.id == wine.id)
+
+        wine.deletedAt = t
+        #expect(store.status(at: t.addingTimeInterval(60), drinkTypes: types)?.lastDrink == nil)
+    }
+
+    @Test func statusIsNilAgainAfterUndoingTheOnlyDrink() throws {
+        let (store, context) = try makeStore(profile: UserProfile(bodyWeightKg: 70, sex: .male))
+        let types = try context.fetch(FetchDescriptor<DrinkType>())
+        store.log(drink: try #require(types.first))
+        store.undoLastLog()
+        #expect(store.status(at: .now, drinkTypes: types) == nil)
+    }
 }
