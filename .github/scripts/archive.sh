@@ -27,3 +27,11 @@ for bundle in "$app" "$watch"; do
     exit 1
   }
 done
+
+# App Store Connect rejects an app that runs on iPad without these keys.
+for key in UILaunchScreen "UISupportedInterfaceOrientations~ipad"; do
+  /usr/libexec/PlistBuddy -c "Print :$key" "$app/Info.plist" || {
+    echo "::error::$key is missing from the iPhone app"
+    exit 1
+  }
+done
