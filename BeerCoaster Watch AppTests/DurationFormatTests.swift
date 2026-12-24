@@ -13,6 +13,7 @@ struct DurationFormatTests {
     }
 
     @Test func clearedHasNoNumber() {
-        #expect(!DurationFormat.clearLabel(hours: 0).contains(where: \.isNumber))
+        let hasNumber = DurationFormat.clearLabel(hours: 0).contains { $0.isNumber }
+        #expect(!hasNumber)
     }
 }
