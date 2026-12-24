@@ -20,15 +20,20 @@ struct OnboardingView: View {
                     }
                 }
                 Section {
-                    Text("Estimates are not medical or legal advice.")
-                        .font(.caption2)
-                        .foregroundStyle(.secondary)
-                    NavigationLink("Read disclaimer") {
+                    Text("Never use the estimate to decide whether you can drive. It is not medical or legal advice.")
+                        .font(.footnote)
+                    NavigationLink("About the Estimate") {
                         DisclaimerView()
                     }
-                    Button("Accept & Continue") {
-                        accept()
-                    }
+                }
+                Section {
+                    Button("Accept & Continue", action: accept)
+                        .buttonStyle(.borderedProminent)
+                        .accessibilityIdentifier("onboarding.accept")
+                        .foregroundStyle(.black)
+                        .listRowBackground(Color.clear)
+                        .listRowInsets(EdgeInsets())
+                        .frame(maxWidth: .infinity)
                 }
             }
             .navigationTitle("BeerCoaster")

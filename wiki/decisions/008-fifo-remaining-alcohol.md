@@ -1,7 +1,7 @@
 ---
 title: "ADR 008: FIFO remaining alcohol"
 type: decision
-updated: 2026-07-29
+updated: 2026-12-24
 sources: []
 ---
 
@@ -13,13 +13,13 @@ Accepted (2026-07-29)
 
 ## Context
 
-Users want to see how each logged drink’s alcohol is estimated to clear over time, plus a **time to clear** signal on Tonight. The headline [BAC estimate](../concepts/bac-estimate.md) uses a single Widmark pass over the whole [session](../concepts/session.md); remaining grams need a separate, educational breakdown that reuses the same β, weight, and *r*.
+Users want to see how each logged drink’s alcohol is estimated to clear over time, plus a **time to clear** signal on Tonight. The headline [BAC estimate](../concepts/bac-estimate.md) originally used a single Widmark pass over the whole [session](../concepts/session.md); remaining grams need a separate, educational breakdown that reuses the same β, weight, and *r*.
 
 ## Decision
 
 - **Remaining model:** FIFO burn — oldest drink first; constant grams/hour derived from β (see [Alcohol math](../systems/alcohol-math.md)).
-- **Session Estimate %:** **Unchanged** — sum of `alcoholGrams` and one β × hours from earliest log ([001](../decisions/001-bac-as-estimate.md)).
-- **Metabolism time on Tonight:** `totalRemainingGrams / gramsPerHour`; display e.g. `Est. ~2h 10m left` or `Clear` when zero. If Estimate is 0 while grams remain, show caption “Logged drinks still clearing”.
+- **Session Estimate %:** derived from total FIFO remaining grams ([001](../decisions/001-bac-as-estimate.md)). _Amended 2026-12-24:_ the original single pass from the earliest log showed 0 after a soft drink or a cleared gap.
+- **Metabolism time on Tonight:** `totalRemainingGrams / gramsPerHour`; display e.g. `Est. ~2h 10m left` or `Clear` when zero.
 - **Session drinks Disclaimer:** link to Disclaimer from the detail screen header.
 - **UI:** Summary on Tonight (metabolism time + tappable drink count / grams left); full **Session drinks** detail list on [Watch app](../platforms/watch-app.md) — newest first rows, FIFO compute oldest first.
 - **Refresh:** Single shared `now` on Tonight — every **3 minutes** while session active, plus immediately on log / undo / end and on appear. Estimate % and remaining stay in sync.

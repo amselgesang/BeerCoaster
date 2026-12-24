@@ -1,7 +1,7 @@
 ---
 title: Alcohol math
 type: system
-updated: 2026-07-30
+updated: 2026-12-24
 sources:
   - raw/product-brief.md
 ---
@@ -51,14 +51,14 @@ Decision: [012 — Instant absorption](../decisions/012-instant-absorption.md). 
 
 For the active [session](../concepts/session.md):
 
-1. Sum `alcoholGrams` across all logs.
-2. Let `start` = earliest `loggedAt` among those logs (fallback: `startedAt`).
-3. Apply the Widmark formula **once** with `hours` = elapsed time from `start` to “now”.
-4. Clamp the result to **≥ 0** (single clamp at the end).
+1. Compute `totalRemainingGrams` at “now” with the FIFO model below.
+2. Convert those grams with the Widmark formula, with `hours` = 0 (elimination is already applied).
+
+Elimination therefore only runs while there is alcohol left. Soft drinks and cleared gaps do not lower the estimate of a later drink. Without such gaps the result equals a single Widmark pass from the first log.
 
 Do **not** sum per-drink BAC estimates with separate β × hours per log — that applies elimination multiple times and understates the session estimate.
 
-Decision: [008 — FIFO remaining alcohol](../decisions/008-fifo-remaining-alcohol.md). The headline session **Estimate %** uses this aggregation only; remaining grams and metabolism time are a separate breakdown below.
+Decision: [008 — FIFO remaining alcohol](../decisions/008-fifo-remaining-alcohol.md). The headline session **Estimate %**, remaining grams and metabolism time all come from the same FIFO model.
 
 Watch refreshes Estimate on appear and every **3 minutes** while a session is active, plus immediately when logs change; SwiftData `@Query` also refreshes on log mutations.
 
@@ -92,4 +92,4 @@ Also compute:
 
 Display metabolism time compactly on Watch (e.g. `~2h 10m`; omit hours if under 1h; `Clear` / `0m` when remaining is 0). UI lists drinks **newest first**; FIFO compute order is oldest first.
 
-Remaining grams and metabolism time are **estimates** — same β/*r*/weight as the session Estimate, but a different model (FIFO grams vs single-pass Widmark BAC). See [Disclaimer](../concepts/disclaimer.md).
+Remaining grams and metabolism time are **estimates** — same β/*r*/weight and the same FIFO model as the session Estimate. See [Disclaimer](../concepts/disclaimer.md).

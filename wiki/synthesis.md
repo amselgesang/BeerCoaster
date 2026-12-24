@@ -1,7 +1,7 @@
 ---
 title: Synthesis
 type: hub
-updated: 2026-07-30
+updated: 2026-12-24
 sources:
   - raw/product-brief.md
 ---
@@ -30,7 +30,7 @@ BeerCoaster optimizes for **ergonomic logging on the wrist** and **catalog + sta
 - [Default drink presets](decisions/005-default-drink-presets.md) — beer, wine, shot, soft drink
 - [Statistics in pure alcohol grams](decisions/006-stats-alcohol-grams.md) — forward-looking iPhone metric
 - [Photos iPhone-only](decisions/007-photos-iphone-only.md) — Watch text-only MVP; no photos
-- [FIFO remaining alcohol](decisions/008-fifo-remaining-alcohol.md) — per-drink remaining grams + Tonight clear time; session Estimate formula unchanged; 3-minute shared refresh
+- [FIFO remaining alcohol](decisions/008-fifo-remaining-alcohol.md) — per-drink remaining grams + Tonight clear time; session Estimate uses the same remaining grams; 3-minute shared refresh
 - [App Group shared store](decisions/009-app-group-shared-store.md) — `group.eu.tamascom.concepts.BeerCoaster` + `BeerCoasterCore`; per-device store; Watch legacy migration; does not sync across devices
 - [Stats windows and inclusion](decisions/010-stats-windows-and-inclusion.md) — calendar default, rolling toggle; include by `loggedAt`
 - [Stats first UI](decisions/011-stats-first-ui.md) — totals + one daily bar chart; queries in Core

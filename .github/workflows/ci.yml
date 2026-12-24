@@ -1,0 +1,79 @@
+name: Build and test
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  core:
+    name: Core package tests
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - run: xcodebuild -version
+      - run: swift test --package-path Packages/BeerCoasterCore
+
+  watch:
+    name: Watch app build and tests
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - name: Pick a Watch simulator
+        run: |
+          xcodebuild -version
+          xcrun simctl list devices available | grep -E "^--|Apple Watch" || true
+          UDID=$(xcrun simctl list devices available --json | jq -r '
+            [.devices | to_entries[] | select(.key | contains("watchOS"))]
+            | sort_by(.key | capture("watchOS-(?<v>[0-9-]+)").v | split("-") | map(tonumber))
+            | last | .value[0].udid')
+          test -n "$UDID" && test "$UDID" != null
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+      - name: Build and run unit tests
+        run: |
+          set -o pipefail
+          xcodebuild test \
+            -project BeerCoaster.xcodeproj \
+            -scheme "BeerCoaster Watch App" \
+            -destination "platform=watchOS Simulator,id=$UDID" \
+            -only-testing:"BeerCoaster Watch AppTests" \
+            -parallel-testing-enabled NO \
+            CODE_SIGN_IDENTITY=- | tee watch.log | grep -E "error:|warning: .*(deprecated|concurrency)|✔|✘|Test (run|case|Suite)|\*\* " 
+      - name: Show the end of the log on failure
+        if: failure()
+        run: tail -n 150 watch.log
+
+  phone:
+    name: iPhone app build
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project BeerCoaster.xcodeproj \
+            -scheme BeerCoaster \
+            -destination "generic/platform=iOS Simulator" \
+            CODE_SIGN_IDENTITY=- | tee phone.log | grep -E "error:|\*\* "
+      - name: Show the end of the log on failure
+        if: failure()
+        run: tail -n 150 phone.log
+
+  archive:
+    name: Release archive
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - run: .github/scripts/archive.sh "$RUNNER_TEMP/BeerCoaster.xcarchive" 1

@@ -1,7 +1,7 @@
 ---
 title: "ADR 005: Default drink presets"
 type: decision
-updated: 2026-07-29
+updated: 2026-12-24
 sources: []
 ---
 
@@ -25,6 +25,8 @@ Seed four presets on first launch if the catalog is empty:
 | Wine | 150 ml | 12% |
 | Shot | 40 ml | 40% |
 | Soft drink | 330 ml | 0% |
+
+_Amended 2026-12-24:_ Watch **and** iPhone seed the same presets with fixed IDs, and the Watch ignores an empty iPhone catalog, so the first sync no longer removes the Watch presets.
 
 Presets are marked `isPreset: true` with a stable `sortOrder`. Soft drink logs **0 g** alcohol and does not raise the estimate. Watch MVP has **no custom drink-type editor**; catalog CRUD defers to a later iPhone slice.
 

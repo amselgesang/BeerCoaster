@@ -194,4 +194,26 @@ struct SyncMergeTests {
         #expect(state.drinkTypes[keepId] != nil)
         #expect(state.drinkTypes[orphanId] == nil)
     }
+
+    @Test func watchKeepsCatalogWhenIphoneSendsEmptyCatalog() {
+        var state = LocalSyncState()
+        let beerId = UUID()
+        state.drinkTypes[beerId] = DrinkTypeDTO(
+            id: beerId, name: "Beer", abvPercent: 5, volumeMl: 500,
+            isPreset: true, sortOrder: 0, updatedAt: t0, deletedAt: nil
+        )
+        let snap = SyncSnapshot(
+            schemaVersion: 1,
+            sentAt: t1,
+            source: .iphone,
+            drinkTypes: [],
+            userProfile: nil,
+            sessions: nil,
+            drinkLogs: nil,
+            deletedSessionIds: nil,
+            deletedDrinkLogIds: nil
+        )
+        SyncMerge.apply(snap, to: &state, localRole: .watch)
+        #expect(state.drinkTypes[beerId] != nil)
+    }
 }

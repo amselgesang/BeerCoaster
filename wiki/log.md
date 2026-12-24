@@ -1,7 +1,7 @@
 ---
 title: Log
 type: hub
-updated: 2026-07-30
+updated: 2026-12-24
 sources: []
 ---
 
@@ -85,3 +85,15 @@ Append-only record of wiki operations.
 - Renamed product, bundle IDs, App Group, package `BeerCoasterCore`, Xcode targets, and documentation
 - App Group data not migrated (clean reset)
 - Source: design `docs/superpowers/specs/2026-07-30-beercoaster-rename-design.md`
+
+## [2026-12-24] lint | Estimate gap fix + first-sync preset loss
+
+- Amended: 008-fifo-remaining-alcohol — Estimate now comes from FIFO remaining grams
+- Amended: 005-default-drink-presets — both devices seed fixed-ID presets; empty iPhone catalog ignored by Watch
+- Updated: alcohol-math, synthesis
+
+## [2026-12-24] ingest | Watch home redesign + English/Hungarian
+
+- Decision: 014-watch-home-redesign
+- Updated: watch-app, index
+- Not yet verified on a Watch or simulator

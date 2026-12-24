@@ -15,8 +15,8 @@ public enum Sex: String, Codable, CaseIterable, Identifiable {
 
     public var displayName: String {
         switch self {
-        case .male: return "Male"
-        case .female: return "Female"
+        case .male: return String(localized: "Male", bundle: .module)
+        case .female: return String(localized: "Female", bundle: .module)
         }
     }
 }

@@ -22,7 +22,9 @@ public enum SyncMerge {
     }
 
     private static func applyDrinkTypes(_ incoming: [DrinkTypeDTO]?, to state: inout LocalSyncState) {
-        guard let incoming else { return }
+        // Deleted types travel as tombstones, so an empty catalog means the iPhone has not been
+        // set up yet, not that the user removed everything. Keep the Watch's presets.
+        guard let incoming, !incoming.isEmpty else { return }
         let incomingIds = Set(incoming.map(\.id))
         for dto in incoming {
             if let existing = state.drinkTypes[dto.id], dto.updatedAt < existing.updatedAt {

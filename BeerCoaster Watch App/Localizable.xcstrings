@@ -1,0 +1,366 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ g left" : {
+      "localizations" : {
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "még %@ g"
+          }
+        }
+      }
+    },
+    "%@ logged" : {
+      "localizations" : {
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ beírva"
+          }
+        }
+      }
+    },
+    "%@ ml · %@%%" : {
+      "localizations" : {
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ ml · %2$@%%"
+          }
+        }
+      }
+    },
+    "%lld drinks" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld drink"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld drinks"
+                }
+              }
+            }
+          }
+        },
+        "hu" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld ital"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld ital"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "About the Estimate" : {
+      "localizations" : {
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A becslésről"
+          }
+        }
+      }
+    },
+    "Accept & Continue" : {
+      "localizations" : {
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elfogadom"
+          }
+        }
+      }
+    },
+    "Another %@" : {
+      "localizations" : {
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Még egy %@"
+          }
+        }
+      }
+    },
+    "BeerCoaster" : {
+      "localizations" : {
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BeerCoaster"
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "localizations" : {
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mégse"
+          }
+        }
+      }
+    },
+    "Clear in ~%@ h" : {
+      "localizations" : {
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kiürül: kb. %@ óra"
+          }
+        }
+      }
+    },
+    "Clear in ~%lld min" : {
+      "localizations" : {
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kiürül: kb. %lld perc"
+          }
+        }
+      }
+    },
+    "Drink" : {
+      "localizations" : {
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ital"
+          }
+        }
+      }
+    },
+    "Drinks" : {
+      "localizations" : {
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Italok"
+          }
+        }
+      }
+    },
+    "Edit weight and sex on iPhone." : {
+      "localizations" : {
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A súlyt és a nemet az iPhone-on módosíthatod."
+          }
+        }
+      }
+    },
+    "End Night" : {
+      "localizations" : {
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este vége"
+          }
+        }
+      }
+    },
+    "End the night?" : {
+      "localizations" : {
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lezárod az estét?"
+          }
+        }
+      }
+    },
+    "Estimate" : {
+      "localizations" : {
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Becslés"
+          }
+        }
+      }
+    },
+    "Estimated clear" : {
+      "localizations" : {
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Becslés szerint kiürült"
+          }
+        }
+      }
+    },
+    "Food, medications, health, pace, and metabolism can make the real value higher or lower than shown." : {
+      "localizations" : {
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Az étel, a gyógyszerek, az egészségi állapot, az ivás tempója és az anyagcsere miatt a valódi érték magasabb vagy alacsonyabb is lehet."
+          }
+        }
+      }
+    },
+    "It is not medical or legal advice." : {
+      "localizations" : {
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nem orvosi vagy jogi tanács."
+          }
+        }
+      }
+    },
+    "Never use it to decide whether you can drive." : {
+      "localizations" : {
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soha ne ez alapján döntsd el, hogy vezethetsz-e."
+          }
+        }
+      }
+    },
+    "Never use the estimate to decide whether you can drive. It is not medical or legal advice." : {
+      "localizations" : {
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soha ne a becslés alapján döntsd el, hogy vezethetsz-e. Nem orvosi vagy jogi tanács."
+          }
+        }
+      }
+    },
+    "Other Drink" : {
+      "localizations" : {
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Más ital"
+          }
+        }
+      }
+    },
+    "Profile" : {
+      "localizations" : {
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profil"
+          }
+        }
+      }
+    },
+    "Remaining grams are an estimate." : {
+      "localizations" : {
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A hátralévő grammok becsült értékek."
+          }
+        }
+      }
+    },
+    "Sex" : {
+      "localizations" : {
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nem"
+          }
+        }
+      }
+    },
+    "Shows tonight’s drinks" : {
+      "localizations" : {
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Megmutatja a mai italokat"
+          }
+        }
+      }
+    },
+    "The next drink starts a new night, and the estimate starts again from zero." : {
+      "localizations" : {
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A következő ital új estét kezd, és a becslés újra nulláról indul."
+          }
+        }
+      }
+    },
+    "This is an estimate from the drinks you log and a simplified model. It is not a measurement." : {
+      "localizations" : {
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ez a szám a beírt italokból, egyszerűsített modellel készült becslés. Nem mérés."
+          }
+        }
+      }
+    },
+    "Undo" : {
+      "localizations" : {
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visszavonás"
+          }
+        }
+      }
+    },
+    "Undo Last Drink" : {
+      "localizations" : {
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utolsó ital visszavonása"
+          }
+        }
+      }
+    },
+    "Weight %lld kg" : {
+      "localizations" : {
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Súly: %lld kg"
+          }
+        }
+      }
+    },
+    "estimate" : {
+      "localizations" : {
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "becslés"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

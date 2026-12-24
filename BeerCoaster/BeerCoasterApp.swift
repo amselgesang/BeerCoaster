@@ -20,6 +20,9 @@ struct BeerCoasterApp: App {
         } catch {
             fatalError("Failed to create ModelContainer: \(error)")
         }
+        // Seed before the first sync so the iPhone never sends an empty catalog to the Watch.
+        PresetSeeder.seedIfNeeded(context: container.mainContext)
+        try? container.mainContext.save()
         syncService.start(context: container.mainContext)
     }
 

@@ -22,7 +22,7 @@ struct DrinkTypeEditView: View {
     init(drinkType: DrinkType) {
         self.drinkType = drinkType
         self.nextSortOrder = drinkType.sortOrder
-        _name = State(initialValue: drinkType.name)
+        _name = State(initialValue: drinkType.displayName)
         _abvPercent = State(initialValue: drinkType.abvPercent)
         _volumeMl = State(initialValue: drinkType.volumeMl)
     }
@@ -78,7 +78,10 @@ struct DrinkTypeEditView: View {
         let now = Date.now
         let trimmedName = name.trimmingCharacters(in: .whitespacesAndNewlines)
         if let drinkType {
-            drinkType.name = trimmedName
+            // Keep the stored preset name unless it was really changed, so it still follows the language.
+            if trimmedName != drinkType.displayName {
+                drinkType.name = trimmedName
+            }
             drinkType.abvPercent = abvPercent
             drinkType.volumeMl = volumeMl
             drinkType.updatedAt = now

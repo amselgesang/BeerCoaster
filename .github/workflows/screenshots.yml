@@ -1,0 +1,67 @@
+name: Watch screenshots
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "BeerCoaster Watch App/Views/**"
+      - "BeerCoaster Watch App/Localizable.xcstrings"
+      - "BeerCoaster Watch AppUITests/ScreenshotTests.swift"
+      - ".github/workflows/screenshots.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: screenshots-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  screenshots:
+    name: ${{ matrix.size }} ${{ matrix.language }}
+    runs-on: macos-26
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        size: [40mm, 46mm]
+        language: [en, hu]
+    steps:
+      - uses: actions/checkout@v5
+      - name: Pick a Watch simulator
+        env:
+          SIZE: ${{ matrix.size }}
+        run: |
+          UDID=$(xcrun simctl list devices available --json | jq -r --arg size "$SIZE" '
+            [.devices | to_entries[] | select(.key | contains("watchOS"))]
+            | sort_by(.key | capture("watchOS-(?<v>[0-9-]+)").v | split("-") | map(tonumber))
+            | last | [.value[] | select(.name | contains($size))][0].udid')
+          test -n "$UDID" && test "$UDID" != null
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+      - name: Walk through the app
+        env:
+          TEST_RUNNER_SCREENSHOT_LANGUAGE: ${{ matrix.language }}
+        run: |
+          set -o pipefail
+          xcodebuild test \
+            -project BeerCoaster.xcodeproj \
+            -scheme "BeerCoaster Watch App" \
+            -destination "platform=watchOS Simulator,id=$UDID" \
+            -only-testing:"BeerCoaster Watch AppUITests/ScreenshotTests" \
+            -parallel-testing-enabled NO \
+            -resultBundlePath result.xcresult \
+            CODE_SIGN_IDENTITY=- | grep -E "error:|Test Case|\*\* "
+      - name: Export the pictures
+        if: always()
+        run: |
+          xcrun xcresulttool export attachments --path result.xcresult --output-path raw
+          mkdir -p shots
+          jq -r '.[].attachments[] | [.exportedFileName, .suggestedHumanReadableName] | @tsv' raw/manifest.json |
+            while IFS=$'\t' read -r file name; do cp "raw/$file" "shots/$name"; done
+          ls shots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: watch-${{ matrix.size }}-${{ matrix.language }}
+          path: shots
+          retention-days: 14

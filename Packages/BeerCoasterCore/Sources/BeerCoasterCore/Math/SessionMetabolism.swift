@@ -113,6 +113,27 @@ public enum SessionMetabolism {
         return SessionMetabolismResult(rowsOldestFirst: rows, gramsPerHour: gramsPerHour)
     }
 
+    /// Blood-alcohol estimate (g/dL) from the grams still remaining at `at`.
+    ///
+    /// Elimination only runs while there is alcohol to eliminate, so soft drinks and
+    /// already-cleared gaps between drinks never reduce the estimate of a later drink.
+    public static func estimatedBACgPerDl(
+        drinks: [DrinkAlcoholSnapshot],
+        bodyWeightKg: Double,
+        r: Double,
+        at: Date,
+        beta: Double = AlcoholMath.eliminationRateBeta
+    ) -> Double {
+        let result = compute(drinks: drinks, bodyWeightKg: bodyWeightKg, r: r, at: at, beta: beta)
+        return AlcoholMath.estimatedBACgPerDl(
+            alcoholGrams: result.totalRemainingGrams,
+            bodyWeightKg: bodyWeightKg,
+            r: r,
+            hoursElapsed: 0,
+            beta: beta
+        )
+    }
+
     private static func applyBurn(_ burn: Double, to remaining: inout [Double], onlyFirst: Int) {
         var left = burn
         let end = min(onlyFirst, remaining.count)

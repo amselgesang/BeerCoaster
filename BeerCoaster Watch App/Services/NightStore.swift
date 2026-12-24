@@ -58,10 +58,12 @@ final class NightStore {
     func undoLastLog() {
         guard let session = activeSession() else { return }
         guard let last = session.logs.max(by: { $0.loggedAt < $1.loggedAt }) else { return }
+        // Read before deleting: a deleted model must not be accessed after the save.
+        let deletedId = last.id
         context.delete(last)
         session.updatedAt = .now
         try? context.save()
-        onDeleteDrinkLog?(last.id)
+        onDeleteDrinkLog?(deletedId)
         onChange?()
     }
 
@@ -73,17 +75,17 @@ final class NightStore {
         onChange?()
     }
 
-    /// Session-level Widmark estimate: sum `alcoholGrams`, eliminate once from earliest log time to `at`, clamp once.
+    /// Session-level Widmark estimate, based on the grams still remaining at `date`.
     func currentEstimate(at date: Date = .now) -> Double {
         guard let profile = profile(), let session = activeSession(), !session.logs.isEmpty else { return 0 }
-        let totalGrams = session.logs.reduce(0) { $0 + $1.alcoholGrams }
-        let start = session.logs.map(\.loggedAt).min() ?? session.startedAt
-        let hours = max(0, date.timeIntervalSince(start) / 3600.0)
-        return AlcoholMath.estimatedBACgPerDl(
-            alcoholGrams: totalGrams,
+        let drinks = session.logs.map { log in
+            DrinkAlcoholSnapshot(id: log.id, loggedAt: log.loggedAt, alcoholGrams: log.alcoholGrams, name: "")
+        }
+        return SessionMetabolism.estimatedBACgPerDl(
+            drinks: drinks,
             bodyWeightKg: profile.bodyWeightKg,
             r: profile.sex.distributionRatio,
-            hoursElapsed: hours
+            at: date
         )
     }
 }
