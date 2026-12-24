@@ -69,4 +69,34 @@ struct SessionMetabolismTests {
         #expect(byId[a]!.remainingGrams == 0) // 1g cleared in first hour (rate 7.14)
         #expect(abs(byId[b]!.remainingGrams - 10) < 0.01) // not yet burned at the instant B is logged
     }
+
+    private func estimate(_ drinks: [(hours: Double, grams: Double)], atHours: Double) -> Double {
+        SessionMetabolism.estimatedBACgPerDl(
+            drinks: drinks.map {
+                DrinkAlcoholSnapshot(id: UUID(), loggedAt: t0.addingTimeInterval($0.hours * 3600), alcoholGrams: $0.grams, name: "")
+            },
+            bodyWeightKg: 70,
+            r: 0.68,
+            at: t0.addingTimeInterval(atHours * 3600)
+        )
+    }
+
+    private var freshBeer: Double {
+        AlcoholMath.estimatedBACgPerDl(alcoholGrams: 19.725, bodyWeightKg: 70, r: 0.68, hoursElapsed: 0)
+    }
+
+    @Test func earlierSoftDrinkDoesNotLowerEstimate() {
+        #expect(abs(estimate([(0, 0), (3, 19.725)], atHours: 3) - freshBeer) < 0.0001)
+    }
+
+    @Test func clearedGapDoesNotLowerEstimateOfLaterDrink() {
+        #expect(abs(estimate([(0, 19.725), (6, 19.725)], atHours: 6) - freshBeer) < 0.0001)
+        // Night never ended: next day's beer still counts in full.
+        #expect(abs(estimate([(0, 19.725), (24, 19.725)], atHours: 24) - freshBeer) < 0.0001)
+    }
+
+    @Test func estimateMatchesSinglePassWidmarkWithoutGaps() {
+        let expected = AlcoholMath.estimatedBACgPerDl(alcoholGrams: 3 * 19.725, bodyWeightKg: 70, r: 0.68, hoursElapsed: 3)
+        #expect(abs(estimate([(0, 19.725), (1, 19.725), (2, 19.725)], atHours: 3) - expected) < 0.0001)
+    }
 }

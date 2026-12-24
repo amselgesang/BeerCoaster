@@ -181,4 +181,16 @@ struct NightStoreTests {
         #expect(estimate > 0.01)
         #expect(abs(estimate - 0.162) < 0.01)
     }
+
+    @Test func softDrinkFirstDoesNotHideLaterBeer() throws {
+        let (store, context) = try makeStore(profile: UserProfile(bodyWeightKg: 70, sex: .male))
+        let types = try context.fetch(FetchDescriptor<DrinkType>())
+        let soft = try #require(types.first { $0.name == "Soft drink" })
+        let beer = try #require(types.first { $0.name == "Beer" })
+        let t = Date(timeIntervalSince1970: 1_000_000)
+        store.log(drink: soft, at: t)
+        store.log(drink: beer, at: t.addingTimeInterval(3 * 3600))
+
+        #expect(abs(store.currentEstimate(at: t.addingTimeInterval(3 * 3600)) - 0.0414) < 0.001)
+    }
 }

@@ -41,11 +41,6 @@ struct TonightView: View {
                                     Text(DurationFormat.metabolismClearLabel(hours: meta.remainingMetabolismHours))
                                         .font(.caption)
                                         .foregroundStyle(.secondary)
-                                    if store.currentEstimate(at: displayNow) == 0, meta.totalRemainingGrams > 0.05 {
-                                        Text("Logged drinks still clearing")
-                                            .font(.caption2)
-                                            .foregroundStyle(.secondary)
-                                    }
                                     NavigationLink {
                                         SessionDrinksView(store: store, now: $now)
                                     } label: {
