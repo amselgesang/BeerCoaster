@@ -1,0 +1,73 @@
+name: Upload to TestFlight
+
+# Started by hand only, and only from main. The key is a secret of the "testflight" environment.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: testflight
+
+jobs:
+  upload:
+    if: github.ref == 'refs/heads/main'
+    runs-on: macos-26
+    environment: testflight
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Archive
+        run: |
+          # Date and time in UTC, so every upload gets a higher number than the last one.
+          build="$(date -u +%Y%m%d).$((10#$(date -u +%H%M)))"
+          echo "Build number: $build" | tee -a "$GITHUB_STEP_SUMMARY"
+          .github/scripts/archive.sh "$RUNNER_TEMP/BeerCoaster.xcarchive" "$build"
+
+      - name: Sign and upload
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          for name in ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8; do
+            [ -n "${!name}" ] || { echo "::error::Secret $name is missing from the testflight environment"; exit 1; }
+          done
+          key="$RUNNER_TEMP/AuthKey.p8"
+          trap 'rm -f "$key"' EXIT
+          (umask 077; printf '%s\n' "$ASC_KEY_P8" > "$key")
+
+          export_archive() {
+            cat > "$RUNNER_TEMP/export.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>$1</string>
+            <key>teamID</key><string>Z4JDQGR29E</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict></plist>
+          PLIST
+            xcodebuild -exportArchive \
+              -archivePath "$RUNNER_TEMP/BeerCoaster.xcarchive" \
+              -exportPath "$RUNNER_TEMP/$1" \
+              -exportOptionsPlist "$RUNNER_TEMP/export.plist" \
+              -allowProvisioningUpdates \
+              -authenticationKeyPath "$key" \
+              -authenticationKeyID "$ASC_KEY_ID" \
+              -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+          }
+
+          # Sign to a local file first and check it, so a build without shared storage is never uploaded.
+          export_archive export
+          unzip -q "$RUNNER_TEMP"/export/*.ipa -d "$RUNNER_TEMP/ipa"
+          for app in "$RUNNER_TEMP/ipa/Payload/BeerCoaster.app" "$RUNNER_TEMP/ipa/Payload/BeerCoaster.app/Watch/BeerCoaster Watch App.app"; do
+            codesign -d --entitlements - --xml "$app" 2>/dev/null | grep -q "group.eu.tamascom.concepts.BeerCoaster" || {
+              echo "::error::The App Group entitlement is missing from $app"
+              exit 1
+            }
+          done
+          export_archive upload

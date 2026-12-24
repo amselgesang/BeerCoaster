@@ -69,3 +69,11 @@ jobs:
       - name: Show the end of the log on failure
         if: failure()
         run: tail -n 150 phone.log
+
+  archive:
+    name: Release archive
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - run: .github/scripts/archive.sh "$RUNNER_TEMP/BeerCoaster.xcarchive" 1
