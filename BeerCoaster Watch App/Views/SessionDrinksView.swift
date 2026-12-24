@@ -28,11 +28,13 @@ struct SessionDrinksView: View {
                 NavigationLink(value: NightRoute.info) {
                     Label("About the Estimate", systemImage: "info.circle")
                 }
+                .accessibilityIdentifier("drinks.info")
             }
             Section {
                 Button("End Night", systemImage: "moon.zzz", role: .destructive) {
                     isConfirmingEnd = true
                 }
+                .accessibilityIdentifier("drinks.end")
             }
         }
         .navigationTitle("\(store.tonightDrinkCount) drinks")

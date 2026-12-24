@@ -85,6 +85,7 @@ struct TonightView: View {
                 estimate(status)
             }
             .buttonStyle(.plain)
+            .accessibilityIdentifier("home.estimate")
             .accessibilityHint("Shows tonight\u{2019}s drinks")
 
             Spacer(minLength: 0)
@@ -102,6 +103,7 @@ struct TonightView: View {
                     buttonLabel("Undo")
                 }
                 .buttonStyle(HomeButtonStyle(isPrimary: false))
+                .accessibilityIdentifier("home.undo")
             } else {
                 if let last = status.lastDrink {
                     Button {
@@ -117,6 +119,7 @@ struct TonightView: View {
                     buttonLabel("Other Drink")
                 }
                 .buttonStyle(HomeButtonStyle(isPrimary: status.lastDrink == nil))
+                .accessibilityIdentifier("home.other")
             }
         }
     }

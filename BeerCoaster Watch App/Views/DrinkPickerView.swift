@@ -39,6 +39,7 @@ struct DrinkPickerView: View {
                         .contentShape(RoundedRectangle(cornerRadius: 20))
                     }
                     .buttonStyle(.plain)
+                    .accessibilityIdentifier("drink.\(drink.name)")
                 }
             }
         }

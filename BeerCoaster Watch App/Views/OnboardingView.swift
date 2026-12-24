@@ -29,6 +29,7 @@ struct OnboardingView: View {
                 Section {
                     Button("Accept & Continue", action: accept)
                         .buttonStyle(.borderedProminent)
+                        .accessibilityIdentifier("onboarding.accept")
                         .foregroundStyle(.black)
                         .listRowBackground(Color.clear)
                         .listRowInsets(EdgeInsets())
