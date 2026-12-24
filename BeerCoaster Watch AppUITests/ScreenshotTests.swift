@@ -11,6 +11,10 @@ final class ScreenshotTests: XCTestCase {
 
     @MainActor
     func testScreens() {
+        // `-testLanguage` does not reach the Watch app, so the language is passed on explicitly.
+        if let language = ProcessInfo.processInfo.environment["SCREENSHOT_LANGUAGE"] {
+            app.launchArguments += ["-AppleLanguages", "(\(language))", "-AppleLocale", language]
+        }
         app.launch()
 
         let accept = app.buttons["onboarding.accept"]

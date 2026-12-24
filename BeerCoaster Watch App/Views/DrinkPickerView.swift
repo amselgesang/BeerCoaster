@@ -34,7 +34,7 @@ struct DrinkPickerView: View {
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
                         .padding(.horizontal, 4)
-                        .frame(maxWidth: .infinity, minHeight: 78)
+                        .frame(maxWidth: .infinity, minHeight: 70)
                         .background(.quaternary, in: RoundedRectangle(cornerRadius: 20))
                         .contentShape(RoundedRectangle(cornerRadius: 20))
                     }

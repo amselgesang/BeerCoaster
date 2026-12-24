@@ -33,7 +33,10 @@ struct TonightView: View {
                             ToolbarItem(placement: .topBarLeading) {
                                 NavigationLink(value: NightRoute.info) {
                                     Label("About the Estimate", systemImage: "info")
+                                        .foregroundStyle(.white)
                                 }
+                                // The app tint would fill the whole button and hide the icon.
+                                .tint(Color.white.opacity(0.2))
                             }
                         }
                 }
@@ -71,18 +74,19 @@ struct TonightView: View {
     // MARK: - Home
 
     private func home(_ status: NightStatus) -> some View {
-        // Falls back to scrolling on small watches and with large text sizes.
+        // Tighter on small watches; scrolls only with large text sizes. No title, because the
+        // estimate needs the space next to the clock.
         ViewThatFits(in: .vertical) {
-            homeContent(status)
-            ScrollView { homeContent(status) }
+            homeContent(status, numberSize: 50, spacing: 6)
+            homeContent(status, numberSize: 40, spacing: 4)
+            ScrollView { homeContent(status, numberSize: 40, spacing: 4) }
         }
-        .navigationTitle("Tonight")
     }
 
-    private func homeContent(_ status: NightStatus) -> some View {
-        VStack(spacing: 6) {
+    private func homeContent(_ status: NightStatus, numberSize: CGFloat, spacing: CGFloat) -> some View {
+        VStack(spacing: spacing) {
             NavigationLink(value: NightRoute.drinks) {
-                estimate(status)
+                estimate(status, numberSize: numberSize)
             }
             .buttonStyle(.plain)
             .accessibilityIdentifier("home.estimate")
@@ -124,11 +128,11 @@ struct TonightView: View {
         }
     }
 
-    private func estimate(_ status: NightStatus) -> some View {
+    private func estimate(_ status: NightStatus, numberSize: CGFloat) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 8) {
                 Text(status.perMille, format: .number.precision(.fractionLength(1)))
-                    .font(.system(size: 50, weight: .semibold, design: .rounded))
+                    .font(.system(size: numberSize, weight: .semibold, design: .rounded))
                     .monospacedDigit()
                 VStack(alignment: .leading, spacing: 0) {
                     Text(verbatim: "‰")

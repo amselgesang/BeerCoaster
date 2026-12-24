@@ -40,7 +40,7 @@ jobs:
           echo "UDID=$UDID" >> "$GITHUB_ENV"
       - name: Walk through the app
         env:
-          LANGUAGE: ${{ matrix.language }}
+          TEST_RUNNER_SCREENSHOT_LANGUAGE: ${{ matrix.language }}
         run: |
           set -o pipefail
           xcodebuild test \
@@ -49,7 +49,6 @@ jobs:
             -destination "platform=watchOS Simulator,id=$UDID" \
             -only-testing:"BeerCoaster Watch AppUITests/ScreenshotTests" \
             -parallel-testing-enabled NO \
-            -testLanguage "$LANGUAGE" \
             -resultBundlePath result.xcresult \
             CODE_SIGN_IDENTITY=- | grep -E "error:|Test Case|\*\* "
       - name: Export the pictures
